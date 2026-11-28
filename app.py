@@ -303,14 +303,14 @@ st.markdown(
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
 
     :root {
-        --sp-bg: #F5F5FB;
+        --sp-bg: #F4F8F7;
         --sp-surface: #ffffff;
-        --sp-surface-soft: #EEEDFE;
-        --sp-border: #E2E1F2;
-        --sp-text: #1E1B4B;
-        --sp-muted: #4B4880;
-        --sp-primary: #4F46E5;
-        --sp-primary-dark: #4338CA;
+        --sp-surface-soft: #E3F4F1;
+        --sp-border: #D9E8E4;
+        --sp-text: #111111;
+        --sp-muted: #3A3A3A;
+        --sp-primary: #0E7C6F;
+        --sp-primary-dark: #0B6E62;
         --sp-navy: #0E3B43;
         --sp-navy-mid: #174C55;
         --sp-accent: #2BB3A3;
@@ -370,14 +370,14 @@ st.markdown(
     }
 
     [data-testid="stAppViewContainer"] {
-        background: #F5F5FB !important;
+        background: #F4F8F7 !important;
         color: var(--sp-text);
     }
 
     [data-testid="stMain"],
     [data-testid="stMainBlockContainer"],
     section[data-testid="stMain"] {
-        background: #F5F5FB !important;
+        background: #F4F8F7 !important;
     }
 
     [data-testid="stAppViewBlockContainer"],
@@ -398,7 +398,7 @@ st.markdown(
     }
 
     [data-testid="stHeader"] {
-        background: #F5F5FB !important;
+        background: #F4F8F7 !important;
         backdrop-filter: none;
         pointer-events: none !important;
     }
@@ -913,16 +913,16 @@ st.markdown(
     [data-testid="stHeader"] button:first-of-type:hover {
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
-        border-color: #E2E1F2 !important;
+        border-color: #D9E8E4 !important;
     }
 
     [data-testid="stHeader"] button:first-of-type {
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
-        color: #1E1B4B !important;
-        border: 1px solid #E2E1F2 !important;
+        color: #111111 !important;
+        border: 1px solid #D9E8E4 !important;
         border-radius: 10px !important;
-        box-shadow: 0 4px 12px rgba(30, 27, 75, 0.08) !important;
+        box-shadow: 0 4px 12px rgba(17, 17, 17, 0.08) !important;
     }
 
     h1, h2, h3 {
@@ -986,7 +986,7 @@ st.markdown(
     [data-testid="stMain"] [data-testid="stForm"] label,
     [data-testid="stMain"] [data-testid="stForm"] p,
     [data-testid="stMain"] [data-testid="stDataFrame"] {
-        color: #1E1B4B !important;
+        color: #111111 !important;
     }
 
     [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] h2,
@@ -999,7 +999,7 @@ st.markdown(
     [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stMarkdownContainer"] p,
     [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"],
     [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"] p {
-        color: #1E1B4B !important;
+        color: #111111 !important;
         font-size: 0.95rem !important;
         line-height: 1.5;
     }
@@ -1016,7 +1016,7 @@ st.markdown(
     [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] h3 {
         font-size: 1.1rem !important;
         font-weight: 700 !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
     }
 
     [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] .stButton > button p,
@@ -1240,8 +1240,8 @@ st.markdown(
     }
 
     .sp-profile-metric-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.55rem !important;
         font-weight: 800 !important;
         line-height: 1.15 !important;
@@ -1256,8 +1256,8 @@ st.markdown(
     }
 
     .sp-profile-summary > h2 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.32rem !important;
         font-weight: 800 !important;
         line-height: 1.2 !important;
@@ -1304,7 +1304,7 @@ st.markdown(
         top: 0;
         bottom: 0;
         width: 3px;
-        background: linear-gradient(180deg, #4F46E5, #72D2F2);
+        background: linear-gradient(180deg, #0E7C6F, #72D2F2);
     }
 
     .sp-profile-summary-card.sp-profile-stage-card {
@@ -1317,8 +1317,8 @@ st.markdown(
     }
 
     .sp-profile-summary-card h3 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1rem !important;
         font-weight: 750 !important;
         line-height: 1.25 !important;
@@ -1339,8 +1339,8 @@ st.markdown(
         padding: 0.28rem 0.58rem;
         border-radius: 999px;
         background: #EAF7FC;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         border: 1px solid #C5E8F4;
         font-size: 0.78rem !important;
         font-weight: 650 !important;
@@ -1349,8 +1349,8 @@ st.markdown(
     }
 
     .sp-profile-stage {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.98rem !important;
         font-weight: 650 !important;
         line-height: 1.45 !important;
@@ -1388,8 +1388,8 @@ st.markdown(
         padding: 0.32rem 0.68rem;
         border-radius: 999px;
         background: #E7F6FC;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         border: 1px solid #B9E5F5;
         font-size: 0.8rem !important;
         font-weight: 700 !important;
@@ -1610,8 +1610,8 @@ st.markdown(
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
         box-shadow: none !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.84rem !important;
         font-weight: 700 !important;
         line-height: 1.25 !important;
@@ -1630,8 +1630,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_actions_"] .stLinkButton > a p,
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_actions_"] .stLinkButton > a span,
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_actions_"] .stLinkButton > a div {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
         white-space: normal !important;
         overflow-wrap: break-word !important;
@@ -1644,8 +1644,8 @@ st.markdown(
         background: #E7F6FC !important;
         background-color: #E7F6FC !important;
         border-color: #018FC7 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         box-shadow: none !important;
     }
 
@@ -1653,8 +1653,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_actions_"] .stButton > button:hover span,
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_actions_"] .stLinkButton > a:hover p,
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_actions_"] .stLinkButton > a:hover span {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     @container deadline-card (max-width: 760px) {
@@ -1768,15 +1768,15 @@ st.markdown(
     }
 
     .sp-deadline-badge-upcoming {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         background: #E7F6FC;
         border: 1px solid #B9E5F5;
     }
 
     .sp-deadline-badge-future {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         background: #EEF4F8;
         border: 1px solid #C5D5DE;
     }
@@ -1816,8 +1816,8 @@ st.markdown(
     }
 
     .sp-app-stat-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.82rem !important;
         font-weight: 800 !important;
         line-height: 1.3 !important;
@@ -1825,8 +1825,8 @@ st.markdown(
     }
 
     .sp-app-stat-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.95rem !important;
         font-weight: 550 !important;
         line-height: 1.4 !important;
@@ -1842,8 +1842,8 @@ st.markdown(
     }
 
     .sp-app-track-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.98rem !important;
         font-weight: 800 !important;
         line-height: 1.3 !important;
@@ -1869,11 +1869,11 @@ st.markdown(
     [data-testid="stMain"] [class*="st-key-application_status_filter"] input {
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         border-color: #C5D5DE !important;
         border-radius: 12px !important;
-        caret-color: #1E1B4B !important;
+        caret-color: #111111 !important;
     }
 
     [data-testid="stMain"] [class*="st-key-application_card_"] textarea {
@@ -1884,7 +1884,7 @@ st.markdown(
     [data-testid="stMain"] [class*="st-key-application_card_"] [class*="st-key-save_tracker_"] button:hover,
     [data-testid="stMain"] [class*="st-key-application_card_"] [class*="st-key-save_tracker_"] button:hover p,
     [data-testid="stMain"] [class*="st-key-application_card_"] [class*="st-key-save_tracker_"] button:hover span {
-        background: #4F46E5 !important;
+        background: #0E7C6F !important;
         border-color: #018FC7 !important;
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
@@ -1901,8 +1901,8 @@ st.markdown(
     }
 
     .sp-app-snapshot-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.45rem !important;
         font-weight: 750 !important;
         line-height: 1.25 !important;
@@ -1971,8 +1971,8 @@ st.markdown(
     }
 
     .sp-app-snapshot-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.92rem !important;
         font-weight: 750 !important;
         line-height: 1.25 !important;
@@ -1980,8 +1980,8 @@ st.markdown(
     }
 
     .sp-app-snapshot-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 2.25rem !important;
         font-weight: 800 !important;
         line-height: 1.05 !important;
@@ -2049,8 +2049,8 @@ st.markdown(
     .sp-fav-college-rank {
         display: inline-flex;
         align-items: center;
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-size: 0.78rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.04em;
@@ -2058,8 +2058,8 @@ st.markdown(
     }
 
     .sp-fav-college-identity h3 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.42rem !important;
         font-weight: 800 !important;
         line-height: 1.2 !important;
@@ -2089,8 +2089,8 @@ st.markdown(
         border-radius: 999px;
         background: #E7F6FC !important;
         border: 1px solid #B9E5F5 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.75rem !important;
         font-weight: 750 !important;
         line-height: 1.3;
@@ -2111,8 +2111,8 @@ st.markdown(
         border-radius: 999px;
         background: #E7F6FC !important;
         border: 1px solid #B9E5F5 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.82rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.01em;
@@ -2161,8 +2161,8 @@ st.markdown(
     }
 
     .sp-fav-college-initials {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.98rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.04em;
@@ -2233,8 +2233,8 @@ st.markdown(
     }
 
     .sp-fav-college-stat-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.05rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -2259,8 +2259,8 @@ st.markdown(
     }
 
     .sp-fav-college-why-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.88rem !important;
         font-weight: 800 !important;
         margin: 0 0 0.4rem 0 !important;
@@ -2292,29 +2292,29 @@ st.markdown(
         border: 1px solid #D5DEE6 !important;
         border-radius: 10px !important;
         box-shadow: none !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
         min-height: 2.45rem !important;
         font-weight: 650 !important;
     }
 
     [data-testid="stMain"] [class*="st-key-favorite_college_card_"] .stButton > button p,
     [data-testid="stMain"] [class*="st-key-favorite_college_card_"] .stLinkButton > a p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 650 !important;
     }
 
     [data-testid="stMain"] [class*="st-key-favorite_college_card_"] [class*="st-key-favorite_save_notes_"] button:hover,
     [data-testid="stMain"] [class*="st-key-favorite_college_card_"] [class*="st-key-favorite_save_notes_"] button:hover p {
-        background: #4F46E5 !important;
+        background: #0E7C6F !important;
         border-color: #018FC7 !important;
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
     }
 
     .sp-deadline-card h3 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.22rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -2354,8 +2354,8 @@ st.markdown(
     }
 
     .sp-deadline-stat-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.82rem !important;
         font-weight: 800 !important;
         line-height: 1.3 !important;
@@ -2363,8 +2363,8 @@ st.markdown(
     }
 
     .sp-deadline-stat-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.98rem !important;
         font-weight: 650 !important;
         line-height: 1.35 !important;
@@ -2414,8 +2414,8 @@ st.markdown(
     }
 
     .sp-rec-stat-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.88rem !important;
         font-weight: 800 !important;
         letter-spacing: 0;
@@ -2424,8 +2424,8 @@ st.markdown(
     }
 
     .sp-rec-stat-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.95rem !important;
         font-weight: 550 !important;
         line-height: 1.45 !important;
@@ -2441,8 +2441,8 @@ st.markdown(
     .sp-rec-stat-muted .sp-rec-stat-value {
         font-size: 0.95rem !important;
         font-weight: 550 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         letter-spacing: 0;
         line-height: 1.45 !important;
     }
@@ -2495,8 +2495,8 @@ st.markdown(
 
     .sp-rec-pill-blue {
         background: #E7F6FC !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         border: 1px solid #B9E5F5 !important;
     }
 
@@ -2556,8 +2556,8 @@ st.markdown(
     }
 
     .sp-deadline-note strong {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 800 !important;
         display: block;
         margin-bottom: 0.2rem;
@@ -2582,8 +2582,8 @@ st.markdown(
         padding: 0.3rem 0.62rem;
         border-radius: 999px;
         background: #E7F6FC;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         border: 1px solid #B9E5F5;
         font-size: 0.78rem !important;
         font-weight: 700 !important;
@@ -2643,8 +2643,8 @@ st.markdown(
     html body [data-testid="stMain"] [class*="st-key-recommended_card_"] [data-testid="stExpander"] summary,
     html body [data-testid="stMain"] [class*="st-key-recommended_card_"] [data-testid="stExpander"] summary p,
     html body [data-testid="stMain"] [class*="st-key-recommended_card_"] [data-testid="stExpander"] summary span {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
     }
 
@@ -2688,8 +2688,8 @@ st.markdown(
     html body [data-testid="stMain"] [class*="st-key-college_match_card_"] [data-testid="stExpander"] summary,
     html body [data-testid="stMain"] [class*="st-key-college_match_card_"] [data-testid="stExpander"] summary p,
     html body [data-testid="stMain"] [class*="st-key-college_match_card_"] [data-testid="stExpander"] summary span {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 800 !important;
         font-size: 0.95rem !important;
     }
@@ -2734,8 +2734,8 @@ st.markdown(
     html body [data-testid="stMain"] [class*="st-key-project_match_card_"] [data-testid="stExpander"] summary,
     html body [data-testid="stMain"] [class*="st-key-project_match_card_"] [data-testid="stExpander"] summary p,
     html body [data-testid="stMain"] [class*="st-key-project_match_card_"] [data-testid="stExpander"] summary span {
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-weight: 750 !important;
         font-size: 0.92rem !important;
     }
@@ -2765,8 +2765,8 @@ st.markdown(
     }
 
     .sp-college-card-head h3 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.65rem !important;
         font-weight: 800 !important;
         line-height: 1.2 !important;
@@ -2791,8 +2791,8 @@ st.markdown(
         line-height: 1.3 !important;
         letter-spacing: 0.02em;
         margin: 0.35rem 0 0 0 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-family: Inter, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif !important;
     }
 
@@ -2843,8 +2843,8 @@ st.markdown(
         font-size: 0.75rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.01em;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         margin: 0 !important;
         line-height: 1.3 !important;
     }
@@ -2854,8 +2854,8 @@ st.markdown(
     html body [data-testid="stMain"] [class*="st-key-college_match_card_"] .college-plain-stat-value {
         font-size: 1.42rem !important;
         font-weight: 800 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         line-height: 1.2 !important;
         margin: 0.1rem 0 0 0 !important;
     }
@@ -2881,15 +2881,15 @@ st.markdown(
         padding: 0.22rem 0.5rem;
         background: #E7F6FC !important;
         border: 1px solid #B9E5F5 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     .sp-college-match-value {
         font-size: 1.7rem !important;
         font-weight: 800 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         line-height: 1.1 !important;
         margin: 0.12rem 0 0.35rem 0 !important;
     }
@@ -2910,8 +2910,8 @@ st.markdown(
     }
 
     .sp-college-fields-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.82rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.03em;
@@ -2938,8 +2938,8 @@ st.markdown(
     .sp-college-why > summary {
         list-style: none;
         cursor: pointer;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.02rem !important;
         font-weight: 800 !important;
         line-height: 1.35 !important;
@@ -2971,8 +2971,8 @@ st.markdown(
     }
 
     .sp-college-best-fit-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.8rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.03em;
@@ -2998,8 +2998,8 @@ st.markdown(
     }
 
     .sp-college-reason-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.98rem !important;
         font-weight: 800 !important;
         line-height: 1.35 !important;
@@ -3010,8 +3010,8 @@ st.markdown(
         content: "✓";
         display: inline-block;
         margin-right: 0.4rem;
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-weight: 800;
     }
 
@@ -3038,8 +3038,8 @@ st.markdown(
         border-radius: 999px;
         background: #E7F6FC !important;
         border: 1px solid #B9E5F5 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.74rem !important;
         font-weight: 750 !important;
         line-height: 1.3;
@@ -3059,8 +3059,8 @@ st.markdown(
     }
 
     .sp-college-why-preview-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.78rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.03em;
@@ -3125,8 +3125,8 @@ st.markdown(
         justify-content: center;
         background: #E7F6FC;
         border: 1px solid #B9E5F5;
-        color: #1E1B4B;
-        -webkit-text-fill-color: #1E1B4B;
+        color: #111111;
+        -webkit-text-fill-color: #111111;
         border-radius: 999px;
         padding: 0.45rem 0.75rem;
         font-size: 1rem !important;
@@ -3173,8 +3173,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] .sp-stem-dir-grid .sp-stem-dir-badges .sp-stem-dir-rank {
         background: #E7F6FC !important;
         border-color: #B9E5F5 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
 
@@ -3191,8 +3191,8 @@ st.markdown(
     }
 
     .sp-stem-dir-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.18rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -3229,8 +3229,8 @@ st.markdown(
     }
 
     .sp-stem-dir-score-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.05rem !important;
         font-weight: 800 !important;
         line-height: 1.1 !important;
@@ -3268,8 +3268,8 @@ st.markdown(
     }
 
     .sp-stem-dir-majors-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.74rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.03em;
@@ -3329,8 +3329,8 @@ st.markdown(
         border-radius: 12px !important;
         background: #FFFFFF !important;
         border: 2px solid #63C7E8 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 800 !important;
         box-shadow: none !important;
         transform: none !important;
@@ -3341,8 +3341,8 @@ st.markdown(
     html body [data-testid="stMain"] [class*="st-key-college_match_card_"] .stLinkButton > a:hover {
         background: #EAF7FC !important;
         border-color: #4BB8DC !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         box-shadow: none !important;
         transform: none !important;
     }
@@ -3362,8 +3362,8 @@ st.markdown(
     }
 
     .sp-rec-heading h3 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.22rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -3390,16 +3390,16 @@ st.markdown(
     }
 
     .sp-rec-match-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.82rem !important;
         font-weight: 750 !important;
         margin: 0 0 0.2rem 0 !important;
     }
 
     .sp-rec-match-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.25rem !important;
         font-weight: 800 !important;
         line-height: 1.2 !important;
@@ -3520,8 +3520,8 @@ st.markdown(
     }
 
     .sp-project-example-card h3 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.12rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -3554,8 +3554,8 @@ st.markdown(
     }
 
     .sp-project-meta-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.72rem !important;
         font-weight: 750 !important;
         line-height: 1.2 !important;
@@ -3563,8 +3563,8 @@ st.markdown(
     }
 
     .sp-project-meta-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.84rem !important;
         font-weight: 700 !important;
         line-height: 1.3 !important;
@@ -3588,8 +3588,8 @@ st.markdown(
         border-radius: 999px;
         background: #E7F6FC !important;
         border: 1px solid #B9E5F5 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.74rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.02em;
@@ -3623,7 +3623,7 @@ st.markdown(
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #4F46E5;
+        color: #0E7C6F;
     }
 
     .sp-proj-rec-icon svg {
@@ -3638,8 +3638,8 @@ st.markdown(
     }
 
     .sp-proj-rec-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.28rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -3678,8 +3678,8 @@ st.markdown(
     }
 
     .sp-proj-rec-score-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.35rem !important;
         font-weight: 800 !important;
         line-height: 1.1 !important;
@@ -3714,8 +3714,8 @@ st.markdown(
     }
 
     .sp-proj-rec-spec-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.84rem !important;
         font-weight: 750 !important;
         line-height: 1.4 !important;
@@ -3723,8 +3723,8 @@ st.markdown(
     }
 
     .sp-proj-rec-skills-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.78rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.02em;
@@ -3759,8 +3759,8 @@ st.markdown(
     }
 
     .sp-resources-kicker {
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-size: 0.74rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.12em;
@@ -3769,8 +3769,8 @@ st.markdown(
     }
 
     .sp-resources-hero h1 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 2rem !important;
         font-weight: 800 !important;
         line-height: 1.15 !important;
@@ -3811,8 +3811,8 @@ st.markdown(
     }
 
     .sp-resource-card-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.42rem !important;
         font-weight: 800 !important;
         line-height: 1.2 !important;
@@ -3855,8 +3855,8 @@ st.markdown(
         background: #FFFFFF;
         border: 1px solid #018FC7;
         border-radius: 12px;
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-size: 0.92rem !important;
         font-weight: 750 !important;
         line-height: 1.2 !important;
@@ -3888,8 +3888,8 @@ st.markdown(
     }
 
     .sp-gpa-kicker {
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-size: 0.74rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.12em;
@@ -3898,8 +3898,8 @@ st.markdown(
     }
 
     .sp-gpa-hero h1 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.85rem !important;
         font-weight: 800 !important;
         line-height: 1.15 !important;
@@ -3930,8 +3930,8 @@ st.markdown(
     .sp-gpa-banner-info {
         background: #F7FBFD;
         border: 1px solid #B9E5F5;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     .sp-gpa-banner-warning {
@@ -3949,8 +3949,8 @@ st.markdown(
     }
 
     .sp-gpa-section-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.2rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -3975,8 +3975,8 @@ st.markdown(
     }
 
     .sp-gpa-count-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.86rem !important;
         font-weight: 750 !important;
         margin: 0 !important;
@@ -3994,12 +3994,12 @@ st.markdown(
     .sp-gpa-count-bar > div {
         height: 100%;
         border-radius: 999px;
-        background: #4F46E5;
+        background: #0E7C6F;
     }
 
     .sp-gpa-course-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.78rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.04em;
@@ -4041,8 +4041,8 @@ st.markdown(
     }
 
     .sp-gpa-stat-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.35rem !important;
         font-weight: 800 !important;
         line-height: 1.2 !important;
@@ -4120,8 +4120,8 @@ st.markdown(
 
     html body [data-testid="stMain"] .st-key-gpa_page [data-testid="stWidgetLabel"] p,
     html body [data-testid="stMain"] .st-key-gpa_page [data-testid="stWidgetLabel"] {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.78rem !important;
         font-weight: 750 !important;
         margin-bottom: 0.2rem !important;
@@ -4132,8 +4132,8 @@ st.markdown(
     html body [data-testid="stMain"] .st-key-gpa_page [data-testid="stTextInput"] input,
     html body [data-testid="stMain"] .st-key-gpa_page [data-testid="stNumberInput"] input {
         background: #FFFFFF !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         border: 1px solid #D5DEE6 !important;
         border-radius: 10px !important;
         min-height: 2.35rem !important;
@@ -4159,7 +4159,7 @@ st.markdown(
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
         border-color: #D5DEE6 !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
         min-height: 2.35rem !important;
         box-shadow: none !important;
     }
@@ -4187,8 +4187,8 @@ st.markdown(
     html body [data-testid="stMain"] .st-key-gpa_calculate_course_gpa .stButton > button,
     html body [data-testid="stMain"] .st-key-gpa_confirm_results .stButton > button,
     html body [data-testid="stMain"] .st-key-gpa_restart_confirm .stButton > button {
-        background: #4F46E5 !important;
-        background-color: #4F46E5 !important;
+        background: #0E7C6F !important;
+        background-color: #0E7C6F !important;
         border: 1px solid #018FC7 !important;
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
@@ -4201,8 +4201,8 @@ st.markdown(
     html body [data-testid="stMain"] .st-key-gpa_calculate_course_gpa .stButton > button:hover:not(:disabled),
     html body [data-testid="stMain"] .st-key-gpa_confirm_results .stButton > button:hover:not(:disabled),
     html body [data-testid="stMain"] .st-key-gpa_restart_confirm .stButton > button:hover:not(:disabled) {
-        background: #4338CA !important;
-        background-color: #4338CA !important;
+        background: #0B6E62 !important;
+        background-color: #0B6E62 !important;
         border-color: #0178A8 !important;
     }
 
@@ -4255,8 +4255,8 @@ st.markdown(
     html body [data-testid="stMain"] .st-key-gpa_restart_cancel .stButton > button {
         background: #FFFFFF !important;
         border: 1px solid #018FC7 !important;
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         min-height: 2.4rem !important;
     }
 
@@ -4308,8 +4308,8 @@ st.markdown(
     }
 
     .sp-dash-card h3 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.35rem !important;
         font-weight: 800 !important;
         line-height: 1.2 !important;
@@ -4317,8 +4317,8 @@ st.markdown(
     }
 
     .sp-dash-card-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.05rem !important;
         font-weight: 750 !important;
         line-height: 1.25 !important;
@@ -4343,8 +4343,8 @@ st.markdown(
     }
 
     .sp-dash-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.82rem !important;
         font-weight: 750 !important;
         line-height: 1.3 !important;
@@ -4357,8 +4357,8 @@ st.markdown(
         border: 1px solid #B9E5F5;
         border-radius: 12px;
         padding: 0.42rem 0.75rem;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.9rem !important;
         font-weight: 650 !important;
         line-height: 1.4 !important;
@@ -4372,8 +4372,8 @@ st.markdown(
     }
 
     .sp-dash-stat-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.2rem !important;
         font-weight: 800 !important;
         line-height: 1.2 !important;
@@ -4618,7 +4618,7 @@ st.markdown(
 
     html body [data-testid="stMetric"] {
         background: #FFFFFF !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
         border: 3px solid #083C5D !important;
         border-radius: 14px;
         padding: 1.4rem 1.45rem;
@@ -4634,11 +4634,11 @@ st.markdown(
     }
 
     [data-testid="stMetric"] * {
-        color: #1E1B4B !important;
+        color: #111111 !important;
     }
 
     [data-testid="stMetricLabel"] {
-        color: #1E1B4B !important;
+        color: #111111 !important;
         font-size: 1rem !important;
         font-weight: 600 !important;
         margin-bottom: 0.45rem;
@@ -4647,7 +4647,7 @@ st.markdown(
     }
 
     [data-testid="stMetricValue"] {
-        color: #1E1B4B !important;
+        color: #111111 !important;
         font-weight: 700 !important;
         font-size: 1.45rem !important;
         line-height: 1.25 !important;
@@ -4659,7 +4659,7 @@ st.markdown(
     }
 
     [data-testid="stMetricValue"] * {
-        color: #1E1B4B !important;
+        color: #111111 !important;
         font-weight: 700 !important;
         font-size: 1.45rem !important;
         white-space: normal !important;
@@ -4751,7 +4751,7 @@ st.markdown(
     [data-testid="stMain"] [data-testid="stPageLink-NavLink"]:hover {
         background: #EAF7FC !important;
         border-color: #083C5D !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
         box-shadow: none !important;
         transform: none !important;
     }
@@ -4769,8 +4769,8 @@ st.markdown(
     [data-testid="stMain"] [data-testid="stDownloadButton"] button:hover span,
     [data-testid="stMain"] [data-testid="stFormSubmitButton"] button:hover p,
     [data-testid="stMain"] [data-testid="stFormSubmitButton"] button:hover span {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     [data-testid="stMain"] [class*="st-key-google_continue"] button,
@@ -4779,8 +4779,8 @@ st.markdown(
     [data-testid="stMain"] [class*="st-key-google_continue"] button:focus-visible,
     [data-testid="stMain"] [class*="st-key-google_continue"] button:hover {
         background: #FFFFFF !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         border: 1px solid rgba(255,255,255,0.92) !important;
         box-shadow: 0 6px 18px rgba(0, 12, 28, 0.18) !important;
         font-weight: 700 !important;
@@ -4793,8 +4793,8 @@ st.markdown(
     [data-testid="stMain"] [class*="st-key-google_continue"] button:hover span,
     [data-testid="stMain"] [class*="st-key-google_continue"] button:focus p,
     [data-testid="stMain"] [class*="st-key-google_continue"] button:active p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
     }
 
@@ -4888,7 +4888,7 @@ st.markdown(
         background: linear-gradient(135deg, #E3F4F1, #E3F4F1);
         border-radius: 16px;
         padding: 1.15rem 1.45rem 1.2rem;
-        box-shadow: 0 8px 22px rgba(30, 27, 75, 0.049);
+        box-shadow: 0 8px 22px rgba(17, 17, 17, 0.049);
         margin: 0;
         position: relative;
         overflow: hidden;
@@ -4902,7 +4902,7 @@ st.markdown(
         right: -46px;
         top: -62px;
         border-radius: 50%;
-        background: rgba(30, 27, 75, 0.05);
+        background: rgba(17, 17, 17, 0.05);
     }
 
     .sp-hero .sp-kicker {
@@ -4911,8 +4911,8 @@ st.markdown(
     }
 
     .sp-hero h1 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         margin: 0 0 0.28rem 0;
         font-size: 1.52rem !important;
         font-weight: 800 !important;
@@ -4922,8 +4922,8 @@ st.markdown(
     }
 
     .sp-hero p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         margin: 0;
         font-size: 0.9rem !important;
         font-weight: 500 !important;
@@ -5047,7 +5047,7 @@ st.markdown(
 
     html body [data-testid="stMain"]:has(.sp-hero) button:focus-visible,
     html body [data-testid="stMain"]:has(.sp-hero) a:focus-visible {
-        outline: 2px solid #4F46E5 !important;
+        outline: 2px solid #0E7C6F !important;
         outline-offset: 2px !important;
     }
 
@@ -5075,8 +5075,8 @@ st.markdown(
     }
 
     .sp-dash-metric-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.42rem !important;
         font-weight: 800 !important;
         line-height: 1.2 !important;
@@ -5108,8 +5108,8 @@ st.markdown(
     }
 
     .sp-dash-empty p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.88rem !important;
         font-weight: 500 !important;
         line-height: 1.45 !important;
@@ -5125,7 +5125,7 @@ st.markdown(
         background-color: #E3F4F1 !important;
         border: 1px solid #F6B8A6 !important;
         border-radius: 16px !important;
-        box-shadow: 0 10px 24px rgba(30, 27, 75, 0.077) !important;
+        box-shadow: 0 10px 24px rgba(17, 17, 17, 0.077) !important;
         padding: 1rem 1.05rem 0.85rem !important;
         margin: 0 0 0.35rem 0 !important;
         box-sizing: border-box !important;
@@ -5241,8 +5241,8 @@ st.markdown(
     }
 
     .sp-dash-deadline-count {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.85rem !important;
         font-weight: 850 !important;
         line-height: 1 !important;
@@ -5275,11 +5275,11 @@ st.markdown(
         padding: 0.42rem 0.9rem !important;
         background: #E8F7FC !important;
         background-color: #E8F7FC !important;
-        border: 1.5px solid #4F46E5 !important;
+        border: 1.5px solid #0E7C6F !important;
         border-radius: 11px !important;
         box-shadow: none !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.9rem !important;
         font-weight: 700 !important;
         line-height: 1.25 !important;
@@ -5288,25 +5288,25 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-dash_next_deadline"] [class*="st-key-dashboard_deadline_calendar"] .stButton > button p,
     html body .stApp [data-testid="stMain"] [class*="st-key-dash_next_deadline"] [class*="st-key-dashboard_deadline_calendar"] .stButton > button span,
     html body .stApp [data-testid="stMain"] [class*="st-key-dash_next_deadline"] [class*="st-key-dashboard_deadline_calendar"] .stButton > button div {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-dash_next_deadline"] [class*="st-key-dashboard_deadline_calendar"] .stButton > button:hover {
         background: #CFF0FA !important;
         background-color: #CFF0FA !important;
-        border-color: #4F46E5 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
-        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.18) !important;
+        border-color: #0E7C6F !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        box-shadow: 0 4px 12px rgba(14, 124, 111, 0.18) !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-dash_next_deadline"] [class*="st-key-dashboard_deadline_calendar"] .stButton > button:hover p,
     html body .stApp [data-testid="stMain"] [class*="st-key-dash_next_deadline"] [class*="st-key-dashboard_deadline_calendar"] .stButton > button:hover span,
     html body .stApp [data-testid="stMain"] [class*="st-key-dash_next_deadline"] [class*="st-key-dashboard_deadline_calendar"] .stButton > button:hover div {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     @media (max-width: 720px) {
@@ -5374,7 +5374,7 @@ st.markdown(
         background-color: #FFFFFF !important;
         border: 1px solid #D5DEE6 !important;
         border-radius: 18px !important;
-        box-shadow: 0 6px 16px rgba(30, 27, 75, 0.021) !important;
+        box-shadow: 0 6px 16px rgba(17, 17, 17, 0.021) !important;
         padding: 1.9rem !important;
         margin: 0 !important;
         min-height: 0 !important;
@@ -5399,8 +5399,8 @@ st.markdown(
     }
 
     .sp-dash-action-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.05rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -5438,8 +5438,8 @@ st.markdown(
         border: 1px solid #018FC7 !important;
         border-radius: 10px !important;
         box-shadow: none !important;
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-weight: 750 !important;
         font-size: 0.88rem !important;
         min-height: 2.35rem !important;
@@ -5462,8 +5462,8 @@ st.markdown(
     html body [data-testid="stMain"] [class*="st-key-dash_journey_card_"] .stButton > button p,
     html body [data-testid="stMain"] [class*="st-key-dash_journey_card_"] .stButton > button span,
     html body [data-testid="stMain"] [class*="st-key-dash_journey_card_"] .stButton > button div {
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-weight: 750 !important;
     }
 
@@ -5471,7 +5471,7 @@ st.markdown(
         background: linear-gradient(135deg, #E3F4F1, #E3F4F1);
         border-radius: 16px;
         padding: 1.15rem 1.3rem;
-        box-shadow: 0 10px 28px rgba(30, 27, 75, 0.056);
+        box-shadow: 0 10px 28px rgba(17, 17, 17, 0.056);
         margin: 0.15rem 0 1rem 0;
         position: relative;
         overflow: hidden;
@@ -5485,11 +5485,11 @@ st.markdown(
         right: -40px;
         top: -50px;
         border-radius: 50%;
-        background: rgba(30, 27, 75, 0.06);
+        background: rgba(17, 17, 17, 0.06);
     }
 
     .sp-page-header h1 {
-        color: #1E1B4B !important;
+        color: #111111 !important;
         margin: 0 0 0.35rem 0;
         font-size: 1.48rem !important;
         line-height: 1.15;
@@ -5498,7 +5498,7 @@ st.markdown(
     }
 
     .sp-page-header p {
-        color: #1E1B4B !important;
+        color: #111111 !important;
         margin: 0;
         font-size: 0.92rem;
         line-height: 1.45;
@@ -6930,7 +6930,7 @@ st.markdown(
 
     .sp-rec-disclaimer-emphasis {
         font-weight: 700;
-        color: #1E1B4B;
+        color: #111111;
     }
 
     html body [data-testid="stMain"] [data-testid="stElementContainer"]:has(.sp-rec-disclaimer) {
@@ -6961,7 +6961,7 @@ st.markdown(
         border: 1px solid #F1CEC5;
         border-left: 3px solid #D9654F;
         border-radius: 13px;
-        box-shadow: 0 1px 3px rgba(30, 27, 75, 0.017);
+        box-shadow: 0 1px 3px rgba(17, 17, 17, 0.017);
         box-sizing: border-box;
         text-align: left;
     }
@@ -7030,7 +7030,7 @@ st.markdown(
     }
 
     .sp-section-subtitle {
-        color: #1E1B4B !important;
+        color: #111111 !important;
         margin-top: 0;
         margin-bottom: 0.85rem;
         font-size: 0.9rem;
@@ -7043,7 +7043,7 @@ st.markdown(
         margin: 0.15rem 0.15rem 0.15rem 0;
         border-radius: 999px;
         background: #E7F6FC;
-        color: #4338CA;
+        color: #0B6E62;
         border: 1px solid #B9E5F5;
         font-size: 0.82rem;
         font-weight: 700;
@@ -7481,8 +7481,8 @@ st.markdown(
     html body [data-testid="stMain"] [data-testid="stMetric"] p,
     html body [data-testid="stMain"] [data-testid="stMetric"] span,
     html body [data-testid="stMain"] [data-testid="stMetric"] div {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         opacity: 1 !important;
     }
 
@@ -7497,8 +7497,8 @@ st.markdown(
     html body [data-testid="stMetricLabel"] span {
         font-size: 1rem !important;
         font-weight: 600 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body [data-testid="stMetricValue"],
@@ -7508,8 +7508,8 @@ st.markdown(
     html body [data-testid="stMetricValue"] div {
         font-size: 1.45rem !important;
         font-weight: 700 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] h1,
@@ -7532,7 +7532,7 @@ st.markdown(
     [data-testid="stMain"] [data-testid="stExpander"] summary,
     [data-testid="stMain"] [data-testid="stAlert"] p,
     [data-testid="stMain"] [data-testid="stAlert"] span {
-        color: #1E1B4B !important;
+        color: #111111 !important;
     }
 
     [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] p,
@@ -7564,8 +7564,8 @@ st.markdown(
     html body [data-testid="stMain"] .sp-hero .sp-kicker,
     html body [data-testid="stMain"] .sp-hero h1,
     html body [data-testid="stMain"] .sp-hero h1 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body [data-testid="stMain"] .sp-landing-hero h1,
@@ -7586,8 +7586,8 @@ st.markdown(
 
     html body [data-testid="stMain"] .sp-hero p,
     html body [data-testid="stMain"] .sp-hero p * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 500 !important;
     }
 
@@ -7663,14 +7663,14 @@ st.markdown(
 
     html body [data-testid="stMain"] .sp-page-header h1,
     html body [data-testid="stMain"] .sp-page-header h1 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body [data-testid="stMain"] .sp-page-header p,
     html body [data-testid="stMain"] .sp-page-header p * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 500 !important;
     }
 
@@ -7841,8 +7841,8 @@ st.markdown(
 
     html body [data-testid="stMain"] .sp-profile-summary > h2,
     html body [data-testid="stMain"] .sp-profile-summary > h2 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.32rem !important;
         font-weight: 800 !important;
         margin-top: 0 !important;
@@ -7858,16 +7858,16 @@ st.markdown(
 
     html body [data-testid="stMain"] .sp-profile-summary-card h3,
     html body [data-testid="stMain"] .sp-profile-summary-card h3 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         margin-top: 0 !important;
         margin-bottom: 0.75rem !important;
     }
 
     html body [data-testid="stMain"] .sp-profile-stage,
     html body [data-testid="stMain"] .sp-profile-stage * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         background: transparent !important;
         border: none !important;
     }
@@ -7880,8 +7880,8 @@ st.markdown(
 
     html body [data-testid="stMain"] .sp-profile-metric-value,
     html body [data-testid="stMain"] .sp-profile-metric-value * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 800 !important;
     }
 
@@ -7915,8 +7915,8 @@ st.markdown(
     html body [data-testid="stMain"] .sp-deadline-card h3 *,
     html body [data-testid="stMain"] .sp-deadline-stat-label,
     html body [data-testid="stMain"] .sp-deadline-stat-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body [data-testid="stMain"] .sp-app-snapshot-subtitle,
@@ -7936,8 +7936,8 @@ st.markdown(
     html body [data-testid="stMain"] .sp-fav-college-why-title,
     html body [data-testid="stMain"] .sp-fav-college-match,
     html body [data-testid="stMain"] .sp-fav-college-initials {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body [data-testid="stMain"] .sp-fav-college-location,
@@ -7951,8 +7951,8 @@ st.markdown(
 
     html body [data-testid="stMain"] .sp-deadline-pill,
     html body [data-testid="stMain"] .sp-deadline-pill * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
     }
 
@@ -7975,8 +7975,8 @@ st.markdown(
     html body [data-testid="stMain"] .sp-college-stat-label,
     html body [data-testid="stMain"] .sp-college-stat-value,
     html body [data-testid="stMain"] .sp-college-match-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body [data-testid="stMain"] [class*="st-key-college_match_card_"] [data-testid="stExpander"],
@@ -8026,8 +8026,8 @@ st.markdown(
 
     html body [data-testid="stMain"] .sp-rec-stat-label,
     html body [data-testid="stMain"] .sp-rec-stat-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body [data-testid="stMain"] .sp-rec-stat-note {
@@ -8051,15 +8051,15 @@ st.markdown(
     html body [data-testid="stMain"] .sp-gpa-hero h1 *,
     html body [data-testid="stMain"] .sp-gpa-section-title,
     html body [data-testid="stMain"] .sp-gpa-stat-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 800 !important;
     }
 
     html body [data-testid="stMain"] .sp-resource-card-action,
     html body [data-testid="stMain"] .sp-resource-card-action * {
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-weight: 750 !important;
         text-decoration: none !important;
     }
@@ -8111,8 +8111,8 @@ st.markdown(
     html body [data-testid="stMain"] .sp-dash-label,
     html body [data-testid="stMain"] .sp-dash-stat-value,
     html body [data-testid="stMain"] .sp-dash-tag {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body [data-testid="stMain"] [class*="st-key-recommended_card_"] [data-testid="stExpander"],
@@ -8401,7 +8401,7 @@ st.markdown(
         background-color: #FFFFFF !important;
         border: 1px solid #D5DEE6 !important;
         border-radius: 18px !important;
-        box-shadow: 0 6px 16px rgba(30, 27, 75, 0.021) !important;
+        box-shadow: 0 6px 16px rgba(17, 17, 17, 0.021) !important;
         padding: 1.9rem !important;
         transform: none !important;
         filter: none !important;
@@ -8804,7 +8804,7 @@ st.markdown(
         margin-left: 0 !important;
         margin-right: 0 !important;
         padding: 0 !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
         background: none !important;
         background-color: transparent !important;
         border: none !important;
@@ -8849,8 +8849,8 @@ st.markdown(
     html body [data-testid="stMain"] .college-plain-stat-label {
         font-size: 1rem !important;
         font-weight: 700 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         margin: 0 0 0.45rem 0 !important;
         line-height: 1.35 !important;
     }
@@ -8858,8 +8858,8 @@ st.markdown(
     html body [data-testid="stMain"] .college-plain-stat-value {
         font-size: 1.45rem !important;
         font-weight: 700 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         line-height: 1.25 !important;
         margin: 0 !important;
     }
@@ -8879,8 +8879,8 @@ st.markdown(
     html body [data-testid="stMain"] .college-plain-stat-body {
         font-size: 0.95rem !important;
         font-weight: 500 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         line-height: 1.4 !important;
         margin: 0 !important;
     }
@@ -9008,8 +9008,8 @@ st.markdown(
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-college-card-head h3,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-college-card-head h3 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.65rem !important;
         font-weight: 800 !important;
         line-height: 1.2 !important;
@@ -9017,8 +9017,8 @@ st.markdown(
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-college-category,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-college-category * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.2rem !important;
         font-weight: 800 !important;
     }
@@ -9058,31 +9058,31 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] .college-plain-stat-label {
         font-size: 0.72rem !important;
         font-weight: 800 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-college-stat-value,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] .college-plain-stat-value {
         font-size: 1.32rem !important;
         font-weight: 800 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-college-match-value {
         font-size: 1.55rem !important;
         font-weight: 800 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-college-stat .sp-deadline-pill,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-college-stat .sp-deadline-pill * {
         background: #E7F6FC !important;
         border: 1px solid #B9E5F5 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         border-radius: 999px !important;
         font-weight: 700 !important;
     }
@@ -9105,8 +9105,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] [data-testid="stExpander"] summary,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] [data-testid="stExpander"] summary p,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] [data-testid="stExpander"] summary span {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 800 !important;
     }
 
@@ -9116,8 +9116,8 @@ st.markdown(
         background: #FFFFFF !important;
         border: 2px solid #63C7E8 !important;
         border-radius: 12px !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 800 !important;
         box-shadow: none !important;
         transform: none !important;
@@ -9125,8 +9125,8 @@ st.markdown(
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] .stButton > button p,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] .stLinkButton > a p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 800 !important;
     }
 
@@ -9134,8 +9134,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-college_match_card_"] .stLinkButton > a:hover {
         background: #EAF7FC !important;
         border-color: #4BB8DC !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         transform: none !important;
     }
 
@@ -9262,8 +9262,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-testid="stWidgetLabel"] p,
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] label,
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] label p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.78rem !important;
         font-weight: 700 !important;
         line-height: 1.2 !important;
@@ -9283,8 +9283,8 @@ st.markdown(
         border-radius: 11px !important;
         min-height: 38px !important;
         box-shadow: none !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         padding-right: 2.1rem !important;
     }
 
@@ -9296,8 +9296,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-testid="stSelectbox"] input,
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-testid="stMultiSelect"] input,
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-testid="stTextInput"] input {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.88rem !important;
         background: transparent !important;
         background-color: transparent !important;
@@ -9364,21 +9364,21 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-baseweb="select"] svg path,
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-testid="stSelectbox"] svg path,
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-testid="stMultiSelect"] svg path {
-        fill: #1E1B4B !important;
-        stroke: #1E1B4B !important;
-        color: #1E1B4B !important;
+        fill: #111111 !important;
+        stroke: #111111 !important;
+        color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-baseweb="tag"] {
         background: #E7F6FC !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         border-radius: 999px !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-baseweb="tag"] span {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_snapshot"],
@@ -9453,8 +9453,8 @@ st.markdown(
 
     html body .stApp [data-testid="stMain"] .sp-calendar-stat-label,
     html body .stApp [data-testid="stMain"] .sp-calendar-stat-label * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1rem !important;
         font-weight: 600 !important;
         line-height: 1.25 !important;
@@ -9471,8 +9471,8 @@ st.markdown(
 
     html body .stApp [data-testid="stMain"] .sp-calendar-stat-value,
     html body .stApp [data-testid="stMain"] .sp-calendar-stat-value * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.85rem !important;
         font-weight: 800 !important;
         line-height: 1.1 !important;
@@ -9565,7 +9565,7 @@ st.markdown(
     .sp-matcher-callout-icon {
         width: 1.35rem;
         height: 1.35rem;
-        color: #4F46E5;
+        color: #0E7C6F;
         flex: 0 0 auto;
         margin-top: 0.1rem;
     }
@@ -9577,8 +9577,8 @@ st.markdown(
     }
 
     .sp-matcher-callout p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.9rem !important;
         font-weight: 500 !important;
         line-height: 1.45 !important;
@@ -9586,8 +9586,8 @@ st.markdown(
     }
 
     .sp-matcher-callout strong {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 800 !important;
     }
 
@@ -9623,8 +9623,8 @@ st.markdown(
     }
 
     .sp-matcher-step-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.28rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -9644,8 +9644,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-testid="stWidgetLabel"],
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-testid="stWidgetLabel"] p,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-testid="stWidgetLabel"] label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.92rem !important;
         font-weight: 650 !important;
         margin-bottom: 8px !important;
@@ -9661,8 +9661,8 @@ st.markdown(
         border-radius: 12px !important;
         box-shadow: none !important;
         min-height: 2.6rem !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-baseweb="select"] > div:hover,
@@ -9684,16 +9684,16 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-baseweb="select"] div,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-testid="stSelectbox"] input,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-testid="stMultiSelect"] input {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         background: transparent !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-baseweb="select"] svg,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-testid="stSelectbox"] svg,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-testid="stMultiSelect"] svg {
-        color: #1E1B4B !important;
-        fill: #1E1B4B !important;
+        color: #111111 !important;
+        fill: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-baseweb="select"] [aria-disabled="true"],
@@ -9710,21 +9710,21 @@ st.markdown(
         background-color: #E7F6FC !important;
         border: 1px solid #B9E5F5 !important;
         border-radius: 999px !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 650 !important;
         padding: 0.15rem 0.45rem 0.15rem 0.65rem !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-baseweb="tag"] span {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-baseweb="tag"] svg,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-baseweb="tag"] [role="presentation"] {
-        color: #4F46E5 !important;
-        fill: #4F46E5 !important;
+        color: #0E7C6F !important;
+        fill: #0E7C6F !important;
     }
 
     .sp-matcher-slider-head {
@@ -9734,8 +9734,8 @@ st.markdown(
     }
 
     .sp-matcher-slider-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.92rem !important;
         font-weight: 650 !important;
         line-height: 1.35 !important;
@@ -9805,8 +9805,8 @@ st.markdown(
         border: 1px solid #B9E5F5 !important;
         border-radius: 8px !important;
         box-shadow: 0 2px 6px rgba(8, 60, 93, 0.08) !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.78rem !important;
         font-weight: 750 !important;
         line-height: 1.2 !important;
@@ -9820,15 +9820,15 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_math_v2"] [data-testid="stSliderThumbValue"] [data-testid="stMarkdownContainer"] {
         background: transparent !important;
         background-color: transparent !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         margin: 0 !important;
         padding: 0 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_math_v2"] [data-baseweb="slider"] > div:not([role="slider"]) {
         height: 4px !important;
-        background-color: #4F46E5 !important;
+        background-color: #0E7C6F !important;
         background-blend-mode: hue !important;
         border: none !important;
         box-shadow: none !important;
@@ -9836,8 +9836,8 @@ st.markdown(
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_math_v2"] [data-testid="stSlider"] [role="slider"] {
-        background: #4F46E5 !important;
-        background-color: #4F46E5 !important;
+        background: #0E7C6F !important;
+        background-color: #0E7C6F !important;
         background-image: none !important;
         border: 2px solid #FFFFFF !important;
         border-radius: 50% !important;
@@ -9859,16 +9859,16 @@ st.markdown(
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-testid="stExpander"] summary {
         padding: 16px 20px !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
         font-size: 1.05rem !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-testid="stExpander"] summary svg,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-testid="stExpander"] summary [data-testid="stExpanderIcon"] {
-        color: #4F46E5 !important;
-        fill: #4F46E5 !important;
+        color: #0E7C6F !important;
+        fill: #0E7C6F !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-testid="stExpanderDetails"],
@@ -9879,8 +9879,8 @@ st.markdown(
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-testid="stCheckbox"] label,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_quiz"] [data-testid="stCheckbox"] p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_submit"] {
@@ -9890,8 +9890,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_submit"] .stButton > button,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_submit"] .stButton > button:focus,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_submit"] .stButton > button:active {
-        background: #4F46E5 !important;
-        background-color: #4F46E5 !important;
+        background: #0E7C6F !important;
+        background-color: #0E7C6F !important;
         border: 1px solid #018FC7 !important;
         border-radius: 12px !important;
         box-shadow: 0 6px 16px rgba(1, 143, 199, 0.18) !important;
@@ -9911,8 +9911,8 @@ st.markdown(
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_submit"] .stButton > button:hover {
-        background: #4338CA !important;
-        background-color: #4338CA !important;
+        background: #0B6E62 !important;
+        background-color: #0B6E62 !important;
         border-color: #0178A8 !important;
     }
 
@@ -9938,7 +9938,7 @@ st.markdown(
     html:has(.sp-matcher-callout) [data-baseweb="menu"],
     html:has(.sp-matcher-callout) [role="listbox"] {
         background: #FFFFFF !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
         border: 1px solid #D5DEE6 !important;
         border-radius: 12px !important;
         box-shadow: 0 10px 24px rgba(8, 60, 93, 0.12) !important;
@@ -9946,14 +9946,14 @@ st.markdown(
 
     html:has(.sp-matcher-callout) [data-baseweb="popover"] li,
     html:has(.sp-matcher-callout) [role="option"] {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html:has(.sp-matcher-callout) [role="option"]:hover,
     html:has(.sp-matcher-callout) [role="option"][aria-selected="true"] {
         background: #E7F6FC !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
     }
 
     @media (max-width: 768px) {
@@ -10010,8 +10010,8 @@ st.markdown(
     }
 
     .sp-stemq-page-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.32rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -10055,8 +10055,8 @@ st.markdown(
     }
 
     .sp-stemq-card-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.2rem !important;
         font-weight: 800 !important;
         line-height: 1.28 !important;
@@ -10077,8 +10077,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_form"] [data-testid="stWidgetLabel"],
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_form"] [data-testid="stWidgetLabel"] p,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_form"] [data-testid="stWidgetLabel"] label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.94rem !important;
         font-weight: 700 !important;
         line-height: 1.4 !important;
@@ -10093,8 +10093,8 @@ st.markdown(
         border-radius: 12px !important;
         box-shadow: none !important;
         min-height: 2.55rem !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_form"] [data-baseweb="select"] > div:hover,
@@ -10113,15 +10113,15 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_form"] [data-baseweb="select"] span,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_form"] [data-baseweb="select"] div,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_form"] [data-testid="stSelectbox"] input {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         background: transparent !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_form"] [data-baseweb="select"] svg,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_form"] [data-testid="stSelectbox"] svg {
-        color: #1E1B4B !important;
-        fill: #1E1B4B !important;
+        color: #111111 !important;
+        fill: #111111 !important;
     }
 
     /* 2-column question grid — last odd card stays single-column */
@@ -10188,8 +10188,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-testid="stWidgetLabel"],
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-testid="stWidgetLabel"] p,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-testid="stWidgetLabel"] label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.93rem !important;
         font-weight: 700 !important;
         line-height: 1.38 !important;
@@ -10225,8 +10225,8 @@ st.markdown(
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-testid="stSliderThumbValue"] {
-        background: #4F46E5 !important;
-        background-color: #4F46E5 !important;
+        background: #0E7C6F !important;
+        background-color: #0E7C6F !important;
         border: 1px solid #018FC7 !important;
         border-radius: 8px !important;
         box-shadow: 0 2px 6px rgba(8, 60, 93, 0.14) !important;
@@ -10270,8 +10270,8 @@ st.markdown(
 
     /* Active fill segment only (direct child of the track) */
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-baseweb="slider"] > div:not([role="slider"]) > div {
-        background: #4F46E5 !important;
-        background-color: #4F46E5 !important;
+        background: #0E7C6F !important;
+        background-color: #0E7C6F !important;
         background-image: none !important;
         background-blend-mode: normal !important;
         border: none !important;
@@ -10279,8 +10279,8 @@ st.markdown(
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-testid="stSlider"] [role="slider"] {
-        background: #4F46E5 !important;
-        background-color: #4F46E5 !important;
+        background: #0E7C6F !important;
+        background-color: #0E7C6F !important;
         background-image: none !important;
         border: 2px solid #FFFFFF !important;
         border-radius: 50% !important;
@@ -10327,8 +10327,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button:focus,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button:active {
-        background: #4F46E5 !important;
-        background-color: #4F46E5 !important;
+        background: #0E7C6F !important;
+        background-color: #0E7C6F !important;
         border: 1px solid #018FC7 !important;
         border-radius: 12px !important;
         box-shadow: 0 6px 16px rgba(1, 143, 199, 0.18) !important;
@@ -10348,8 +10348,8 @@ st.markdown(
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button:hover {
-        background: #4338CA !important;
-        background-color: #4338CA !important;
+        background: #0B6E62 !important;
+        background-color: #0B6E62 !important;
         border-color: #0178A8 !important;
     }
 
@@ -10375,7 +10375,7 @@ st.markdown(
     html:has(.sp-stemq-page-title) [data-baseweb="menu"],
     html:has(.sp-stemq-page-title) [role="listbox"] {
         background: #FFFFFF !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
         border: 1px solid #D5DEE6 !important;
         border-radius: 12px !important;
         box-shadow: 0 10px 24px rgba(8, 60, 93, 0.12) !important;
@@ -10383,14 +10383,14 @@ st.markdown(
 
     html:has(.sp-stemq-page-title) [data-baseweb="popover"] li,
     html:has(.sp-stemq-page-title) [role="option"] {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html:has(.sp-stemq-page-title) [role="option"]:hover,
     html:has(.sp-stemq-page-title) [role="option"][aria-selected="true"] {
         background: #E7F6FC !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
     }
 
     @media (max-width: 768px) {
@@ -10430,7 +10430,7 @@ st.markdown(
         padding: 0.85rem 1.2rem !important;
         margin: 0 0 1.5rem 0 !important;
         border-radius: 16px !important;
-        box-shadow: 0 8px 20px rgba(30, 27, 75, 0.049) !important;
+        box-shadow: 0 8px 20px rgba(17, 17, 17, 0.049) !important;
     }
 
     html body .stApp [data-testid="stMain"]:has([class*="st-key-feedback_page"]) .sp-page-header h1 {
@@ -10484,7 +10484,7 @@ st.markdown(
     .sp-fb-callout-icon {
         width: 1.35rem;
         height: 1.35rem;
-        color: #4F46E5;
+        color: #0E7C6F;
         flex: 0 0 auto;
         margin-top: 0.1rem;
     }
@@ -10496,8 +10496,8 @@ st.markdown(
     }
 
     .sp-fb-callout p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.9rem !important;
         font-weight: 500 !important;
         line-height: 1.45 !important;
@@ -10559,8 +10559,8 @@ st.markdown(
     }
 
     .sp-fb-card-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.12rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -10579,8 +10579,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_page"] [data-testid="stWidgetLabel"],
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_page"] [data-testid="stWidgetLabel"] p,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_page"] [data-testid="stWidgetLabel"] label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.92rem !important;
         font-weight: 650 !important;
         margin-bottom: 8px !important;
@@ -10642,8 +10642,8 @@ st.markdown(
         border-right: 1.5px solid #D5DEE6 !important;
         border-radius: 0 !important;
         box-shadow: none !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         cursor: pointer !important;
         text-align: center !important;
         gap: 6px !important;
@@ -10661,8 +10661,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_overall"] [data-testid="stRadioGroup"] > *:nth-child(1) [data-testid="stRadioOption"]::after,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_overall"] [data-testid="stRadio"] [role="radiogroup"] > label::after {
         content: "Poor";
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.78rem !important;
         font-weight: 650 !important;
         line-height: 1.2 !important;
@@ -10731,8 +10731,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_overall"] [data-testid="stRadioGroup"] > label:has(input:checked)::after,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_overall"] [data-testid="stRadio"] [role="radiogroup"] > label:hover::after,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_overall"] [data-testid="stRadio"] [role="radiogroup"] > label:has(input:checked)::after {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         filter: none !important;
         opacity: 1 !important;
     }
@@ -10912,8 +10912,8 @@ st.markdown(
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_ease"] [data-testid="stSliderThumbValue"] {
-        background: #4F46E5 !important;
-        background-color: #4F46E5 !important;
+        background: #0E7C6F !important;
+        background-color: #0E7C6F !important;
         background-image: none !important;
         border: 1px solid #018FC7 !important;
         border-radius: 6px !important;
@@ -10953,14 +10953,14 @@ st.markdown(
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_ease"] [data-baseweb="slider"] > div:not([role="slider"]) > div {
-        background-color: #4F46E5 !important;
+        background-color: #0E7C6F !important;
         background-blend-mode: hue !important;
         border-radius: 999px !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_ease"] [data-testid="stSlider"] [role="slider"] {
-        background: #4F46E5 !important;
-        background-color: #4F46E5 !important;
+        background: #0E7C6F !important;
+        background-color: #0E7C6F !important;
         background-image: none !important;
         border: 2px solid #FFFFFF !important;
         border-radius: 50% !important;
@@ -10991,8 +10991,8 @@ st.markdown(
         border: 1px solid #D5DEE6 !important;
         border-radius: 12px !important;
         box-shadow: none !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_page"] [data-baseweb="select"] > div:hover,
@@ -11015,29 +11015,29 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_page"] [data-baseweb="select"] div,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_page"] [data-testid="stSelectbox"] input,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_page"] [data-testid="stMultiSelect"] input {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         background: transparent !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_page"] [data-baseweb="select"] svg,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_page"] [data-testid="stSelectbox"] svg {
-        color: #1E1B4B !important;
-        fill: #1E1B4B !important;
+        color: #111111 !important;
+        fill: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_page"] [data-baseweb="tag"] {
         background: #E7F6FC !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         border: 1px solid #B9E5F5 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_recommend"] [data-testid="stRadio"] label,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_recommend"] [data-testid="stRadio"] p,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_recommend"] [data-testid="stRadio"] span {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] {
@@ -11054,8 +11054,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button:focus,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button:active {
-        background: #4F46E5 !important;
-        background-color: #4F46E5 !important;
+        background: #0E7C6F !important;
+        background-color: #0E7C6F !important;
         border: 1px solid #018FC7 !important;
         border-radius: 12px !important;
         box-shadow: 0 6px 16px rgba(1, 143, 199, 0.18) !important;
@@ -11075,8 +11075,8 @@ st.markdown(
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button:hover {
-        background: #4338CA !important;
-        background-color: #4338CA !important;
+        background: #0B6E62 !important;
+        background-color: #0B6E62 !important;
         border-color: #0178A8 !important;
     }
 
@@ -11122,8 +11122,8 @@ st.markdown(
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-feedback_page"]) [class*="st-key-feedback_submit"] [data-testid="stAlert"] *:not(a):not(svg):not(path):not([data-testid="stIconMaterial"]):not([class*="material-symbols"]):not([class*="material-icons"]) {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     @media (max-width: 900px) {
@@ -11139,7 +11139,7 @@ html:has([class*="st-key-feedback_page"]) [data-baseweb="popover"],
 html:has([class*="st-key-feedback_page"]) [data-baseweb="menu"],
 html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background: #FFFFFF !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
         border: 1px solid #D5DEE6 !important;
         border-radius: 12px !important;
         box-shadow: 0 10px 24px rgba(8, 60, 93, 0.12) !important;
@@ -11147,14 +11147,14 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     html:has([class*="st-key-feedback_page"]) [data-baseweb="popover"] li,
     html:has([class*="st-key-feedback_page"]) [role="option"] {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html:has([class*="st-key-feedback_page"]) [role="option"]:hover,
     html:has([class*="st-key-feedback_page"]) [role="option"][aria-selected="true"] {
         background: #E7F6FC !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
     }
 
     @media (max-width: 900px) {
@@ -11265,8 +11265,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stWidgetLabel"] p,
     html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] label,
     html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] label p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.84rem !important;
         font-weight: 700 !important;
         line-height: 1.25 !important;
@@ -11289,8 +11289,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         border-radius: 12px !important;
         min-height: 2.65rem !important;
         box-shadow: none !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="input"] > div:hover,
@@ -11309,8 +11309,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] input,
     html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="select"] span:not([class*="Placeholder"]):not([data-baseweb="placeholder"]) {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.9rem !important;
         background: transparent !important;
     }
@@ -11324,8 +11324,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background-color: #E7F6FC !important;
         border: 1px solid #B9E5F5 !important;
         border-radius: 999px !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 650 !important;
         font-size: 0.78rem !important;
         line-height: 1.25 !important;
@@ -11339,8 +11339,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="tag"] span,
     html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="tag"] div {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         white-space: normal !important;
         overflow-wrap: anywhere !important;
         word-break: break-word !important;
@@ -11350,8 +11350,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="tag"] svg,
     html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="tag"] [role="presentation"],
     html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="tag"] path {
-        color: #4F46E5 !important;
-        fill: #4F46E5 !important;
+        color: #0E7C6F !important;
+        fill: #0E7C6F !important;
     }
 
     /* Keep long selections wrapping inside the control */
@@ -11381,8 +11381,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         font-size: 0.98rem !important;
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
-        background: linear-gradient(135deg, #4F46E5 0%, #0078A8 100%) !important;
-        background-color: #4F46E5 !important;
+        background: linear-gradient(135deg, #0E7C6F 0%, #0078A8 100%) !important;
+        background-color: #0E7C6F !important;
         border: 1px solid #0078A8 !important;
         box-shadow: 0 6px 14px rgba(1, 143, 199, 0.2) !important;
     }
@@ -11445,8 +11445,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-opp-filter-chip-label {
         display: block;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.01em;
@@ -11471,8 +11471,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background: #E7F6FC;
         border: 1px solid #B9E5F5;
         border-radius: 999px;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.98rem;
         font-weight: 700;
         line-height: 1.35;
@@ -11537,7 +11537,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         font-size: 1.35rem !important;
         line-height: 1.2 !important;
         font-weight: 800 !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
     }
 
     .sp-best-match-card .sp-rec-match-insufficient .sp-rec-match-value {
@@ -11561,7 +11561,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         font-size: 0.78rem !important;
         line-height: 1.3 !important;
         font-weight: 650 !important;
-        color: #1E1B4B !important;
+        color: #111111 !important;
         text-align: right;
     }
 
@@ -11574,7 +11574,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     .sp-best-match-card .sp-rec-match-strong .sp-rec-match-value {
-        color: #1E1B4B !important;
+        color: #111111 !important;
     }
 
     .sp-best-match-card .sp-rec-match-confirm .sp-rec-match-value {
@@ -11624,7 +11624,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         font-weight: 700;
         letter-spacing: 0.02em;
         text-transform: uppercase;
-        color: #1E1B4B;
+        color: #111111;
         margin-bottom: 0.35rem;
     }
 
@@ -11642,7 +11642,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     .sp-opp-page-indicator {
         margin: 0.55rem 0 0;
         text-align: center;
-        color: #1E1B4B;
+        color: #111111;
         font-weight: 600;
     }
 
@@ -11795,8 +11795,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     .sp-admin-section-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.22rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -11842,8 +11842,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     .sp-admin-stat-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.78rem !important;
         font-weight: 750 !important;
         line-height: 1.3 !important;
@@ -11852,8 +11852,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     .sp-admin-stat-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 2rem !important;
         font-weight: 800 !important;
         line-height: 1.1 !important;
@@ -11901,8 +11901,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     .sp-admin-panel-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.95rem !important;
         font-weight: 750 !important;
         line-height: 1.3 !important;
@@ -11936,8 +11936,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     .sp-admin-bar-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.78rem !important;
         font-weight: 650 !important;
         line-height: 1.2 !important;
@@ -11954,7 +11954,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-admin-bar-fill {
         height: 100%;
-        background: linear-gradient(90deg, #4F46E5, #38BDF8);
+        background: linear-gradient(90deg, #0E7C6F, #38BDF8);
         border-radius: 999px;
         min-width: 0;
     }
@@ -11986,8 +11986,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     .sp-admin-feature-name {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.88rem !important;
         font-weight: 650 !important;
         margin: 0 !important;
@@ -11995,8 +11995,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     .sp-admin-feature-count {
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-size: 0.82rem !important;
         font-weight: 750 !important;
         white-space: nowrap;
@@ -12043,8 +12043,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     .sp-admin-feedback-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.78rem !important;
         font-weight: 750 !important;
         line-height: 1.3 !important;
@@ -12074,8 +12074,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         border: 1px solid #B9E5F5;
         border-radius: 999px;
         padding: 0.22rem 0.6rem;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.78rem !important;
         font-weight: 650 !important;
         line-height: 1.3 !important;
@@ -12086,8 +12086,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         border: 1px solid #B9E5F5;
         border-radius: 12px;
         padding: 0.8rem 0.95rem;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.9rem !important;
         font-weight: 500 !important;
         line-height: 1.45 !important;
@@ -12139,16 +12139,16 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     .sp-admin-pathway-list {
         margin: 0.35rem 0 0.55rem 0;
         padding-left: 1.1rem;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.88rem !important;
         line-height: 1.45 !important;
     }
 
     .sp-admin-pathway-list li {
         margin: 0 0 0.35rem 0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     .sp-admin-pathway-reason {
@@ -12159,8 +12159,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     .sp-admin-pathway-subtitle {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.86rem !important;
         font-weight: 700 !important;
         margin: 0.65rem 0 0.2rem 0 !important;
@@ -12171,7 +12171,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         align-items: flex-start;
         gap: 0.55rem;
         background: #FFFFFF;
-        border: 1px solid rgba(79, 70, 229, 0.35);
+        border: 1px solid rgba(14, 124, 111, 0.35);
         border-radius: 12px;
         padding: 0.7rem 0.9rem;
         margin: 0 0 1rem 0;
@@ -12179,8 +12179,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     .sp-admin-private-banner p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.84rem !important;
         font-weight: 500 !important;
         line-height: 1.45 !important;
@@ -12209,8 +12209,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         padding: 0.62rem 0.75rem;
         vertical-align: top;
         border-bottom: 1px solid rgba(8, 59, 92, 0.1);
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.86rem !important;
         line-height: 1.35 !important;
     }
@@ -12304,13 +12304,13 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         padding: 1.25rem 1.35rem 1.2rem;
         margin: 0.15rem 0 0.85rem 0;
         box-sizing: border-box;
-        color: #1E1B4B;
+        color: #111111;
     }
 
     .sp-major-direction-kicker {
         margin: 0 0 0.55rem 0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.05rem !important;
         font-weight: 800 !important;
         letter-spacing: -0.01em;
@@ -12323,8 +12323,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background: #E7F6FC;
         border: 1px solid #B5DFF0;
         border-radius: 999px;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         padding: 0.24rem 0.72rem;
         font-size: 0.78rem !important;
         font-weight: 700 !important;
@@ -12334,8 +12334,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-major-direction-name {
         margin: 0 0 0.55rem 0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.65rem !important;
         font-weight: 800 !important;
         letter-spacing: -0.025em;
@@ -12354,8 +12354,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-major-direction-why-label {
         margin: 0 0 0.4rem 0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.84rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -12374,8 +12374,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background: #E7F6FC;
         border: 1px solid #B5DFF0;
         border-radius: 999px;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         padding: 0.28rem 0.7rem;
         font-size: 0.8rem !important;
         font-weight: 650 !important;
@@ -12388,8 +12388,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         border: 1px solid #B9E5F5;
         border-radius: 10px;
         padding: 0.55rem 0.75rem;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.84rem !important;
         font-weight: 550 !important;
         line-height: 1.4 !important;
@@ -12397,8 +12397,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-career-explore-heading {
         margin: 0 0 0.25rem 0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.35rem !important;
         font-weight: 800 !important;
         letter-spacing: -0.02em;
@@ -12437,8 +12437,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-career-explore-highlight-label {
         margin: 0 0 0.2rem 0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.72rem !important;
         font-weight: 750 !important;
         line-height: 1.25 !important;
@@ -12450,8 +12450,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-career-explore-highlight-value {
         margin: 0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.15rem !important;
         font-weight: 800 !important;
         letter-spacing: -0.02em;
@@ -12482,8 +12482,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-career-explore-outlook-label {
         margin: 0 0 0.25rem 0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.74rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -12542,7 +12542,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         box-shadow: 0 4px 14px rgba(8, 60, 93, 0.055);
         padding: 1.15rem 1.2rem 1.1rem;
         box-sizing: border-box;
-        color: #1E1B4B;
+        color: #111111;
         height: 100%;
         width: 100%;
         max-width: 100%;
@@ -12552,8 +12552,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-career-explore-title {
         margin: 0 0 0.55rem 0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.32rem !important;
         font-weight: 800 !important;
         letter-spacing: -0.02em;
@@ -12584,8 +12584,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         align-items: center;
         background: #E7F6FC;
         border: 1px solid #B5DFF0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         border-radius: 999px;
         padding: 0.24rem 0.72rem;
         font-size: 0.82rem !important;
@@ -12604,8 +12604,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-career-explore-section-label {
         margin: 0 0 0.45rem 0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.94rem !important;
         font-weight: 800 !important;
         letter-spacing: -0.01em;
@@ -12634,8 +12634,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-career-explore-stat-label {
         margin: 0 0 0.22rem 0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.74rem !important;
         font-weight: 750 !important;
         line-height: 1.25 !important;
@@ -12643,8 +12643,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-career-explore-stat-value {
         margin: 0 0 0.14rem 0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.28rem !important;
         font-weight: 800 !important;
         letter-spacing: -0.025em;
@@ -12671,8 +12671,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background: #FFFFFF;
         border: 1px solid #C9D4DE;
         border-radius: 999px;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         padding: 0.3rem 0.78rem;
         font-size: 0.84rem !important;
         font-weight: 700 !important;
@@ -12692,8 +12692,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background: #E7F6FC;
         border: 1px solid #B5DFF0;
         border-radius: 999px;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         padding: 0.24rem 0.68rem;
         font-size: 0.78rem !important;
         font-weight: 650 !important;
@@ -12714,8 +12714,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-career-explore-extra-label {
         margin: 0 0 0.3rem 0;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.8rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -12736,8 +12736,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         border: 1px solid #B9E5F5;
         border-radius: 10px;
         padding: 0.55rem 0.7rem;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.8rem !important;
         font-weight: 550 !important;
         line-height: 1.4 !important;
@@ -12746,8 +12746,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     .sp-career-explore-link {
         display: inline-flex;
         margin-top: 0.55rem;
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-size: 0.82rem !important;
         font-weight: 700 !important;
         text-decoration: none !important;
@@ -12821,7 +12821,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         --sp-app-text-soft: #A9CBDC;
         --sp-app-cyan: #38BDF8;
         --sp-app-teal: #14B8A6;
-        --sp-app-gradient: linear-gradient(90deg, #4F46E5 0%, #0F8577 100%);
+        --sp-app-gradient: linear-gradient(90deg, #0E7C6F 0%, #2BB3A3 100%);
         --sp-app-shadow: 0 10px 28px rgba(0, 12, 28, 0.28);
         --sp-app-content-max: 1080px;
     }
@@ -12831,7 +12831,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"],
     html body .stApp:has(.sp-app-shell) [data-testid="stMainBlockContainer"],
     html body .stApp:has(.sp-app-shell) section[data-testid="stMain"] {
-        background: linear-gradient(180deg, #F5F5FB 0%, #F5F5FB 48%, #F5F5FB 100%) !important;
+        background: linear-gradient(180deg, #F4F8F7 0%, #F4F8F7 48%, #F4F8F7 100%) !important;
         color: var(--sp-app-text-muted) !important;
     }
 
@@ -13218,7 +13218,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         right: -100px;
         top: -120px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(79, 70, 229, 0.14) 0%, rgba(79, 70, 229, 0.0) 70%);
+        background: radial-gradient(circle, rgba(14, 124, 111, 0.14) 0%, rgba(14, 124, 111, 0.0) 70%);
         pointer-events: none;
     }
 
@@ -13230,13 +13230,13 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         left: -80px;
         bottom: -110px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(79, 70, 229, 0.12) 0%, rgba(79, 70, 229, 0.0) 70%);
+        background: radial-gradient(circle, rgba(14, 124, 111, 0.12) 0%, rgba(14, 124, 111, 0.0) 70%);
         pointer-events: none;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-hero .sp-kicker {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         letter-spacing: 0.11em !important;
         font-size: 0.72rem !important;
         font-weight: 750 !important;
@@ -13245,8 +13245,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-hero h1 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: clamp(1.55rem, 2.2vw, 1.95rem) !important;
         font-weight: 800 !important;
         letter-spacing: -0.03em !important;
@@ -13255,8 +13255,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-hero p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.98rem !important;
         line-height: 1.55 !important;
         max-width: 40rem !important;
@@ -13267,26 +13267,26 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stHeading"] h1,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stHeading"] h2,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stHeading"] h3 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-section-subtitle {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stDivider"] hr {
-        border-color: #E2E1F2 !important;
-        background: rgba(79, 70, 229, 0.14) !important;
+        border-color: #D9E8E4 !important;
+        background: rgba(14, 124, 111, 0.14) !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-metric,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-app-metric {
         background: #FFFFFF !important;
-        border: 1px solid #E2E1F2 !important;
+        border: 1px solid #D9E8E4 !important;
         border-radius: 14px !important;
-        box-shadow: 0 8px 20px rgba(30, 27, 75, 0.07) !important;
+        box-shadow: 0 8px 20px rgba(17, 17, 17, 0.07) !important;
         position: relative;
         overflow: hidden;
     }
@@ -13304,65 +13304,65 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-metric-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.28rem !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-metric-label {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-empty,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-app-info {
         background: #FFFFFF !important;
-        border: 1px solid #E2E1F2 !important;
-        box-shadow: 0 6px 16px rgba(30, 27, 75, 0.056) !important;
+        border: 1px solid #D9E8E4 !important;
+        box-shadow: 0 6px 16px rgba(17, 17, 17, 0.056) !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-empty p,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-app-info p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-card {
         background: #FFFFFF !important;
-        border: 1px solid #E2E1F2 !important;
+        border: 1px solid #D9E8E4 !important;
         border-radius: 16px !important;
-        box-shadow: 0 8px 22px rgba(30, 27, 75, 0.077) !important;
+        box-shadow: 0 8px 22px rgba(17, 17, 17, 0.077) !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-card h3,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-card-title,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-label,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-stat-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-card-copy {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-tag,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-deadline-pill {
         background: #FDE3DC !important;
         border: 1px solid #F6B8A6 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-action-title {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-action-copy {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"],
@@ -13370,9 +13370,9 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-dash_journey_card_"]) {
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
-        border: 1px solid #E2E1F2 !important;
+        border: 1px solid #D9E8E4 !important;
         border-radius: 16px !important;
-        box-shadow: 0 8px 20px rgba(30, 27, 75, 0.07) !important;
+        box-shadow: 0 8px 20px rgba(17, 17, 17, 0.07) !important;
         padding: 1.35rem 1.35rem 1.25rem !important;
         transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease !important;
         height: 100% !important;
@@ -13383,8 +13383,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-dash_journey_card_"]):hover {
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
-        border-color: rgba(79, 70, 229, 0.35) !important;
-        box-shadow: 0 14px 28px rgba(30, 27, 75, 0.08) !important;
+        border-color: rgba(14, 124, 111, 0.35) !important;
+        box-shadow: 0 14px 28px rgba(17, 17, 17, 0.08) !important;
         transform: translateY(-3px) !important;
         filter: none !important;
         cursor: default !important;
@@ -13394,19 +13394,19 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:focus,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:active {
-        background: linear-gradient(90deg, #4F46E5 0%, #4F46E5 100%) !important;
-        background-color: #4F46E5 !important;
+        background: linear-gradient(90deg, #0E7C6F 0%, #0E7C6F 100%) !important;
+        background-color: #0E7C6F !important;
         border: 1px solid transparent !important;
         border-radius: 10px !important;
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
         font-weight: 750 !important;
-        box-shadow: 0 4px 14px rgba(30, 27, 75, 0.056) !important;
+        box-shadow: 0 4px 14px rgba(17, 17, 17, 0.056) !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:hover {
-        background: linear-gradient(90deg, #4338CA 0%, #4338CA 100%) !important;
-        background-color: #4338CA !important;
+        background: linear-gradient(90deg, #0B6E62 0%, #0B6E62 100%) !important;
+        background-color: #0B6E62 !important;
         border-color: transparent !important;
         transform: translateY(-1px) !important;
     }
@@ -13421,15 +13421,15 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:not(:has([class*="st-key-dash_journey_card_"])):not(:has([class*="st-key-dash_continue_journey"])):not(:has([class*="st-key-dash_continue_heading"])):not(:has([class*="st-key-dash_current_direction_heading"])):not(:has([class*="st-key-stem_interests_heading_wrapper"])):not(:has([class*="st-key-dash_journey_metrics"])) {
         background: #FFFFFF !important;
-        border: 1px solid #E2E1F2 !important;
+        border: 1px solid #D9E8E4 !important;
         border-radius: 16px !important;
-        box-shadow: 0 8px 20px rgba(30, 27, 75, 0.063) !important;
+        box-shadow: 0 8px 20px rgba(17, 17, 17, 0.063) !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:not(:has([class*="st-key-dash_journey_card_"])):hover {
         background: #FFFFFF !important;
-        border: 1px solid #E2E1F2 !important;
-        box-shadow: 0 8px 20px rgba(30, 27, 75, 0.063) !important;
+        border: 1px solid #D9E8E4 !important;
+        box-shadow: 0 8px 20px rgba(17, 17, 17, 0.063) !important;
         transform: none !important;
     }
 
@@ -13437,12 +13437,12 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"] span,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"] div,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stMarkdownContainer"] p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-update_profile_button_wrapper"] .stButton > button {
-        background: linear-gradient(90deg, #4F46E5 0%, #4F46E5 100%) !important;
+        background: linear-gradient(90deg, #0E7C6F 0%, #0E7C6F 100%) !important;
         border: 1px solid transparent !important;
         color: #FFFFFF !important;
         font-weight: 750 !important;
@@ -13508,8 +13508,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
  html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stHeadingWithActionElements"] h1 *,
  html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stHeadingWithActionElements"] h2 *,
  html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stHeadingWithActionElements"] h3 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* --- Supporting copy on dark navy (captions, markdown, labels) --- */
@@ -13528,8 +13528,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stWidgetLabel"] p,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stWidgetLabel"] *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] label p {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     /* Markdown headings rendered outside light cards */
@@ -13541,8 +13541,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"] > h2 *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"] > h3 *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"] > h4 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Links on dark backgrounds */
@@ -13550,29 +13550,29 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] a:visited,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"] a,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"] a:visited {
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] a:hover,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"] a:hover {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     /* Tabs on dark shell */
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stTabs"] [role="tab"],
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stTabs"] [role="tab"] p,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stTabs"] [role="tab"] span {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stTabs"] [role="tab"][aria-selected="true"],
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stTabs"] [role="tab"][aria-selected="true"] p,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stTabs"] [role="tab"][aria-selected="true"] span {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* --- Light surfaces: restore dark navy text ---
@@ -13589,8 +13589,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMetric"] *:not(svg):not(path):not([data-testid="stIconMaterial"]),
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stDataFrame"],
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stDataFrame"] *:not(svg):not(path) {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Dashboard dark bordered cards — light text (not the light-surface navy) */
@@ -13601,8 +13601,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stMarkdownContainer"] p,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"],
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"] * {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"] h1,
@@ -13612,8 +13612,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stHeading"] h1,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stHeading"] h2,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stHeading"] h3 {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:not(:has(.sp-hero)) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"],
@@ -13626,8 +13626,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stForm"] [data-testid="stCaptionContainer"] *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stExpander"] [data-testid="stCaptionContainer"],
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stExpander"] [data-testid="stCaptionContainer"] * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Links inside light cards stay readable navy/cyan-on-light */
@@ -13639,15 +13639,15 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stExpander"] a:visited,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stAlert"] a,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stAlert"] a:visited {
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:not(:has(.sp-hero)) [data-testid="stVerticalBlockBorderWrapper"] a:hover,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stForm"] a:hover,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stExpander"] a:hover {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Typed input text stays dark/black on white fields */
@@ -13657,9 +13657,9 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-baseweb="textarea"] textarea,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-baseweb="select"] [data-testid="stMarkdownContainer"],
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-baseweb="select"] input {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
-        caret-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        caret-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] input::placeholder,
@@ -13680,8 +13680,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-profile-metric-value *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-profile-stage,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-profile-stage * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-profile-summary-subtitle,
@@ -13701,8 +13701,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-stat-value,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-hero h1,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-hero h1 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-dash-metric-label,
@@ -13712,55 +13712,55 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-section-subtitle,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-hero p,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) .sp-hero p * {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .sp-dash-action-title,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-dash_journey_card_"]) .sp-dash-action-title,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-dash_journey_card_"]) .sp-dash-action-title * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .sp-dash-action-copy,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-dash_journey_card_"]) .sp-dash-action-copy,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-dash_journey_card_"]) .sp-dash-action-copy * {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has(.sp-dash-card) .sp-dash-card-title,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has(.sp-dash-card) .sp-dash-card h3,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has(.sp-dash-card) .sp-dash-label,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has(.sp-dash-card) .sp-dash-stat-value {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has(.sp-dash-card) .sp-dash-card-copy,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has(.sp-dash-card) p {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     /* Page headers (gradient banners) stay bright */
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-page-header h1,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-page-header h1 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-page-header p,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-page-header p * {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-page-header .sp-kicker,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-page-header .sp-kicker * {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     /* Keep gradient/action button labels dark on cyan-teal fills */
@@ -13814,8 +13814,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] [data-testid="stPageLink-NavLink"],
     html body .stApp [data-testid="stMain"] [data-testid="stPageLink-NavLink"]:visited,
     html body .stApp [data-testid="stMain"] [data-testid="stPageLink-NavLink"]:hover {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
     }
 
@@ -13846,8 +13846,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] [data-testid="stDownloadButton"] button span,
     html body .stApp [data-testid="stMain"] [data-testid="stPageLink"] a p,
     html body .stApp [data-testid="stMain"] [data-testid="stPageLink"] a span {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
     }
 
@@ -13861,8 +13861,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] [data-testid="stPageLink-NavLink"]:hover {
         background: #EAF7FC !important;
         background-color: #EAF7FC !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Disabled: still readable muted blue-gray (not nearly invisible) */
@@ -13896,8 +13896,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         html body .stApp [data-testid="stMain"] button[kind="secondary"] *,
         html body .stApp [data-testid="stMain"] .stLinkButton > a,
         html body .stApp [data-testid="stMain"] .stLinkButton > a * {
-            color: #1E1B4B !important;
-            -webkit-text-fill-color: #1E1B4B !important;
+            color: #111111 !important;
+            -webkit-text-fill-color: #111111 !important;
             font-weight: 700 !important;
         }
 
@@ -13942,8 +13942,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
  html body .stApp [data-testid="stMain"] [class*="st-key-google_continue"] .stButton > button:active {
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
         position: relative !important;
         display: inline-flex !important;
@@ -13971,8 +13971,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] [class*="st-key-google_continue"] .stButton > button:active {
         background: #EAF7FC !important;
         background-color: #EAF7FC !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button:hover,
@@ -13993,8 +13993,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] [class*="st-key-google_continue"] .stButton > button:hover span,
     html body .stApp [data-testid="stMain"] [class*="st-key-google_continue"] .stButton > button:focus p,
     html body .stApp [data-testid="stMain"] [class*="st-key-google_continue"] .stButton > button:active p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
     }
 
@@ -14073,8 +14073,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         [class*="st-key-update_profile_button_wrapper"] *,
         [class*="st-key-dash_journey_card_"] *
     )):active {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
     }
 
@@ -14104,8 +14104,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         [class*="st-key-update_profile_button_wrapper"] *,
         [class*="st-key-dash_journey_card_"] *
     )) span {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
     }
 
@@ -14113,8 +14113,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         html body .stApp [data-testid="stMain"] [class*="st-key-google_continue"] .stButton > button,
         html body .stApp [data-testid="stMain"] [class*="st-key-google_continue"] .stButton > button p,
         html body .stApp [data-testid="stMain"] [class*="st-key-google_continue"] .stButton > button span {
-            color: #1E1B4B !important;
-            -webkit-text-fill-color: #1E1B4B !important;
+            color: #111111 !important;
+            -webkit-text-fill-color: #111111 !important;
             font-weight: 700 !important;
         }
 
@@ -14128,8 +14128,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
         html body .stApp [data-testid="stMain"] [class*="st-key-google_continue"] .stButton > button:hover {
             background: #EAF7FC !important;
-            color: #1E1B4B !important;
-            -webkit-text-fill-color: #1E1B4B !important;
+            color: #111111 !important;
+            -webkit-text-fill-color: #111111 !important;
         }
 
         html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button:hover {
@@ -14200,15 +14200,15 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:focus,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:active,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-dash_journey_card_"]) .stButton > button {
-        background: linear-gradient(90deg, #4F46E5 0%, #4F46E5 100%) !important;
-        background-color: #4F46E5 !important;
+        background: linear-gradient(90deg, #0E7C6F 0%, #0E7C6F 100%) !important;
+        background-color: #0E7C6F !important;
         border: 1px solid transparent !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:hover,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-dash_journey_card_"]) .stButton > button:hover {
-        background: linear-gradient(90deg, #4338CA 0%, #4338CA 100%) !important;
-        background-color: #4338CA !important;
+        background: linear-gradient(90deg, #0B6E62 0%, #0B6E62 100%) !important;
+        background-color: #0B6E62 !important;
         border-color: transparent !important;
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
@@ -14235,14 +14235,14 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     /* Page-level title + paragraph on dark navy */
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-stemq-page-title,
        html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-stemq-page-title * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-stemq-page-sub,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-stemq-page-sub * {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     /* Informational disclaimer on light background — readable dark text */
@@ -14256,20 +14256,20 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"]:has(.sp-rec-disclaimer) .sp-rec-disclaimer-text,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"]:has(.sp-rec-disclaimer) .sp-rec-disclaimer-text *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"]:has(.sp-rec-disclaimer) > div > p.sp-rec-disclaimer-text {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-rec-disclaimer-emphasis,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-rec-disclaimer-emphasis * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-rec-disclaimer-icon {
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
     }
 
     /* White/light questionnaire cards */
@@ -14277,8 +14277,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-stemq-card-title *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-stemq_major"] .sp-stemq-card-title,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-stemq_major"] .sp-stemq-card-title * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-stemq-card-hint,
@@ -14294,8 +14294,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-stemq_major"] [data-testid="stWidgetLabel"] *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-stemq_major"] [data-testid="stWidgetLabel"] p,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-stemq_form"] [class*="st-key-stemq_major"] label p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* STEM category names inside light slider cards — dark navy, not pale gray */
@@ -14307,8 +14307,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-stemq_s_"] label,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-stemq_s_"] label p,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-testid="stMarkdownContainer"] p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         opacity: 1 !important;
     }
 
@@ -14327,8 +14327,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
  html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-testid="stSliderThumbValue"] span,
  html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-testid="stSliderThumbValue"] [data-testid="stMarkdownContainer"],
  html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-testid="stSliderThumbValue"] [data-testid="stMarkdownContainer"] p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Direction / result cards on this page stay dark-navy text on white */
@@ -14336,8 +14336,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-stemq-page-title) .sp-stem-dir-title *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-stemq-page-title) .sp-stem-dir-score-value,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-stemq-page-title) .sp-stem-dir-majors-label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-stemq-page-title) .sp-stem-dir-why,
@@ -14357,14 +14357,14 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     /* Banner description */
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-fav-info-notice) .sp-page-header h1,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-fav-info-notice) .sp-page-header h1 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-fav-info-notice) .sp-page-header p,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-fav-info-notice) .sp-page-header p * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Informational notice under banner */
@@ -14377,7 +14377,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         margin: 0.35rem 0 0.85rem 0 !important;
         padding: 0.72rem 0.95rem !important;
         background: #FFFFFF !important;
-        border: 1px solid #4F46E5 !important;
+        border: 1px solid #0E7C6F !important;
         border-radius: 12px !important;
         box-shadow: none !important;
         box-sizing: border-box !important;
@@ -14391,9 +14391,9 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         height: 1.2rem !important;
         margin-top: 0.08rem !important;
         border-radius: 999px !important;
-        background: rgba(79, 70, 229, 0.14) !important;
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        background: rgba(14, 124, 111, 0.14) !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-size: 0.72rem !important;
         font-weight: 850 !important;
         font-style: italic !important;
@@ -14406,8 +14406,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"]:has(.sp-fav-info-notice) .sp-fav-info-notice-text,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"]:has(.sp-fav-info-notice) > div > p.sp-fav-info-notice-text {
         margin: 0 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.9rem !important;
         font-weight: 550 !important;
         line-height: 1.45 !important;
@@ -14423,15 +14423,15 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-fav-info-notice) [data-testid="stHeading"] h2,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-fav-info-notice) [data-testid="stHeading"] h1 *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-fav-info-notice) [data-testid="stHeading"] h2 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-fav-rank-hint,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-fav-rank-hint *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"]:has(.sp-fav-rank-hint) > p.sp-fav-rank-hint {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         font-size: 0.88rem !important;
         font-weight: 550 !important;
         line-height: 1.4 !important;
@@ -14447,8 +14447,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-fav-college-match,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-fav-college-initials,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-fav-college-rank {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-fav-college-location,
@@ -14475,7 +14475,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         margin: 0.35rem 0 0.85rem 0 !important;
         padding: 0.72rem 0.95rem !important;
         background: #FFFFFF !important;
-        border: 1px solid #4F46E5 !important;
+        border: 1px solid #0E7C6F !important;
         border-radius: 12px !important;
         box-shadow: none !important;
         box-sizing: border-box !important;
@@ -14489,9 +14489,9 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         height: 1.2rem !important;
         margin-top: 0.08rem !important;
         border-radius: 999px !important;
-        background: rgba(79, 70, 229, 0.14) !important;
-        color: #4F46E5 !important;
-        -webkit-text-fill-color: #4F46E5 !important;
+        background: rgba(14, 124, 111, 0.14) !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-size: 0.72rem !important;
         font-weight: 850 !important;
         font-style: italic !important;
@@ -14504,8 +14504,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stMarkdownContainer"]:has(.sp-opp-guide-notice) .sp-opp-guide-notice-text,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stMarkdownContainer"]:has(.sp-opp-guide-notice) > div > p.sp-opp-guide-notice-text {
         margin: 0 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.9rem !important;
         font-weight: 550 !important;
         line-height: 1.45 !important;
@@ -14513,8 +14513,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) .sp-opp-guide-emphasis,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) .sp-opp-guide-notice-text .sp-opp-guide-emphasis {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
     }
 
@@ -14541,8 +14541,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [data-testid="stHeading"] h1 *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [data-testid="stHeading"] h2 *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [data-testid="stHeading"] h3 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) .sp-page-header p,
@@ -14552,8 +14552,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [data-testid="stCaptionContainer"],
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [data-testid="stCaptionContainer"] *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [data-testid="stCaptionContainer"] p {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     /* White filter panel — dark navy labels (beat auth pale-gray labels) */
@@ -14562,8 +14562,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_filters"] [data-testid="stWidgetLabel] *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_filters"] label,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_filters"] label p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Entered / selected values stay dark and readable */
@@ -14577,8 +14577,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_filters"] [data-testid="stTextInput"] input,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_filters"] [data-baseweb="tag"],
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_filters"] [data-baseweb="tag"] span {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Placeholders: medium gray, still readable */
@@ -14602,8 +14602,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_snapshot"] .sp-calendar-stat-label *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_snapshot"] .sp-calendar-stat-value,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_snapshot"] .sp-calendar-stat-value * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) .sp-calendar-stat-note,
@@ -14627,9 +14627,9 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-profile-setup-page) section[data-testid="stMain"],
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stHeader"],
     html body .stApp:has(.sp-profile-setup-page) header[data-testid="stHeader"] {
-        background: linear-gradient(180deg, #F5F5FB 0%, #F5F5FB 48%, #F5F5FB 100%) !important;
-        background-color: #F5F5FB !important;
-        color: #4B4880 !important;
+        background: linear-gradient(180deg, #F4F8F7 0%, #F4F8F7 48%, #F4F8F7 100%) !important;
+        background-color: #F4F8F7 !important;
+        color: #3A3A3A !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMainBlockContainer"] {
@@ -14645,29 +14645,29 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     /* Blue-to-cyan header banner — keep gradient, refine chrome */
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] .sp-page-header {
         background: linear-gradient(135deg, #E3F4F1, #E3F4F1) !important;
-        border: 1px solid rgba(79, 70, 229, 0.35) !important;
+        border: 1px solid rgba(14, 124, 111, 0.35) !important;
         border-radius: 16px !important;
         padding: 1.2rem 1.35rem !important;
         margin: 0.1rem 0 1.05rem 0 !important;
-        box-shadow: 0 12px 28px rgba(30, 27, 75, 0.08) !important;
+        box-shadow: 0 12px 28px rgba(17, 17, 17, 0.08) !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] .sp-page-header h1,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] .sp-page-header h1 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] .sp-page-header p,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] .sp-page-header p * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] .sp-page-header .sp-kicker,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] .sp-page-header .sp-kicker * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Signed in as… — pure white; beat global dark p/a rules */
@@ -14689,9 +14689,9 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
  html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] p.sp-profile-setup-signed-in a:focus,
  html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] p.sp-profile-setup-signed-in a:active,
  html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] p.sp-profile-setup-signed-in strong {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
-        text-decoration-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        text-decoration-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] p.sp-profile-setup-signed-in {
@@ -14791,9 +14791,9 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]):hover {
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
-        border: 1px solid rgba(79, 70, 229, 0.35) !important;
+        border: 1px solid rgba(14, 124, 111, 0.35) !important;
         border-radius: 16px !important;
-        box-shadow: 0 8px 22px rgba(30, 27, 75, 0.077) !important;
+        box-shadow: 0 8px 22px rgba(17, 17, 17, 0.077) !important;
         padding: 1.15rem 1.2rem 1.05rem !important;
         margin: 0 0 1.1rem 0 !important;
         transform: none !important;
@@ -14818,16 +14818,16 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
  html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stHeading"] h3 *,
  html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stHeading"] h2,
  html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stHeading"] h2 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stCaptionContainer"],
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stCaptionContainer"] *,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stCaptionContainer"],
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stCaptionContainer"] * {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     /* Form labels — light and readable on dark cards */
@@ -14840,8 +14840,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stWidgetLabel"] *,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stRadio"] label p,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stCheckbox"] label p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 600 !important;
         opacity: 1 !important;
     }
@@ -14861,8 +14861,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         border-radius: 12px !important;
         box-shadow: none !important;
         min-height: 2.55rem !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-baseweb="input"]:focus-within > div,
@@ -14871,8 +14871,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stMultiSelect"] > div > div:focus-within,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-baseweb="input"]:focus-within > div,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-baseweb="select"]:focus-within > div {
-        border-color: #4F46E5 !important;
-        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18) !important;
+        border-color: #0E7C6F !important;
+        box-shadow: 0 0 0 3px rgba(14, 124, 111, 0.18) !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] input,
@@ -14883,8 +14883,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stMultiSelect"] input,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) input,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-baseweb="select"] span:not([class*="Placeholder"]):not([data-baseweb="placeholder"]) {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         background: transparent !important;
     }
 
@@ -14903,16 +14903,16 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-baseweb="tag"],
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-baseweb="tag"] {
         background: #FFFFFF !important;
-        border: 1px solid rgba(79, 70, 229, 0.35) !important;
+        border: 1px solid rgba(14, 124, 111, 0.35) !important;
         border-radius: 999px !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-baseweb="tag"] span,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-baseweb="tag"] span {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Radio / checkbox accents */
@@ -14920,8 +14920,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stCheckbox"] label,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stRadio"] label,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stCheckbox"] label {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] input[type="radio"],
@@ -14934,16 +14934,16 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     /* Slider track / thumb — cyan system */
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stSlider"] [role="slider"],
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stSlider"] [role="slider"] {
-        background: #4F46E5 !important;
-        border-color: #4F46E5 !important;
+        background: #0E7C6F !important;
+        border-color: #0E7C6F !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stSliderThumbValue"],
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stSliderThumbValue"] *,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stSliderThumbValue"],
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stSliderThumbValue"] * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Primary save button — cyan-to-teal gradient */
@@ -14952,20 +14952,20 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button:active,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_save_section"] button[kind="primary"],
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_save_section"] button[data-testid^="stBaseButton-primary"] {
-        background: linear-gradient(90deg, #4F46E5 0%, #4F46E5 100%) !important;
-        background-color: #4F46E5 !important;
+        background: linear-gradient(90deg, #0E7C6F 0%, #0E7C6F 100%) !important;
+        background-color: #0E7C6F !important;
         border: 1px solid transparent !important;
         border-radius: 12px !important;
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
         font-weight: 750 !important;
         min-height: 2.85rem !important;
-        box-shadow: 0 6px 18px rgba(30, 27, 75, 0.08) !important;
+        box-shadow: 0 6px 18px rgba(17, 17, 17, 0.08) !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button:hover,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_save_section"] button[kind="primary"]:hover {
-        background: linear-gradient(90deg, #4338CA 0%, #4338CA 100%) !important;
+        background: linear-gradient(90deg, #0B6E62 0%, #0B6E62 100%) !important;
         transform: translateY(-1px) !important;
     }
 
@@ -14991,18 +14991,18 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_signout"] .stButton > button:focus,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_signout"] .stButton > button:active {
         background: transparent !important;
-        border: 1px solid #E2E1F2 !important;
+        border: 1px solid #D9E8E4 !important;
         border-radius: 10px !important;
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         box-shadow: none !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_signout"] .stButton > button:hover {
         background: #FFFFFF !important;
-        border-color: #4F46E5 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        border-color: #0E7C6F !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_signout"] .stButton > button *,
@@ -15035,8 +15035,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] .sp-profile-validation-text,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] .sp-profile-validation-text * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Dropdown menus (portaled) while Profile Setup is open */
@@ -15046,37 +15046,37 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background: #FFFFFF !important;
         border: 1px solid #C5D0D9 !important;
         border-radius: 12px !important;
-        box-shadow: 0 10px 28px rgba(30, 27, 75, 0.077) !important;
+        box-shadow: 0 10px 28px rgba(17, 17, 17, 0.077) !important;
     }
 
     html:has(.sp-profile-setup-page) [data-baseweb="popover"] li,
     html:has(.sp-profile-setup-page) [role="option"] {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html:has(.sp-profile-setup-page) [role="option"]:hover,
     html:has(.sp-profile-setup-page) [role="option"][aria-selected="true"] {
         background: #E7F6FC !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Success / info alerts on this page */
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stAlert"],
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stAlert"]:hover {
         background: #FFFFFF !important;
-        border: 1px solid #4F46E5 !important;
+        border: 1px solid #0E7C6F !important;
         border-radius: 12px !important;
         box-shadow: none !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stAlert"] *,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stAlert"] p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Responsive: no horizontal overflow */
@@ -15236,12 +15236,12 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
         background-image: none !important;
-        border: 1px solid rgba(79, 70, 229, 0.35) !important;
+        border: 1px solid rgba(14, 124, 111, 0.35) !important;
         border-width: 1px !important;
         border-style: solid !important;
-        border-color: rgba(79, 70, 229, 0.35) !important;
+        border-color: rgba(14, 124, 111, 0.35) !important;
         border-radius: 16px !important;
-        box-shadow: 0 8px 22px rgba(30, 27, 75, 0.077) !important;
+        box-shadow: 0 8px 22px rgba(17, 17, 17, 0.077) !important;
         padding: 1.15rem 1.2rem 1.05rem !important;
         margin: 0 0 1.1rem 0 !important;
         transform: none !important;
@@ -15279,8 +15279,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
  html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stHeading"] h3 *,
  html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stHeading"] h2,
  html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stHeading"] h2 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stWidgetLabel"],
@@ -15296,8 +15296,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stRadio"] label p,
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stCheckbox"] label,
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stCheckbox"] label p {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         opacity: 1 !important;
     }
 
@@ -15305,26 +15305,26 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-baseweb="tag"],
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] span[data-baseweb="tag"],
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] div[data-baseweb="tag"] {
-        background: linear-gradient(90deg, rgba(79, 70, 229, 0.14) 0%, rgba(79, 70, 229, 0.14) 100%) !important;
+        background: linear-gradient(90deg, rgba(14, 124, 111, 0.14) 0%, rgba(14, 124, 111, 0.14) 100%) !important;
         background-color: #FFFFFF !important;
-        border: 1px solid rgba(79, 70, 229, 0.35) !important;
+        border: 1px solid rgba(14, 124, 111, 0.35) !important;
         border-radius: 999px !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-baseweb="tag"] span,
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-baseweb="tag"] div {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         background: transparent !important;
     }
 
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-baseweb="tag"] svg,
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-baseweb="tag"] path {
-        fill: #4F46E5 !important;
-        color: #4F46E5 !important;
-        stroke: #4F46E5 !important;
+        fill: #0E7C6F !important;
+        color: #0E7C6F !important;
+        stroke: #0E7C6F !important;
     }
 
     /* Radio / checkbox — cyan accents (override Streamlit primary red) */
@@ -15335,36 +15335,36 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stRadio"] svg,
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stCheckbox"] svg {
-        fill: #4F46E5 !important;
-        color: #4F46E5 !important;
+        fill: #0E7C6F !important;
+        color: #0E7C6F !important;
     }
 
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stRadio"] [data-testid="stWidgetLabel"] ~ div label span[data-checked],
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stRadio"] label [data-testid="stMarkdownContainer"] {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     /* Slider track + thumb cyan/teal */
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-baseweb="slider"] > div > div,
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-baseweb="slider"] div[role="slider"],
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stSlider"] [role="slider"] {
-        background: #4F46E5 !important;
-        background-color: #4F46E5 !important;
-        border-color: #4F46E5 !important;
+        background: #0E7C6F !important;
+        background-color: #0E7C6F !important;
+        border-color: #0E7C6F !important;
     }
 
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-baseweb="slider"] > div > div:first-child,
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stSlider"] [data-baseweb="slider"] > div {
-        background: rgba(79, 70, 229, 0.14) !important;
+        background: rgba(14, 124, 111, 0.14) !important;
     }
 
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stSliderThumbValue"],
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stSliderThumbValue"] * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         background: #FFFFFF !important;
-        border: 1px solid #4F46E5 !important;
+        border: 1px solid #0E7C6F !important;
     }
 
     /* Inputs stay light with dark typed text */
@@ -15376,29 +15376,29 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
         border: 1px solid #C5D0D9 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] input,
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) input,
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-baseweb="select"] span:not([class*="Placeholder"]):not([data-baseweb="placeholder"]) {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Save button gradient */
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button,
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_save_section"] button[kind="primary"],
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_save_section"] button[data-testid^="stBaseButton-primary"] {
-        background: linear-gradient(90deg, #4F46E5 0%, #4F46E5 100%) !important;
-        background-color: #4F46E5 !important;
+        background: linear-gradient(90deg, #0E7C6F 0%, #0E7C6F 100%) !important;
+        background-color: #0E7C6F !important;
         border: 1px solid transparent !important;
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
         font-weight: 750 !important;
         border-radius: 12px !important;
-        box-shadow: 0 6px 18px rgba(30, 27, 75, 0.08) !important;
+        box-shadow: 0 6px 18px rgba(17, 17, 17, 0.08) !important;
     }
 
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button *,
@@ -15411,16 +15411,16 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     /* Sign Out secondary */
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_setup_signout"] .stButton > button {
         background: transparent !important;
-        border: 1px solid #E2E1F2 !important;
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        border: 1px solid #D9E8E4 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         box-shadow: none !important;
     }
 
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_setup_signout"] .stButton > button:hover {
-        border-color: #4F46E5 !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        border-color: #0E7C6F !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         background: #FFFFFF !important;
     }
 
@@ -15462,8 +15462,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-college_matcher_step1"]) [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] p,
     html body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-college_matcher_step1"]) [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p,
     html body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-college_matcher_step1"]) [data-testid="stMarkdownContainer"] > p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
         opacity: 1 !important;
     }
@@ -15474,8 +15474,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:not(:has(.sp-hero)) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-college_matcher_step1"]) label[data-testid="stWidgetLabel"],
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:not(:has(.sp-hero)) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-college_matcher_step1"]) [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:not(:has(.sp-hero)) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-college_matcher_step1"]) [data-testid="stMarkdownContainer"] > p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
         opacity: 1 !important;
     }
@@ -15488,8 +15488,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_work_v2"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_environment_v2"] label[data-testid="stWidgetLabel"],
     html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_environment_v2"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
         opacity: 1 !important;
     }
@@ -15519,8 +15519,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.my-applications-page) [class*="st-key-application_privacy_notice"] [data-testid="stAlert"],
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.my-applications-page) [class*="st-key-application_privacy_notice"] [data-testid="stAlert"] *:not(a):not(svg):not(path):not([data-testid="stIconMaterial"]):not([class*="material-symbols"]):not([class*="material-icons"]) {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         opacity: 1 !important;
     }
 
@@ -15535,8 +15535,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.my-applications-page) .sp-app-snapshot-title,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.my-applications-page) .sp-app-snapshot-title * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         opacity: 1 !important;
     }
 
@@ -15558,8 +15558,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.my-applications-page) .sp-app-snapshot-subtitle *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.my-applications-page) .sp-app-snapshot-progress,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.my-applications-page) .sp-app-snapshot-progress * {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         opacity: 1 !important;
     }
 
@@ -15574,8 +15574,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"]:has(.my-applications-page) [class*="st-key-application_status_filter"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p,
     html body .stApp [data-testid="stMain"]:has(.my-applications-page) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-application_status_filter"]) [data-testid="stWidgetLabel"],
     html body .stApp [data-testid="stMain"]:has(.my-applications-page) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-application_status_filter"]) [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
         opacity: 1 !important;
     }
@@ -15583,8 +15583,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.my-applications-page) [class*="st-key-application_status_filter"] label[data-testid="stWidgetLabel"],
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.my-applications-page) [class*="st-key-application_status_filter"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.my-applications-page):not(:has(.sp-hero)) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-application_status_filter"]) [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
         opacity: 1 !important;
     }
@@ -15639,9 +15639,9 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
         border: 1px solid #D6E4EE !important;
-        border-top: 4px solid #4F46E5 !important;
+        border-top: 4px solid #0E7C6F !important;
         border-radius: 22px !important;
-        box-shadow: 0 10px 28px rgba(30, 27, 75, 0.028) !important;
+        box-shadow: 0 10px 28px rgba(17, 17, 17, 0.028) !important;
         padding: 32px !important;
         margin: 0 0 1.35rem 0 !important;
         width: 100% !important;
@@ -15677,8 +15677,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] [class*="st-key-resource_engineering_card"] .sp-resource-card-title *,
     html body .stApp [data-testid="stMain"] [class*="st-key-resource_careers_card"] .sp-resource-card-title,
     html body .stApp [data-testid="stMain"] [class*="st-key-resource_careers_card"] .sp-resource-card-title * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         opacity: 1 !important;
         font-weight: 800 !important;
         background: none !important;
@@ -15694,8 +15694,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-resource_engineering_card"] .sp-resource-card-title *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-resource_careers_card"] .sp-resource-card-title,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-resource_careers_card"] .sp-resource-card-title * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         opacity: 1 !important;
         font-weight: 800 !important;
         background: none !important;
@@ -15734,8 +15734,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] [class*="st-key-resource_careers_card"] .sp-deadline-pill * {
         background: #E7F6FC !important;
         background-color: #E7F6FC !important;
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         opacity: 1 !important;
         border: 1px solid #B9E5F5 !important;
     }
@@ -15978,8 +15978,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-title *,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-name,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-name * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-kicker,
@@ -15994,8 +15994,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-org *,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-date,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-date * {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     /* Section dividers: light hairline instead of navy */
@@ -16003,8 +16003,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stDivider"] hr,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"] hr {
         border: none !important;
-        border-top: 1px solid #E2E1F2 !important;
-        border-color: #E2E1F2 !important;
+        border-top: 1px solid #D9E8E4 !important;
+        border-color: #D9E8E4 !important;
         background: transparent !important;
     }
 
@@ -16018,21 +16018,21 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     /* Deadline calendar "find" heading on the lavender page */
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-calendar-find h2,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-calendar-find h2 * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-calendar-find p,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-calendar-find p * {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     /* My Applications snapshot + privacy notice */
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-app-snapshot-title,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-app-snapshot-title * {
-        color: #1E1B4B !important;
-        -webkit-text-fill-color: #1E1B4B !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-app-snapshot-subtitle,
@@ -16041,16 +16041,16 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-app-snapshot-progress *,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_privacy_notice"] [data-testid="stAlert"],
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_privacy_notice"] [data-testid="stAlert"] *:not([data-testid="stIconMaterial"]) {
-        color: #4B4880 !important;
-        -webkit-text-fill-color: #4B4880 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     /* Opportunity search button: solid indigo (no old-blue fade) */
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button {
-        background: #4F46E5 !important;
+        background: #0E7C6F !important;
     }
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button:hover {
-        background: #4338CA !important;
+        background: #0B6E62 !important;
     }
 
     </style>
@@ -16076,8 +16076,8 @@ st.html(
   border: 3px solid #F5B82E !important;
   border-radius: 8px !important;
   background: #FFFFFF !important;
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
   font-weight: 800 !important;
   text-decoration: none !important;
 }
@@ -16120,8 +16120,8 @@ html body .stApp [data-testid="stMain"] .stLinkButton > a:visited,
 html body .stApp [data-testid="stMain"] .stLinkButton > a *,
 html body .stApp [data-testid="stMain"] [data-testid="stDownloadButton"] button,
 html body .stApp [data-testid="stMain"] [data-testid="stDownloadButton"] button * {
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
   opacity: 1 !important;
 }
 
@@ -16165,8 +16165,8 @@ html body .stApp [data-testid="stMain"] .st-key-profile_actions .stButton > butt
 html body .stApp [data-testid="stMain"] .st-key-profile_actions .stButton > button p,
 html body .stApp [data-testid="stMain"] .st-key-profile_actions .stButton > button span,
 html body .stApp [data-testid="stMain"] .st-key-profile_actions .stButton > button div {
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
   font-weight: 700 !important;
 }
 
@@ -16342,7 +16342,7 @@ html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid
   visibility: visible !important;
   opacity: 1 !important;
   clip-path: none !important;
-  color: #1E1B4B !important;
+  color: #111111 !important;
   box-sizing: border-box !important;
   padding: 1.2rem 1.25rem 1.1rem !important;
   margin: 0 0 1rem 0 !important;
@@ -16381,8 +16381,8 @@ html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-info
 html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-heading h3,
 html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-stat-label,
 html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-stat-value {
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
   opacity: 1 !important;
 }
 
@@ -34662,8 +34662,8 @@ html:has([class*="st-key-profile_setup_section_about"]) body .stApp [data-testid
 html:has([class*="st-key-profile_setup_section_about"]) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"],
 html:has([class*="st-key-profile_setup_section_about"]) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_goals"] {
   background: #FFFFFF !important; background-color: #FFFFFF !important;
-  border: 1px solid rgba(79, 70, 229, 0.35) !important; border-radius: 16px !important;
-  box-shadow: 0 8px 22px rgba(30, 27, 75, 0.08) !important; padding: 1.15rem 1.2rem !important;
+  border: 1px solid rgba(14, 124, 111, 0.35) !important; border-radius: 16px !important;
+  box-shadow: 0 8px 22px rgba(17, 17, 17, 0.08) !important; padding: 1.15rem 1.2rem !important;
   margin: 0 0 1.1rem 0 !important;
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stHeading"] h2,
@@ -34673,14 +34673,14 @@ html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stRadio"] label,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stRadio"] p,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stCheckbox"] label p {
-  color: #4B4880 !important; -webkit-text-fill-color: #4B4880 !important;
+  color: #3A3A3A !important; -webkit-text-fill-color: #3A3A3A !important;
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stHeading"] h2 {
-  color: #1E1B4B !important; -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important; -webkit-text-fill-color: #111111 !important;
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] input,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-baseweb="select"] span {
-  color: #1E1B4B !important; -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important; -webkit-text-fill-color: #111111 !important;
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-baseweb="input"] > div,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-baseweb="select"] > div,
@@ -34689,11 +34689,11 @@ html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-baseweb="tag"] {
   background: #FFFFFF !important; background-color: #FFFFFF !important; background-image: none !important;
-  border: 1px solid rgba(79, 70, 229, 0.35) !important;
-  color: #1E1B4B !important; -webkit-text-fill-color: #1E1B4B !important;
+  border: 1px solid rgba(14, 124, 111, 0.35) !important;
+  color: #111111 !important; -webkit-text-fill-color: #111111 !important;
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-baseweb="tag"] span {
-  color: #1E1B4B !important; -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important; -webkit-text-fill-color: #111111 !important;
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] input[type="radio"],
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] input[type="checkbox"] {
@@ -34701,15 +34701,15 @@ html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stRadio"] svg,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stCheckbox"] svg {
-  fill: #4F46E5 !important; color: #4F46E5 !important; stroke: #4F46E5 !important;
+  fill: #0E7C6F !important; color: #0E7C6F !important; stroke: #0E7C6F !important;
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [role="slider"],
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-baseweb="slider"] > div > div {
-  background: #4F46E5 !important; background-color: #4F46E5 !important; border-color: #4F46E5 !important;
+  background: #0E7C6F !important; background-color: #0E7C6F !important; border-color: #0E7C6F !important;
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_save_section"] button[kind="primary"] {
-  background: linear-gradient(90deg, #4F46E5, #4F46E5) !important;
+  background: linear-gradient(90deg, #0E7C6F, #0E7C6F) !important;
   color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; border: none !important;
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button * {
@@ -34732,9 +34732,9 @@ html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid="stMarkdownContainer"]:has(p.sp-profile-setup-signed-in) a:hover,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid="stMarkdownContainer"]:has(p.sp-profile-setup-signed-in) a:focus,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid="stMarkdownContainer"]:has(p.sp-profile-setup-signed-in) a:active {
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
-  text-decoration-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+  text-decoration-color: #111111 !important;
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMainBlockContainer"],
 html:has([class*="st-key-profile_setup_section_about"]) body .stApp [data-testid="stMainBlockContainer"] {
@@ -34796,8 +34796,8 @@ html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_interests"]) [data-testid="stHeading"] h2 *,
 html:has([class*="st-key-profile_setup_section_interests"]) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stHeading"] h2,
 html:has([class*="st-key-profile_setup_section_interests"]) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stHeading"] h2 * {
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
   opacity: 1 !important;
 }
 
@@ -34811,8 +34811,8 @@ html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_interests"]) [data-testid="stCaptionContainer"] p,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_interests"]) [data-testid="stCaptionContainer"] *,
 html:has([class*="st-key-profile_setup_section_interests"]) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stCaptionContainer"] p {
-  color: #4B4880 !important;
-  -webkit-text-fill-color: #4B4880 !important;
+  color: #3A3A3A !important;
+  -webkit-text-fill-color: #3A3A3A !important;
   opacity: 1 !important;
 }
 
@@ -34831,8 +34831,8 @@ html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_interests"]) [data-testid="stWidgetLabel"] *,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_interests"]) [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p,
 html:has([class*="st-key-profile_setup_section_interests"]) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p {
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
   opacity: 1 !important;
   font-weight: 600 !important;
 }
@@ -34848,8 +34848,8 @@ html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] .sp-profile-validation-text,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_interests"]) [data-testid="stCheckbox"] label p,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_interests"]) [data-testid="stCheckbox"] [data-testid="stMarkdownContainer"] p {
-  color: #4B4880 !important;
-  -webkit-text-fill-color: #4B4880 !important;
+  color: #3A3A3A !important;
+  -webkit-text-fill-color: #3A3A3A !important;
   opacity: 1 !important;
 }
 
@@ -34861,8 +34861,8 @@ html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-baseweb="select"] span:not([class*="Placeholder"]):not([data-baseweb="placeholder"]),
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_interests"]) input:not([type="checkbox"]):not([type="radio"]),
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_interests"]) [data-baseweb="select"] span:not([class*="Placeholder"]):not([data-baseweb="placeholder"]) {
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
 }
 
 @media (max-width: 768px) {
@@ -34877,22 +34877,22 @@ html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [data-testid
   }
   html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stHeading"] h2,
   html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stHeading"] h2 * {
-    color: #1E1B4B !important;
-    -webkit-text-fill-color: #1E1B4B !important;
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111 !important;
   }
   html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stCaptionContainer"],
   html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stCaptionContainer"] * {
-    color: #4B4880 !important;
-    -webkit-text-fill-color: #4B4880 !important;
+    color: #3A3A3A !important;
+    -webkit-text-fill-color: #3A3A3A !important;
   }
   html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stWidgetLabel"],
   html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stWidgetLabel"] * {
-    color: #1E1B4B !important;
-    -webkit-text-fill-color: #1E1B4B !important;
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111 !important;
   }
   html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stCheckbox"] label p {
-    color: #4B4880 !important;
-    -webkit-text-fill-color: #4B4880 !important;
+    color: #3A3A3A !important;
+    -webkit-text-fill-color: #3A3A3A !important;
   }
 }
 </style>
@@ -40915,8 +40915,8 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_step1"] 
 html body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-college_matcher_step1"]) label[data-testid="stWidgetLabel"],
 html body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-college_matcher_step1"]) [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p,
 html body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-college_matcher_step1"]) [data-testid="stMarkdownContainer"] > p {
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
   font-weight: 700 !important;
   opacity: 1 !important;
 }
@@ -40924,8 +40924,8 @@ html body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapp
 html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_matcher_step1"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p,
 html body .stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_matcher_step1"] [data-testid="stMarkdownContainer"] > p,
 html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:not(:has(.sp-hero)) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-college_matcher_step1"]) [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p {
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
   font-weight: 700 !important;
   opacity: 1 !important;
 }
@@ -40934,8 +40934,8 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_intere
 html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_subject_v3"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p,
 html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_work_v2"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p,
 html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_environment_v2"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p {
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
   font-weight: 700 !important;
   opacity: 1 !important;
 }
@@ -42658,8 +42658,8 @@ html body .stApp [data-testid="stMain"]:has(.my-applications-page) [class*="st-k
 }
 
 html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.my-applications-page) [class*="st-key-application_privacy_notice"] [data-testid="stAlert"] *:not(svg):not(path):not([data-testid="stIconMaterial"]):not([class*="material-"]) {
-  color: #4B4880 !important;
-  -webkit-text-fill-color: #4B4880 !important;
+  color: #3A3A3A !important;
+  -webkit-text-fill-color: #3A3A3A !important;
   opacity: 1 !important;
 }
 html body .stApp [data-testid="stMain"]:has(.my-applications-page) .sp-app-snapshot-title,
@@ -42679,8 +42679,8 @@ html body .stApp [data-testid="stMain"]:has(.my-applications-page) .sp-app-snaps
 html body .stApp [data-testid="stMain"]:has(.my-applications-page) [class*="st-key-application_status_filter"] label[data-testid="stWidgetLabel"],
 html body .stApp [data-testid="stMain"]:has(.my-applications-page) [class*="st-key-application_status_filter"] [data-testid="stWidgetLabel"],
 html body .stApp [data-testid="stMain"]:has(.my-applications-page) [class*="st-key-application_status_filter"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p {
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
   font-weight: 700 !important;
   opacity: 1 !important;
 }
@@ -44911,8 +44911,8 @@ html body .stApp [data-testid="stMain"] [class*="st-key-resource_engineering_car
 html body .stApp [data-testid="stMain"] [class*="st-key-resource_engineering_card"] .sp-resource-card-title *,
 html body .stApp [data-testid="stMain"] [class*="st-key-resource_careers_card"] .sp-resource-card-title,
 html body .stApp [data-testid="stMain"] [class*="st-key-resource_careers_card"] .sp-resource-card-title * {
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
   opacity: 1 !important;
   font-weight: 800 !important;
   background: none !important;
@@ -47233,8 +47233,8 @@ html body .stApp [data-testid="stMain"] [class*="st-key-profile_regenerate_recom
 html body .stApp [data-testid="stMain"] [class*="st-key-profile_regenerate_recommendations"] .stButton > button p,
 html body .stApp [data-testid="stMain"] [class*="st-key-profile_regenerate_recommendations"] .stButton > button span,
 html body .stApp [data-testid="stMain"] [class*="st-key-profile_regenerate_recommendations"] .stButton > button div {
-  color: #1E1B4B !important;
-  -webkit-text-fill-color: #1E1B4B !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
   font-weight: 700 !important;
   opacity: 1 !important;
 }
