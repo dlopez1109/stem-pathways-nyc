@@ -1304,7 +1304,7 @@ st.markdown(
         top: 0;
         bottom: 0;
         width: 3px;
-        background: linear-gradient(180deg, #0E7C6F, #72D2F2);
+        background: linear-gradient(180deg, #D4F0EA, #72D2F2);
     }
 
     .sp-profile-summary-card.sp-profile-stage-card {
@@ -1884,10 +1884,10 @@ st.markdown(
     [data-testid="stMain"] [class*="st-key-application_card_"] [class*="st-key-save_tracker_"] button:hover,
     [data-testid="stMain"] [class*="st-key-application_card_"] [class*="st-key-save_tracker_"] button:hover p,
     [data-testid="stMain"] [class*="st-key-application_card_"] [class*="st-key-save_tracker_"] button:hover span {
-        background: #0E7C6F !important;
+        background: #D4F0EA !important;
         border-color: #018FC7 !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     [data-testid="stMain"] [class*="st-key-application_snapshot"] h2 {
@@ -2306,10 +2306,10 @@ st.markdown(
 
     [data-testid="stMain"] [class*="st-key-favorite_college_card_"] [class*="st-key-favorite_save_notes_"] button:hover,
     [data-testid="stMain"] [class*="st-key-favorite_college_card_"] [class*="st-key-favorite_save_notes_"] button:hover p {
-        background: #0E7C6F !important;
+        background: #D4F0EA !important;
         border-color: #018FC7 !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     .sp-deadline-card h3 {
@@ -3994,7 +3994,7 @@ st.markdown(
     .sp-gpa-count-bar > div {
         height: 100%;
         border-radius: 999px;
-        background: #0E7C6F;
+        background: #D4F0EA;
     }
 
     .sp-gpa-course-label {
@@ -4187,11 +4187,11 @@ st.markdown(
     html body [data-testid="stMain"] .st-key-gpa_calculate_course_gpa .stButton > button,
     html body [data-testid="stMain"] .st-key-gpa_confirm_results .stButton > button,
     html body [data-testid="stMain"] .st-key-gpa_restart_confirm .stButton > button {
-        background: #0E7C6F !important;
-        background-color: #0E7C6F !important;
+        background: #D4F0EA !important;
+        background-color: #D4F0EA !important;
         border: 1px solid #018FC7 !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         min-height: 2.5rem !important;
         border-radius: 12px !important;
         box-shadow: none !important;
@@ -4201,8 +4201,8 @@ st.markdown(
     html body [data-testid="stMain"] .st-key-gpa_calculate_course_gpa .stButton > button:hover:not(:disabled),
     html body [data-testid="stMain"] .st-key-gpa_confirm_results .stButton > button:hover:not(:disabled),
     html body [data-testid="stMain"] .st-key-gpa_restart_confirm .stButton > button:hover:not(:disabled) {
-        background: #0B6E62 !important;
-        background-color: #0B6E62 !important;
+        background: #BFE6DD !important;
+        background-color: #BFE6DD !important;
         border-color: #0178A8 !important;
     }
 
@@ -4214,8 +4214,8 @@ st.markdown(
     html body [data-testid="stMain"] .st-key-gpa_confirm_results .stButton > button span,
     html body [data-testid="stMain"] .st-key-gpa_restart_confirm .stButton > button p,
     html body [data-testid="stMain"] .st-key-gpa_restart_confirm .stButton > button span {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body [data-testid="stMain"] .st-key-gpa_add_course .stButton > button:disabled,
@@ -9828,7 +9828,7 @@ st.markdown(
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_math_v2"] [data-baseweb="slider"] > div:not([role="slider"]) {
         height: 4px !important;
-        background-color: #0E7C6F !important;
+        background-color: #D4F0EA !important;
         background-blend-mode: hue !important;
         border: none !important;
         box-shadow: none !important;
@@ -9836,8 +9836,8 @@ st.markdown(
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_math_v2"] [data-testid="stSlider"] [role="slider"] {
-        background: #0E7C6F !important;
-        background-color: #0E7C6F !important;
+        background: #D4F0EA !important;
+        background-color: #D4F0EA !important;
         background-image: none !important;
         border: 2px solid #FFFFFF !important;
         border-radius: 50% !important;
@@ -9890,13 +9890,13 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_submit"] .stButton > button,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_submit"] .stButton > button:focus,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_submit"] .stButton > button:active {
-        background: #0E7C6F !important;
-        background-color: #0E7C6F !important;
+        background: #D4F0EA !important;
+        background-color: #D4F0EA !important;
         border: 1px solid #018FC7 !important;
         border-radius: 12px !important;
         box-shadow: 0 6px 16px rgba(1, 143, 199, 0.18) !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
         min-height: 2.75rem !important;
         max-width: 100% !important;
@@ -9905,14 +9905,14 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_submit"] .stButton > button p,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_submit"] .stButton > button span,
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_submit"] .stButton > button div {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_submit"] .stButton > button:hover {
-        background: #0B6E62 !important;
-        background-color: #0B6E62 !important;
+        background: #BFE6DD !important;
+        background-color: #BFE6DD !important;
         border-color: #0178A8 !important;
     }
 
@@ -9927,8 +9927,8 @@ st.markdown(
         background: #8CCBE3 !important;
         background-color: #8CCBE3 !important;
         border-color: #8CCBE3 !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         cursor: not-allowed !important;
         box-shadow: none !important;
         opacity: 0.78;
@@ -10225,13 +10225,13 @@ st.markdown(
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-testid="stSliderThumbValue"] {
-        background: #0E7C6F !important;
-        background-color: #0E7C6F !important;
+        background: #D4F0EA !important;
+        background-color: #D4F0EA !important;
         border: 1px solid #018FC7 !important;
         border-radius: 8px !important;
         box-shadow: 0 2px 6px rgba(8, 60, 93, 0.14) !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.76rem !important;
         font-weight: 750 !important;
         line-height: 1.2 !important;
@@ -10245,8 +10245,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-testid="stSliderThumbValue"] [data-testid="stMarkdownContainer"] {
         background: transparent !important;
         background-color: transparent !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         margin: 0 !important;
         padding: 0 !important;
     }
@@ -10270,8 +10270,8 @@ st.markdown(
 
     /* Active fill segment only (direct child of the track) */
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-baseweb="slider"] > div:not([role="slider"]) > div {
-        background: #0E7C6F !important;
-        background-color: #0E7C6F !important;
+        background: #D4F0EA !important;
+        background-color: #D4F0EA !important;
         background-image: none !important;
         background-blend-mode: normal !important;
         border: none !important;
@@ -10279,8 +10279,8 @@ st.markdown(
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_s_"] [data-testid="stSlider"] [role="slider"] {
-        background: #0E7C6F !important;
-        background-color: #0E7C6F !important;
+        background: #D4F0EA !important;
+        background-color: #D4F0EA !important;
         background-image: none !important;
         border: 2px solid #FFFFFF !important;
         border-radius: 50% !important;
@@ -10327,13 +10327,13 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button:focus,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button:active {
-        background: #0E7C6F !important;
-        background-color: #0E7C6F !important;
+        background: #D4F0EA !important;
+        background-color: #D4F0EA !important;
         border: 1px solid #018FC7 !important;
         border-radius: 12px !important;
         box-shadow: 0 6px 16px rgba(1, 143, 199, 0.18) !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
         min-height: 2.75rem !important;
         width: 100% !important;
@@ -10342,14 +10342,14 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button p,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button span,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button div {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button:hover {
-        background: #0B6E62 !important;
-        background-color: #0B6E62 !important;
+        background: #BFE6DD !important;
+        background-color: #BFE6DD !important;
         border-color: #0178A8 !important;
     }
 
@@ -10364,8 +10364,8 @@ st.markdown(
         background: #8CCBE3 !important;
         background-color: #8CCBE3 !important;
         border-color: #8CCBE3 !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         cursor: not-allowed !important;
         box-shadow: none !important;
         opacity: 0.78;
@@ -10912,14 +10912,14 @@ st.markdown(
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_ease"] [data-testid="stSliderThumbValue"] {
-        background: #0E7C6F !important;
-        background-color: #0E7C6F !important;
+        background: #D4F0EA !important;
+        background-color: #D4F0EA !important;
         background-image: none !important;
         border: 1px solid #018FC7 !important;
         border-radius: 6px !important;
         box-shadow: 0 2px 6px rgba(8, 60, 93, 0.12) !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.68rem !important;
         font-weight: 750 !important;
         line-height: 1.15 !important;
@@ -10934,8 +10934,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_ease"] [data-testid="stSliderThumbValue"] span,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_ease"] [data-testid="stSliderThumbValue"] [data-testid="stMarkdownContainer"] {
         background: transparent !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         margin: 0 !important;
         padding: 0 !important;
     }
@@ -10953,14 +10953,14 @@ st.markdown(
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_ease"] [data-baseweb="slider"] > div:not([role="slider"]) > div {
-        background-color: #0E7C6F !important;
+        background-color: #D4F0EA !important;
         background-blend-mode: hue !important;
         border-radius: 999px !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_ease"] [data-testid="stSlider"] [role="slider"] {
-        background: #0E7C6F !important;
-        background-color: #0E7C6F !important;
+        background: #D4F0EA !important;
+        background-color: #D4F0EA !important;
         background-image: none !important;
         border: 2px solid #FFFFFF !important;
         border-radius: 50% !important;
@@ -11054,13 +11054,13 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button:focus,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button:active {
-        background: #0E7C6F !important;
-        background-color: #0E7C6F !important;
+        background: #D4F0EA !important;
+        background-color: #D4F0EA !important;
         border: 1px solid #018FC7 !important;
         border-radius: 12px !important;
         box-shadow: 0 6px 16px rgba(1, 143, 199, 0.18) !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
         min-height: 2.75rem !important;
         width: 100% !important;
@@ -11069,14 +11069,14 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button p,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button span,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button div {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button:hover {
-        background: #0B6E62 !important;
-        background-color: #0B6E62 !important;
+        background: #BFE6DD !important;
+        background-color: #BFE6DD !important;
         border-color: #0178A8 !important;
     }
 
@@ -11091,8 +11091,8 @@ st.markdown(
         background: #8CCBE3 !important;
         background-color: #8CCBE3 !important;
         border-color: #8CCBE3 !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         cursor: not-allowed !important;
         box-shadow: none !important;
         opacity: 0.78;
@@ -11379,18 +11379,18 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         border-radius: 12px !important;
         font-weight: 750 !important;
         font-size: 0.98rem !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-        background: linear-gradient(135deg, #0E7C6F 0%, #0078A8 100%) !important;
-        background-color: #0E7C6F !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        background: linear-gradient(135deg, #D4F0EA 0%, #0078A8 100%) !important;
+        background-color: #D4F0EA !important;
         border: 1px solid #0078A8 !important;
         box-shadow: 0 6px 14px rgba(1, 143, 199, 0.2) !important;
     }
 
     html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button p,
     html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button span {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
     }
 
@@ -11954,7 +11954,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     .sp-admin-bar-fill {
         height: 100%;
-        background: linear-gradient(90deg, #0E7C6F, #38BDF8);
+        background: linear-gradient(90deg, #D4F0EA, #38BDF8);
         border-radius: 999px;
         min-width: 0;
     }
@@ -13394,19 +13394,19 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:focus,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:active {
-        background: linear-gradient(90deg, #0E7C6F 0%, #0E7C6F 100%) !important;
-        background-color: #0E7C6F !important;
+        background: linear-gradient(90deg, #D4F0EA 0%, #D4F0EA 100%) !important;
+        background-color: #D4F0EA !important;
         border: 1px solid transparent !important;
         border-radius: 10px !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
         box-shadow: 0 4px 14px rgba(17, 17, 17, 0.056) !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:hover {
-        background: linear-gradient(90deg, #0B6E62 0%, #0B6E62 100%) !important;
-        background-color: #0B6E62 !important;
+        background: linear-gradient(90deg, #BFE6DD 0%, #BFE6DD 100%) !important;
+        background-color: #BFE6DD !important;
         border-color: transparent !important;
         transform: translateY(-1px) !important;
     }
@@ -13414,8 +13414,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button p,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button span,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button div {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
     }
 
@@ -13442,15 +13442,15 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-update_profile_button_wrapper"] .stButton > button {
-        background: linear-gradient(90deg, #0E7C6F 0%, #0E7C6F 100%) !important;
+        background: linear-gradient(90deg, #D4F0EA 0%, #D4F0EA 100%) !important;
         border: 1px solid transparent !important;
-        color: #FFFFFF !important;
+        color: #111111 !important;
         font-weight: 750 !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-update_profile_button_wrapper"] .stButton > button * {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     @media (max-width: 960px) {
@@ -13770,8 +13770,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-dash_journey_card_"]) .stButton > button *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-update_profile_button_wrapper"] .stButton > button,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-update_profile_button_wrapper"] .stButton > button * {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
 
@@ -13923,8 +13923,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] [class*="st-key-college_matcher_submit"] .stButton > button *:not([data-testid="stIconMaterial"]):not([class*="material-symbols"]):not([class*="material-icons"]),
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button *:not([data-testid="stIconMaterial"]):not([class*="material-symbols"]):not([class*="material-icons"]) {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* ============================================================
@@ -14172,8 +14172,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button p,
     html body .stApp [data-testid="stMain"] [class*="st-key-stemq_submit"] .stButton > button span {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
 
@@ -14191,8 +14191,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-dash_journey_card_"]) .stButton > button,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-dash_journey_card_"]) .stButton > button * {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Reassert dashboard journey gradient fills (not white secondary CTAs) */
@@ -14200,18 +14200,18 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:focus,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:active,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-dash_journey_card_"]) .stButton > button {
-        background: linear-gradient(90deg, #0E7C6F 0%, #0E7C6F 100%) !important;
-        background-color: #0E7C6F !important;
+        background: linear-gradient(90deg, #D4F0EA 0%, #D4F0EA 100%) !important;
+        background-color: #D4F0EA !important;
         border: 1px solid transparent !important;
     }
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:hover,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-dash_journey_card_"]) .stButton > button:hover {
-        background: linear-gradient(90deg, #0B6E62 0%, #0B6E62 100%) !important;
-        background-color: #0B6E62 !important;
+        background: linear-gradient(90deg, #BFE6DD 0%, #BFE6DD 100%) !important;
+        background-color: #BFE6DD !important;
         border-color: transparent !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-gpa_remove_course_"] .stButton > button,
@@ -14559,7 +14559,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     /* White filter panel — dark navy labels (beat auth pale-gray labels) */
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_filters"] [data-testid="stWidgetLabel"],
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_filters"] [data-testid="stWidgetLabel"] p,
-    html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_filters"] [data-testid="stWidgetLabel] *,
+    html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_filters"] [data-testid="stWidgetLabel"] *,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_filters"] label,
     html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-deadline-calendar-page) [class*="st-key-deadline_calendar_filters"] label p {
         color: #111111 !important;
@@ -14934,7 +14934,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     /* Slider track / thumb — cyan system */
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-testid="stSlider"] [role="slider"],
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-profile_setup_section_"]) [data-testid="stSlider"] [role="slider"] {
-        background: #0E7C6F !important;
+        background: #D4F0EA !important;
         border-color: #0E7C6F !important;
     }
 
@@ -14952,12 +14952,12 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button:active,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_save_section"] button[kind="primary"],
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_save_section"] button[data-testid^="stBaseButton-primary"] {
-        background: linear-gradient(90deg, #0E7C6F 0%, #0E7C6F 100%) !important;
-        background-color: #0E7C6F !important;
+        background: linear-gradient(90deg, #D4F0EA 0%, #D4F0EA 100%) !important;
+        background-color: #D4F0EA !important;
         border: 1px solid transparent !important;
         border-radius: 12px !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
         min-height: 2.85rem !important;
         box-shadow: 0 6px 18px rgba(17, 17, 17, 0.08) !important;
@@ -14965,15 +14965,15 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button:hover,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_save_section"] button[kind="primary"]:hover {
-        background: linear-gradient(90deg, #0B6E62 0%, #0B6E62 100%) !important;
+        background: linear-gradient(90deg, #BFE6DD 0%, #BFE6DD 100%) !important;
         transform: translateY(-1px) !important;
     }
 
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button *,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button p,
     html body .stApp:has(.sp-profile-setup-page) [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button span {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
     }
 
@@ -15349,8 +15349,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-baseweb="slider"] > div > div,
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-baseweb="slider"] div[role="slider"],
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [data-testid="stSlider"] [role="slider"] {
-        background: #0E7C6F !important;
-        background-color: #0E7C6F !important;
+        background: #D4F0EA !important;
+        background-color: #D4F0EA !important;
         border-color: #0E7C6F !important;
     }
 
@@ -15391,11 +15391,11 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button,
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_save_section"] button[kind="primary"],
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_save_section"] button[data-testid^="stBaseButton-primary"] {
-        background: linear-gradient(90deg, #0E7C6F 0%, #0E7C6F 100%) !important;
-        background-color: #0E7C6F !important;
+        background: linear-gradient(90deg, #D4F0EA 0%, #D4F0EA 100%) !important;
+        background-color: #D4F0EA !important;
         border: 1px solid transparent !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
         border-radius: 12px !important;
         box-shadow: 0 6px 18px rgba(17, 17, 17, 0.08) !important;
@@ -15403,8 +15403,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button *,
     html:has([class*="st-key-profile_setup_section_about"]) [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button p {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 750 !important;
     }
 
@@ -15962,15 +15962,15 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
        still styled for the old dark navy shell.
        ============================================================ */
 
-    /* Dashboard journey buttons: white label on indigo */
+    /* Dashboard journey buttons: dark label on light teal */
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button *,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:hover,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:hover *,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:focus,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:focus * {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     /* Next saved deadline card (mint) */
@@ -16047,10 +16047,10 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     /* Opportunity search button: solid indigo (no old-blue fade) */
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button {
-        background: #0E7C6F !important;
+        background: #D4F0EA !important;
     }
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button:hover {
-        background: #0B6E62 !important;
+        background: #BFE6DD !important;
     }
 
     </style>
@@ -34705,15 +34705,15 @@ html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [role="slider"],
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_"] [data-baseweb="slider"] > div > div {
-  background: #0E7C6F !important; background-color: #0E7C6F !important; border-color: #0E7C6F !important;
+  background: #D4F0EA !important; background-color: #D4F0EA !important; border-color: #0E7C6F !important;
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_save_section"] button[kind="primary"] {
-  background: linear-gradient(90deg, #0E7C6F, #0E7C6F) !important;
-  color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; border: none !important;
+  background: linear-gradient(90deg, #D4F0EA, #D4F0EA) !important;
+  color: #111111 !important; -webkit-text-fill-color: #111111 !important; border: none !important;
 }
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button * {
-  color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
+  color: #111111 !important; -webkit-text-fill-color: #111111 !important;
 }
 /* Late overrides: white signed-in line + no horizontal overflow */
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] p.sp-profile-setup-signed-in,
@@ -34820,9 +34820,9 @@ html:has([class*="st-key-profile_setup_section_interests"]) body .stApp [data-te
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] label,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] label[data-testid="stWidgetLabel"],
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stWidgetLabel"],
-html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stWidgetLabel] span,
-html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stWidgetLabel] p,
-html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stWidgetLabel] *,
+html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stWidgetLabel"] span,
+html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stWidgetLabel"] p,
+html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stWidgetLabel"] *,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"],
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] p,
 html:has(.sp-profile-setup-page) body .stApp [data-testid="stMain"] [class*="st-key-profile_setup_section_interests"] [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] > p,
