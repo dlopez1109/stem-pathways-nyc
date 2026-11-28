@@ -15955,6 +15955,104 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         text-align: center !important;
     }
 
+
+    /* ============================================================
+       BLEND2_FIXES_V1
+       Late, high-specificity fixes for components whose text was
+       still styled for the old dark navy shell.
+       ============================================================ */
+
+    /* Dashboard journey buttons: white label on indigo */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button *,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:hover,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:hover *,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:focus,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-hero) [class*="st-key-dash_journey_card_"] .stButton > button:focus * {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+
+    /* Next saved deadline card (mint) */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-title,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-title *,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-name,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-name * {
+        color: #1E1B4B !important;
+        -webkit-text-fill-color: #1E1B4B !important;
+    }
+
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-kicker,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-kicker *,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-date-icon,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-date-icon * {
+        color: #A33A1F !important;
+        -webkit-text-fill-color: #A33A1F !important;
+    }
+
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-org,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-org *,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-date,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-date * {
+        color: #4B4880 !important;
+        -webkit-text-fill-color: #4B4880 !important;
+    }
+
+    /* Section dividers: light hairline instead of navy */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] hr,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stDivider"] hr,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMarkdownContainer"] hr {
+        border: none !important;
+        border-top: 1px solid #E2E1F2 !important;
+        border-color: #E2E1F2 !important;
+        background: transparent !important;
+    }
+
+    /* Kicker / eyebrow labels */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-kicker,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-kicker * {
+        color: #0B6E62 !important;
+        -webkit-text-fill-color: #0B6E62 !important;
+    }
+
+    /* Deadline calendar "find" heading on the lavender page */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-calendar-find h2,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-calendar-find h2 * {
+        color: #1E1B4B !important;
+        -webkit-text-fill-color: #1E1B4B !important;
+    }
+
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-calendar-find p,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-calendar-find p * {
+        color: #4B4880 !important;
+        -webkit-text-fill-color: #4B4880 !important;
+    }
+
+    /* My Applications snapshot + privacy notice */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-app-snapshot-title,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-app-snapshot-title * {
+        color: #1E1B4B !important;
+        -webkit-text-fill-color: #1E1B4B !important;
+    }
+
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-app-snapshot-subtitle,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-app-snapshot-subtitle *,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-app-snapshot-progress,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-app-snapshot-progress *,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_privacy_notice"] [data-testid="stAlert"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_privacy_notice"] [data-testid="stAlert"] *:not([data-testid="stIconMaterial"]) {
+        color: #4B4880 !important;
+        -webkit-text-fill-color: #4B4880 !important;
+    }
+
+    /* Opportunity search button: solid indigo (no old-blue fade) */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button {
+        background: #4F46E5 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button:hover {
+        background: #4338CA !important;
+    }
+
     </style>
     """,
     unsafe_allow_html=True
