@@ -16367,6 +16367,73 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         }
     }
 
+
+    /* ============================================================
+       LANDING_LIGHT_FIXES_V1  (home page on the light teal theme)
+       ============================================================ */
+    html body .stApp:has(.sp-landing-shell) .sp-landing-gradient-text,
+    html body .stApp:has(.sp-landing-shell) .sp-landing-gradient-text * {
+        background: none !important;
+        -webkit-background-clip: initial !important;
+        background-clip: initial !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+    }
+    html body .stApp:has(.sp-landing-shell) .sp-landing-kicker {
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+    }
+    html body .stApp:has(.sp-landing-shell) .sp-landing-btn-primary,
+    html body .stApp:has(.sp-landing-shell) .sp-landing-nav-cta {
+        background: #D4F0EA !important;
+        border: 1.5px solid #0E7C6F !important;
+        box-shadow: none !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+    html body .stApp:has(.sp-landing-shell) .sp-landing-btn-primary:hover,
+    html body .stApp:has(.sp-landing-shell) .sp-landing-nav-cta:hover {
+        background: #BFE6DD !important;
+    }
+    html body .stApp:has(.sp-landing-shell) .sp-landing-btn-secondary {
+        background: #FFFFFF !important;
+        border: 1.5px solid #D9E8E4 !important;
+        box-shadow: none !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+    html body .stApp:has(.sp-landing-shell) .sp-landing-btn-secondary:hover {
+        border-color: #0E7C6F !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-landing-shell) [data-testid="stMain"] [class*="st-key-FormSubmitter-email_sign_in"] button,
+    html body .stApp.stApp.stApp:has(.sp-landing-shell) [data-testid="stMain"] [class*="st-key-FormSubmitter-email_sign_in"] button:focus {
+        background: #D4F0EA !important;
+        background-image: none !important;
+        border: 1.5px solid #0E7C6F !important;
+        box-shadow: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-landing-shell) [data-testid="stMain"] [class*="st-key-FormSubmitter-email_sign_in"] button:hover {
+        background: #BFE6DD !important;
+        background-image: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-landing-shell) [data-testid="stMain"] [class*="st-key-FormSubmitter-email_sign_in"] button,
+    html body .stApp.stApp.stApp:has(.sp-landing-shell) [data-testid="stMain"] [class*="st-key-FormSubmitter-email_sign_in"] button * {
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-landing-shell) [data-testid="stMain"] [class*="st-key-email_sign_in"] [data-testid="stTextInputRootElement"] {
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        border: 1.5px solid #D9E8E4 !important;
+        border-radius: 10px !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-landing-shell) [data-testid="stMain"] [class*="st-key-email_sign_in"] [data-testid="stTextInputRootElement"]:focus-within {
+        border-color: #0E7C6F !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-landing-shell) [data-testid="stMain"] [class*="st-key-email_sign_in"] [data-testid="stTextInputRootElement"] * {
+        background-color: transparent !important;
+    }
+
     </style>
     """,
     unsafe_allow_html=True
