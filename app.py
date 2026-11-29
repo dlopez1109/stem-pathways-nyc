@@ -21406,8 +21406,8 @@ extra_opportunities = [
         "bronx_priority": "no",
         "cost": "$7,500 USD tuition for one 2-week residential session (housing, meals, and curriculum materials included; travel not covered); Early Action application fee $85 / Regular Decision $100 (nonrefundable; fee waivers available with demonstrated need)",
         "financial_aid": "Need-based financial aid covering up to the full cost of tuition for domestic and international students who request aid in the application; travel remains the family’s responsibility",
-        "application_status": "Future Cycle — application opens soon",
-        "deadline": "Early Action October 15, 2026 at 11:59 p.m. ET; Regular Decision January 6, 2027 at 11:59 p.m. ET. Official site anticipates the 2027 application will open by the end of September.",
+        "application_status": "Open now — Regular Decision closes January 6, 2027",
+        "deadline": "Early Action October 15, 2026 at 11:59 p.m. ET; Regular Decision January 6, 2027 at 11:59 p.m. ET.",
         "selectivity": "Highly Competitive",
         "selectivity_stars": 4,
         "acceptance_rate": "Not publicly reported",
@@ -21419,7 +21419,7 @@ extra_opportunities = [
         "paid_status": "Not paid",
         "requirements": "Online application, essays/short responses, transcript, recommender, application fee or approved waiver; optional need-based aid request",
         "url": "https://globalscholars.yale.edu/",
-        "last_verified": "2026-09-08"
+        "last_verified": "2026-11-28"
     },
     {
         "name": "Columbia Climate School Pre-College Programs",
@@ -22431,6 +22431,13 @@ def opportunity_window_status(
 
     if "closed" in status_lower:
         return "CLOSED"
+
+    if (
+        days_left is not None
+        and
+        deadline_round_already_passed(opportunity.get("deadline"))
+    ):
+        return "OPEN NOW"
 
     if (
         "open now" in status_lower
@@ -34424,6 +34431,21 @@ def build_admin_unmatched_legacy_ownership_report(auth_users, admin_data):
 # GOOGLE CALENDAR LINKS
 # ============================================================
 
+def deadline_round_already_passed(value):
+    """True when the deadline text lists an earlier round whose date has passed."""
+
+    month_pattern = (
+        r"(January|February|March|April|May|June|July|August|"
+        r"September|October|November|December)\s+\d{1,2},\s+\d{4}"
+    )
+    today = datetime.now(ZoneInfo("America/New_York")).date()
+    for match in re.finditer(month_pattern, str(value or ""), flags=re.IGNORECASE):
+        parsed = pd.to_datetime(match.group(0), errors="coerce")
+        if pd.notna(parsed) and parsed.date() < today:
+            return True
+    return False
+
+
 def parse_confirmed_deadline(value):
 
     if value is None or pd.isna(value):
@@ -34463,21 +34485,19 @@ def parse_confirmed_deadline(value):
         r"September|October|November|December)\s+\d{1,2},\s+\d{4}"
     )
 
-    match = re.search(
-        month_pattern,
-        raw,
-        flags=re.IGNORECASE
-    )
-
-    if match:
-
-        parsed = pd.to_datetime(
-            match.group(0),
-            errors="coerce"
-        )
-
+    # Text can list several rounds (e.g. Early Action and Regular Decision).
+    # Use the next deadline that has not passed yet; if all have passed,
+    # use the last one so the opportunity still reads as closed.
+    found = []
+    for match in re.finditer(month_pattern, raw, flags=re.IGNORECASE):
+        parsed = pd.to_datetime(match.group(0), errors="coerce")
         if pd.notna(parsed):
-            return parsed.to_pydatetime()
+            found.append(parsed.to_pydatetime())
+
+    if found:
+        today = datetime.now(ZoneInfo("America/New_York")).date()
+        upcoming = sorted(d for d in found if d.date() >= today)
+        return upcoming[0] if upcoming else max(found)
 
     # Fall back to a direct parse only for simple date-like strings.
     parsed = pd.to_datetime(
