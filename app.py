@@ -34486,8 +34486,20 @@ def parse_confirmed_deadline(value):
     )
 
     # Text can list several rounds (e.g. Early Action and Regular Decision).
-    # Use the next deadline that has not passed yet; if all have passed,
-    # use the last one so the opportunity still reads as closed.
+    # Always use the Regular Decision / regular / final deadline when one is named.
+    final_match = re.search(
+        r"(?:regular decision|regular|final(?: deadline)?)\b[^;]*?" + month_pattern,
+        raw,
+        flags=re.IGNORECASE
+    )
+    if final_match:
+        date_match = re.search(month_pattern, final_match.group(0), flags=re.IGNORECASE)
+        parsed = pd.to_datetime(date_match.group(0), errors="coerce")
+        if pd.notna(parsed):
+            return parsed.to_pydatetime()
+
+    # Otherwise use the next deadline that has not passed yet; if all have
+    # passed, use the last one so the opportunity still reads as closed.
     found = []
     for match in re.finditer(month_pattern, raw, flags=re.IGNORECASE):
         parsed = pd.to_datetime(match.group(0), errors="coerce")
