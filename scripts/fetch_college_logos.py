@@ -63,6 +63,7 @@ BAD_LOGOS = [
     "Northeastern University", "Wentworth Institute of Technology",
     "Hofstra University", "CUNY Medgar Evers College",
     "Buffalo State University", "University of Pennsylvania",
+    "University at Albany",
 ]
 
 WIKI_TITLES.update({
@@ -72,6 +73,7 @@ WIKI_TITLES.update({
     "CUNY Medgar Evers College": "Medgar Evers College",
     "SUNY Geneseo": "State University of New York at Geneseo",
     "Buffalo State University": "Buffalo State University",
+    "University at Albany": "University at Albany, SUNY",
 })
 
 # Infobox parameters to try, best first.
