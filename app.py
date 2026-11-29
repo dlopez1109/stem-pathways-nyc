@@ -26566,6 +26566,8 @@ def college_match_card_html(
     reasons_html = ""
 
     for reason in why_reasons:
+        if not isinstance(reason, dict):
+            reason = {"title": "Match Reason", "body": str(reason or "")}
         title = html_module.escape(
             str(reason.get("title") or "Match Reason")
         )
@@ -42750,7 +42752,12 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
 
             if match_majors and result.get("reasons"):
                 best_fit_because = result["reasons"][0]
-                why_reasons = list(result["reasons"][1:4]) or why_reasons
+                major_reason_cards = [
+                    {"title": "Why It Fits", "body": str(r)}
+                    for r in result["reasons"][1:4]
+                    if str(r).strip()
+                ]
+                why_reasons = major_reason_cards or why_reasons
 
             college_slug = re.sub(
                 r"[^A-Za-z0-9]+",
