@@ -30006,7 +30006,190 @@ def college_selectivity_from_acceptance_rate(rate):
     return 1, "More Accessible"
 
 
-def college_match_result_light(college, match_score, reasons, stars, competitive_label):
+# ============================================================
+# MAJOR-FIRST COLLEGE MATCHING (College Scorecard programs)
+# ============================================================
+
+# Each major maps to 4-digit CIP codes: (exact programs, related programs).
+# Codes follow the federal Classification of Instructional Programs.
+MAJOR_PROGRAM_CODES = {
+    "Accounting": (["5203"], ["5208", "5202"]),
+    "Aerospace Engineering": (["1402"], ["1419", "1401"]),
+    "Applied Mathematics": (["2703"], ["2701", "2705"]),
+    "Architecture": (["0402"], ["0403", "1408"]),
+    "Astronomy / Astrophysics": (["4002"], ["4008"]),
+    "Biochemistry": (["2602"], ["4005", "2601"]),
+    "Biology": (["2601"], ["2602", "2604", "2613", "2615"]),
+    "Biomedical Engineering": (["1405"], ["2601", "1419", "1410", "1401"]),
+    "Business Administration": (["5202"], ["5201", "5213", "5208", "5214"]),
+    "Business Analytics": (["5213"], ["5212", "3070", "5202"]),
+    "Chemical Engineering": (["1407"], ["1418", "1405", "1401"]),
+    "Chemistry": (["4005"], ["2602", "1407"]),
+    "Civil Engineering": (["1408"], ["1414", "1433", "1401"]),
+    "Computer Engineering": (["1409"], ["1410", "1447", "1107"]),
+    "Computer Science": (["1107", "1101"], ["1104", "1110", "1409", "3070"]),
+    "Cybersecurity": (["1110"], ["1107", "1101", "1104"]),
+    "Data Science": (["3070"], ["2705", "1107", "2703", "5213"]),
+    "Earth Science / Geology": (["4006"], ["0301", "4004"]),
+    "Economics": (["4506"], ["5206", "5208", "2705"]),
+    "Electrical Engineering": (["1410", "1447"], ["1409", "1442"]),
+    "Engineering (general)": (["1401"], ["1412", "1413"]),
+    "Entrepreneurship": (["5207"], ["5202"]),
+    "Environmental Engineering": (["1414"], ["1408", "0301", "1401"]),
+    "Environmental Science": (["0301"], ["3033", "4006", "2613"]),
+    "Finance": (["5208"], ["5202", "4506", "5203"]),
+    "Health Science / Pre-Med": (["5100"], ["2601", "2602", "5122"]),
+    "Industrial Engineering": (["1435"], ["1401", "5213"]),
+    "Information Technology": (["1110", "1101"], ["1107", "1104"]),
+    "Management Information Systems": (["5212"], ["1101", "5202"]),
+    "Marketing": (["5214"], ["5202"]),
+    "Materials Science / Engineering": (["1418"], ["1407", "4005", "1401"]),
+    "Mathematics": (["2701"], ["2703", "2705"]),
+    "Mechanical Engineering": (["1419"], ["1402", "1442", "1401"]),
+    "Neuroscience": (["2615", "3024"], ["3025", "4201", "2601"]),
+    "Nursing": (["5138"], ["5139", "5100"]),
+    "Pharmacy": (["5120"], ["4005", "2602"]),
+    "Physics": (["4008"], ["4002", "1412"]),
+    "Psychology": (["4201"], ["3025", "2615"]),
+    "Public Health": (["5122"], ["5100"]),
+    "Robotics": (["1442"], ["1419", "1410", "1409"]),
+    "Statistics": (["2705"], ["2701", "2703", "3070"]),
+}
+
+# Profile interests / quiz fields that should pre-fill a major.
+MAJOR_ALIASES = {
+    "business": "Business Administration",
+    "business administration": "Business Administration",
+    "business analytics": "Business Analytics",
+    "finance": "Finance",
+    "quantitative finance / financial engineering": "Finance",
+    "economics": "Economics",
+    "engineering": "Engineering (general)",
+    "astrophysics / astronomy": "Astronomy / Astrophysics",
+    "earth science / geoscience": "Earth Science / Geology",
+    "psychology / cognitive science": "Psychology",
+    "pharmacy / pharmaceutical science": "Pharmacy",
+    "information technology / information science": "Information Technology",
+    "medicine / health science": "Health Science / Pre-Med",
+    "health science": "Health Science / Pre-Med",
+    "biomedical science": "Biology",
+    "artificial intelligence": "Computer Science",
+    "climate science": "Environmental Science",
+    "marine science": "Biology",
+}
+
+
+def major_options():
+    return sorted(MAJOR_PROGRAM_CODES)
+
+
+def majors_from_profile(profile, limit=3):
+    """Map profile interests / quiz results to picker options."""
+
+    picks = []
+    lookup = {name.casefold(): name for name in MAJOR_PROGRAM_CODES}
+    for raw in profile_potential_majors(profile, limit=6):
+        key = str(raw or "").strip().casefold()
+        name = lookup.get(key) or MAJOR_ALIASES.get(key)
+        if name and name not in picks:
+            picks.append(name)
+        if len(picks) >= limit:
+            break
+    return picks
+
+
+@st.cache_data(show_spinner=False)
+def load_college_programs():
+    """unitid -> {cip4: program} from data/college_programs.json (may be empty)."""
+
+    path = APP_DIR / "data" / "college_programs.json"
+    if not path.is_file():
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    out = {}
+    for unitid, entry in (payload.get("colleges") or {}).items():
+        programs = {}
+        for program in (entry or {}).get("programs") or []:
+            code = str(program.get("cip") or "").zfill(4)
+            if code:
+                programs[code] = program
+        out[str(unitid)] = programs
+    return out
+
+
+def _program_size_label(graduates):
+    if not isinstance(graduates, (int, float)) or graduates <= 0:
+        return ""
+    if graduates >= 100:
+        return f"large program, about {int(graduates):,} graduates a year"
+    if graduates >= 30:
+        return f"about {int(graduates):,} graduates a year"
+    return f"small program, about {int(graduates):,} graduates a year"
+
+
+def college_major_fit(college, majors, programs_by_unitid):
+    """Score how well a college fits the chosen majors.
+
+    Returns (points 0-60, reasons, matched major names, has_data).
+    Uses College Scorecard bachelor's programs when available; otherwise
+    falls back to the catalog's broad field tags.
+    """
+
+    import math
+
+    weights = [1.0, 0.85, 0.7]
+    programs = programs_by_unitid.get(str(college.get("unitid") or ""))
+    has_data = bool(programs)
+    best = 0.0
+    reasons = []
+    matched = []
+
+    for index, major in enumerate(majors[:3]):
+        exact_codes, related_codes = MAJOR_PROGRAM_CODES.get(major, ([], []))
+        fit = 0.0
+        reason = ""
+
+        if has_data:
+            exact = [programs[c] for c in exact_codes if c in programs]
+            related = [programs[c] for c in related_codes if c in programs]
+            if exact:
+                top = max(exact, key=lambda p: p.get("graduates_per_year") or 0)
+                grads = top.get("graduates_per_year") or 0
+                size = min(1.0, math.log10(grads + 1) / 2) if grads else 0.5
+                fit = 0.75 + 0.25 * size
+                detail = _program_size_label(grads)
+                reason = f"Offers a bachelor's in {top['title']}" + (f" ({detail})." if detail else ".")
+                earnings = top.get("median_earnings")
+                if isinstance(earnings, (int, float)) and earnings > 0:
+                    reason += f" Typical early-career earnings for this major here: ${int(earnings):,}."
+            elif related:
+                top = max(related, key=lambda p: p.get("graduates_per_year") or 0)
+                fit = 0.4
+                reason = f"No {major} major listed, but offers related {top['title']}."
+        else:
+            fields = set(college.get("fields") or [])
+            wanted = expand_stem_fields([major])
+            if major in fields:
+                fit = 0.75
+                reason = f"Lists {major} among its STEM fields."
+            elif wanted.intersection(fields):
+                fit = 0.4
+                reason = f"Offers fields related to {major}."
+
+        if fit > 0:
+            matched.append(major)
+            if reason:
+                reasons.append(reason)
+        best = max(best, fit * weights[index])
+
+    return round(60 * best), reasons, matched, has_data
+
+
+
+def college_match_result_light(college, match_score, reasons, stars, competitive_label, **extra):
     """Compact match row for session_state (avoids storing full college dicts)."""
 
     return {
@@ -30016,6 +30199,8 @@ def college_match_result_light(college, match_score, reasons, stars, competitive
         "reasons": list(reasons or []),
         "stars": stars,
         "competitive_label": competitive_label,
+        "major_matches": list(extra.get("major_matches") or []),
+        "major_fit": bool(extra.get("major_fit")),
     }
 
 
@@ -30055,6 +30240,8 @@ def hydrate_college_match_results(results, college_catalog):
                 "reasons": list(result.get("reasons") or []),
                 "stars": result.get("stars"),
                 "competitive_label": result.get("competitive_label"),
+                "major_matches": list(result.get("major_matches") or []),
+                "major_fit": bool(result.get("major_fit")),
             }
         )
     return hydrated
@@ -41279,6 +41466,40 @@ elif page == "College Suggestions":
         )
 
         # --------------------------------------------------------
+        # INTENDED MAJOR (primary input)
+        # --------------------------------------------------------
+
+        if "college_major_pick_v1" not in st.session_state:
+            st.session_state["college_major_pick_v1"] = majors_from_profile(profile)
+
+        with st.container(key="college_major_pick", border=True):
+
+            st.html(
+                '<h2 class="sp-matcher-step-title">'
+                "What do you want to major in?"
+                "</h2>"
+                '<p class="sp-matcher-step-copy">'
+                "Pick up to three majors, most important first. "
+                "We'll rank colleges by how strong their bachelor's program is in "
+                "those majors, using U.S. Department of Education College Scorecard data."
+                "</p>"
+            )
+
+            selected_majors = st.multiselect(
+                "Intended majors",
+                major_options(),
+                max_selections=3,
+                placeholder="Search majors, e.g. Mechanical Engineering",
+                key="college_major_pick_v1",
+            )
+
+            if not selected_majors:
+                st.caption(
+                    "Not sure yet? Leave this empty and answer the questions below. "
+                    "We'll suggest fields based on what you enjoy."
+                )
+
+        # --------------------------------------------------------
         # SIMPLE INTEREST QUESTIONS
         # --------------------------------------------------------
 
@@ -41326,11 +41547,12 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
 
             st.html(
                 '<h2 class="sp-matcher-step-title">'
-                "1. Explore What You Might Like"
+                "Not sure about a major? Explore what you might like"
                 "</h2>"
                 '<p class="sp-matcher-step-copy">'
                 "Answer a few questions about what you enjoy. "
-                "There are no right or wrong answers."
+                "There are no right or wrong answers. "
+                "If you picked majors above, these are optional."
                 "</p>"
             )
 
@@ -42171,16 +42393,41 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
             top_fields = ranked_fields[:4]
 
             results = []
+            chosen_majors = list(selected_majors or [])
+            programs_by_unitid = (
+                load_college_programs() if chosen_majors else {}
+            )
 
             for college in college_catalog:
-                match_score, reasons = college_match_score(
-                    college,
-                    top_fields
-                )
 
                 stars, competitive_label = competitiveness_from_rate(
                     college["admit_rate"]
                 )
+
+                if chosen_majors:
+                    # Major fit is worth 60 points; preferences scale to 40.
+                    major_points, major_reasons, matched, _ = college_major_fit(
+                        college,
+                        chosen_majors,
+                        programs_by_unitid,
+                    )
+                    if not matched:
+                        continue
+                    pref_score, pref_reasons = college_match_score(
+                        college,
+                        []
+                    )
+                    match_score = min(
+                        100,
+                        major_points + round(pref_score * 0.8)
+                    )
+                    reasons = major_reasons + pref_reasons
+                else:
+                    match_score, reasons = college_match_score(
+                        college,
+                        top_fields
+                    )
+                    matched = []
 
                 results.append(
                     college_match_result_light(
@@ -42189,6 +42436,8 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
                         reasons,
                         stars,
                         competitive_label,
+                        major_matches=matched,
+                        major_fit=bool(matched),
                     )
                 )
 
@@ -42197,7 +42446,10 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
                 reverse=True
             )
 
-            st.session_state["college_discovery_results_v3"] = top_fields
+            st.session_state["college_discovery_results_v3"] = (
+                [] if chosen_majors else top_fields
+            )
+            st.session_state["college_match_majors_v1"] = chosen_majors
             st.session_state["college_match_results_v3"] = results
             st.session_state["college_matches_visible_count"] = 16
             log_action_duration("college_match_search", college_search_started)
@@ -42218,9 +42470,13 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
         college_catalog,
     )
 
-    if discovery_results and college_results:
+    match_majors = st.session_state.get("college_match_majors_v1") or []
+
+    if (discovery_results or match_majors) and college_results:
 
         st.divider()
+
+    if discovery_results and college_results:
 
         st.header("Your Top STEM Directions")
 
@@ -42257,15 +42513,27 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
             + "</div>"
         )
 
+    if (discovery_results or match_majors) and college_results:
+
         st.header("Best College Matches")
 
-        st.write(
-            "Colleges are scored by how well they match your STEM interests "
-            "and preferences, then labeled **Reach**, **Target**, or **Safety** "
-            "using selectivity stars. Browse the full catalog with search and filters. "
-            "We show your top matches first, then you can load more. "
-            "Colleges you already saved appear under **Favorite Colleges**."
-        )
+        if match_majors:
+            st.write(
+                "Ranked for **" + ", ".join(match_majors) + "**. "
+                "Colleges that offer a bachelor's in your first major score highest; "
+                "bigger, established programs rank above small ones. "
+                "Colleges with no program in your majors are left out. "
+                "Your location, campus, research, and cost preferences make up the rest of the score. "
+                "Program data: U.S. Department of Education College Scorecard."
+            )
+        else:
+            st.write(
+                "Colleges are scored by how well they match your STEM interests "
+                "and preferences, then labeled **Reach**, **Target**, or **Safety** "
+                "using selectivity stars. Browse the full catalog with search and filters. "
+                "We show your top matches first, then you can load more. "
+                "Colleges you already saved appear under **Favorite Colleges**."
+            )
 
         favorite_college_catalog_ids = user_favorite_college_catalog_ids(
             user_sub,
@@ -42276,6 +42544,8 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
         )
 
         def college_has_intended_field(result):
+            if match_majors:
+                return bool(result.get("major_fit"))
             college_fields = set(result["college"].get("fields", []))
             return any(
                 field in college_fields
@@ -42302,13 +42572,16 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
                 college.get("admit_rate")
             )
 
-            matching_fields = [
-                field
-                for field, _
-                in discovery_results
-                if field in college["fields"]
-                or expand_stem_fields([field]).intersection(college["fields"])
-            ][:4]
+            if match_majors:
+                matching_fields = list(result.get("major_matches") or [])[:4]
+            else:
+                matching_fields = [
+                    field
+                    for field, _
+                    in (discovery_results or [])
+                    if field in college["fields"]
+                    or expand_stem_fields([field]).intersection(college["fields"])
+                ][:4]
 
             best_fit_because, why_reasons = (
                 college_explorer_explanations(
@@ -42325,6 +42598,10 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
                     aid_priority=aid_priority
                 )
             )
+
+            if match_majors and result.get("reasons"):
+                best_fit_because = result["reasons"][0]
+                why_reasons = list(result["reasons"][1:4]) or why_reasons
 
             college_slug = re.sub(
                 r"[^A-Za-z0-9]+",
