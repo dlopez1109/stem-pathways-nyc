@@ -23,17 +23,53 @@
   "source": "https://upload.wikimedia.org/wikipedia/commons/1/14/Bentley_Wordmark_Stacked.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
   "wikipedia": "Bentley University"
  },
+ "Binghamton University": {
+  "file": "binghamton-university.svg",
+  "infobox": "logo",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/6/67/Binghamton_University_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "Binghamton University"
+ },
  "Boston College": {
   "file": "boston-college.svg",
   "infobox": "image",
   "source": "https://upload.wikimedia.org/wikipedia/en/0/00/Boston_College_seal.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
   "wikipedia": "Boston College"
  },
+ "Buffalo State University": {
+  "file": "buffalo-state-university.svg",
+  "infobox": "logo",
+  "source": "https://upload.wikimedia.org/wikipedia/en/4/45/Buffalo_State_College_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "Buffalo State University"
+ },
+ "CUNY Baruch College": {
+  "file": "cuny-baruch-college.svg",
+  "infobox": "logo",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/1/17/Baruch_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "Baruch College"
+ },
+ "CUNY Brooklyn College": {
+  "file": "cuny-brooklyn-college.svg",
+  "infobox": "logo",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/4/43/Brooklyn_College_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "Brooklyn College"
+ },
+ "CUNY City Tech": {
+  "file": "cuny-city-tech.png",
+  "infobox": "image",
+  "source": "https://upload.wikimedia.org/wikipedia/en/3/30/City_Tech.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "New York City College of Technology"
+ },
  "CUNY Hunter College": {
   "file": "cuny-hunter-college.jpg",
   "infobox": "logo",
   "source": "https://upload.wikimedia.org/wikipedia/commons/7/70/HUNTER-LOGO.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
   "wikipedia": "Hunter College"
+ },
+ "CUNY Medgar Evers College": {
+  "file": "cuny-medgar-evers-college.jpg",
+  "infobox": "logo",
+  "source": "https://upload.wikimedia.org/wikipedia/en/e/e8/Medgar_Evers_College_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "Medgar Evers College"
  },
  "CUNY Queens College": {
   "file": "cuny-queens-college.png",
@@ -83,6 +119,12 @@
   "source": "https://upload.wikimedia.org/wikipedia/en/4/41/Hampton_University_logo.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
   "wikipedia": "Hampton University"
  },
+ "Hofstra University": {
+  "file": "hofstra-university.svg",
+  "infobox": "logo",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Hofstra_University_logo_wide.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "Hofstra University"
+ },
  "Howard University": {
   "file": "howard-university.svg",
   "infobox": "logo",
@@ -100,6 +142,12 @@
   "infobox": "image",
   "source": "https://upload.wikimedia.org/wikipedia/en/e/ed/Iona_University_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
   "wikipedia": "Iona University"
+ },
+ "Kingsborough Community College": {
+  "file": "kingsborough-community-college.png",
+  "infobox": "image",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/7/74/KBCC_school_logo.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "Kingsborough Community College"
  },
  "LaGuardia Community College": {
   "file": "laguardia-community-college.png",
@@ -143,6 +191,18 @@
   "source": "https://upload.wikimedia.org/wikipedia/commons/b/ba/North_Carolina_A%26T_State_University_wordmark.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
   "wikipedia": "North Carolina A&T State University"
  },
+ "Northeastern University": {
+  "file": "northeastern-university.svg",
+  "infobox": "logo",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/0/02/Northeastern_Wordmark.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "Northeastern University"
+ },
+ "Queensborough Community College": {
+  "file": "queensborough-community-college.svg",
+  "infobox": "logo",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/b/bb/QueensboroughCC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "Queensborough Community College"
+ },
  "Quinnipiac University": {
   "file": "quinnipiac-university.svg",
   "infobox": "logo",
@@ -166,6 +226,12 @@
   "infobox": "logo",
   "source": "https://upload.wikimedia.org/wikipedia/commons/1/1e/SUNY_Farmingdale_wordmark.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
   "wikipedia": "Farmingdale State College"
+ },
+ "SUNY Geneseo": {
+  "file": "suny-geneseo.svg",
+  "infobox": "logo",
+  "source": "https://upload.wikimedia.org/wikipedia/en/a/a6/SUNY_Geneseo_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "State University of New York at Geneseo"
  },
  "SUNY New Paltz": {
   "file": "suny-new-paltz.svg",
@@ -233,6 +299,12 @@
   "source": "https://upload.wikimedia.org/wikipedia/commons/e/e2/University_of_Notre_Dame_seal_%282%29.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
   "wikipedia": "University of Notre Dame"
  },
+ "University of Pennsylvania": {
+  "file": "university-of-pennsylvania.svg",
+  "infobox": "image",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/9/92/UPenn_shield_with_banner.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "University of Pennsylvania"
+ },
  "University of Southern California": {
   "file": "university-of-southern-california.svg",
   "infobox": "logo",
@@ -256,5 +328,11 @@
   "infobox": "image",
   "source": "https://upload.wikimedia.org/wikipedia/en/a/ab/Washington_University_in_St._Louis_seal.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
   "wikipedia": "Washington University in St. Louis"
+ },
+ "Wentworth Institute of Technology": {
+  "file": "wentworth-institute-of-technology.png",
+  "infobox": "logo",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Wentworth_institute_logo.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "Wentworth Institute of Technology"
  }
 }
