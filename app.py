@@ -16434,6 +16434,101 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background-color: transparent !important;
     }
 
+
+    /* ============================================================
+       PROFILE_PAGE_FIXES_V1
+       ============================================================ */
+
+    /* Summary cards: even border, no old blue stripe, no forced height */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .sp-profile-summary-card {
+        border: 1px solid #D9E8E4 !important;
+        border-left: 1px solid #D9E8E4 !important;
+        box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04) !important;
+        min-height: 0 !important;
+        height: auto !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .sp-profile-summary-card::before,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .sp-profile-summary-card::after {
+        content: none !important;
+        display: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .sp-profile-summary-grid {
+        align-items: stretch !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .sp-profile-chip,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .sp-profile-goal-pill {
+        background: #E3F4F1 !important;
+        border: 1px solid #BFE3DC !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+
+    /* Action buttons: one even row, same height, teal palette */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_actions"] {
+        margin-top: 8px !important;
+        gap: 8px !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_actions"] [data-testid="stHorizontalBlock"] {
+        gap: 16px !important;
+        align-items: stretch !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_actions"] .stButton,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_actions"] [data-testid="stButton"] {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_actions"] .stButton > button {
+        width: 100% !important;
+        height: 52px !important;
+        min-height: 52px !important;
+        max-height: 52px !important;
+        margin: 0 !important;
+        padding: 0 16px !important;
+        border-radius: 12px !important;
+        background: #FFFFFF !important;
+        background-image: none !important;
+        border: 1.5px solid #D9E8E4 !important;
+        box-shadow: none !important;
+        transform: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_actions"] .stButton > button:hover {
+        border-color: #0E7C6F !important;
+        background: #F4F8F7 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_edit_button"] .stButton > button {
+        background: #D4F0EA !important;
+        border-color: #0E7C6F !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_edit_button"] .stButton > button:hover {
+        background: #BFE6DD !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_actions"] .stButton > button,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_actions"] .stButton > button * {
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        opacity: 1 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_actions"] [data-testid="stCaptionContainer"] p {
+        margin: 4px 0 0 0 !important;
+        text-align: center !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
+    }
+    @media (max-width: 760px) {
+        html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_actions"] .stButton > button,
+        html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_actions"] .stButton > button * {
+            white-space: normal !important;
+        }
+        html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) [class*="st-key-profile_actions"] .stButton > button {
+            height: auto !important;
+            max-height: none !important;
+            padding: 12px 16px !important;
+        }
+    }
+
     </style>
     """,
     unsafe_allow_html=True
@@ -47800,6 +47895,14 @@ elif page == "My Profile":
         "interests"
     ) or []
 
+    real_interests = [
+        item for item in interests
+        if str(item).strip().casefold()
+        not in {"not sure yet", "i'm not sure yet", "i am not sure yet"}
+    ]
+    if real_interests:
+        interests = real_interests
+
     goals = profile.get(
         "goals"
     ) or []
@@ -47933,24 +48036,23 @@ html body .stApp [data-testid="stMain"] [class*="st-key-profile_regenerate_recom
         )
 
         with st.container(
-            key="profile_action_divider",
+            key="profile_actions",
             height="content"
         ):
 
-            st.divider()
+          action_col1, action_col2, action_col3 = st.columns(
+              3,
+              gap="medium",
+              vertical_alignment="center"
+          )
 
-        with st.container(
-            horizontal=True,
-            horizontal_alignment="center",
-            vertical_alignment="center",
-            gap=24,
-            height="content",
-            key="profile_actions"
-        ):
+          with action_col1:
 
             if st.button(
                 "Edit My Profile",
-                width=320
+                key="profile_edit_button",
+                type="primary",
+                width="stretch"
             ):
 
                 clear_student_recommendation_state()
@@ -47961,10 +48063,11 @@ html body .stApp [data-testid="stMain"] [class*="st-key-profile_regenerate_recom
 
                 st.rerun()
 
+          with action_col2:
+
             if st.button(
                 "Regenerate Recommendations",
-                width=320,
-                help="Clear previous results and answer the pathway questions again.",
+                width="stretch",
                 key="profile_regenerate_recommendations",
             ):
 
@@ -47973,12 +48076,20 @@ html body .stApp [data-testid="stMain"] [class*="st-key-profile_regenerate_recom
                 st.session_state[SP_ROUTE_HISTORY_MODE_KEY] = "push"
                 st.rerun()
 
+          with action_col3:
+
             if st.button(
                 "Sign Out",
-                width=320
+                key="profile_sign_out_button",
+                width="stretch"
             ):
 
                 sign_out_current_user()
+
+          st.caption(
+              "Regenerate Recommendations clears your previous results "
+              "so you can answer the pathway questions again."
+          )
 
     st.divider()
 
