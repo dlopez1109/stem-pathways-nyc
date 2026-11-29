@@ -42375,16 +42375,17 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
     def competitiveness_from_rate(rate):
         return college_selectivity_from_acceptance_rate(rate)
 
-    def college_list_category(stars):
-        if stars is None:
+    def college_list_category(admit_rate):
+        # Based on overall acceptance rate, not stars:
+        # under 25% = Reach, 25-65% = Target, 65%+ = Safety.
+        rate = parse_college_acceptance_rate(admit_rate)
+        if rate is None:
             return None
-        if stars >= 4:
+        if rate < 25:
             return "Reach"
-        if stars >= 2:
+        if rate < 65:
             return "Target"
-        if stars == 1:
-            return "Safety"
-        return None
+        return "Safety"
 
     def college_category_display_label(category):
         return {
@@ -42651,13 +42652,14 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
                 "bigger, established programs rank above small ones. "
                 "Colleges with no program in your majors are left out. "
                 "Your location, campus, research, and cost preferences make up the rest of the score. "
+                "Labels use acceptance rate: Reach under 25%, Target 25–65%, Safety 65% and up. "
                 "Program data: U.S. Department of Education College Scorecard."
             )
         else:
             st.write(
                 "Colleges are scored by how well they match your STEM interests "
-                "and preferences, then labeled **Reach**, **Target**, or **Safety** "
-                "using selectivity stars. Browse the full catalog with search and filters. "
+                "and preferences, then labeled by acceptance rate: **Reach** (under 25%), "
+                "**Target** (25–65%), or **Safety** (65% and up). Browse the full catalog with search and filters. "
                 "We show your top matches first, then you can load more. "
                 "Colleges you already saved appear under **Favorite Colleges**."
             )
@@ -42814,7 +42816,9 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
             stars, _ = competitiveness_from_rate(
                 result["college"].get("admit_rate")
             )
-            category = college_list_category(stars) or "Target"
+            category = college_list_category(
+                result["college"].get("admit_rate")
+            ) or "Target"
             annotated.append({
                 **result,
                 "stars": stars,
