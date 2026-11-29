@@ -1,7 +1,7 @@
 {
   "generated_from": "College Scorecard Most-Recent-Cohorts-Institution_06102026 + curated STEM metadata",
   "scorecard_docs": "https://collegescorecard.ed.gov/data/",
-  "count": 96,
+  "count": 122,
   "colleges": [
     {
       "name": "MIT",
@@ -4876,6 +4876,1306 @@
           "source": "College Scorecard / IPEDS",
           "url": "https://collegescorecard.ed.gov/data/",
           "year_label": "2026 Scorecard release (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Georgetown University",
+      "official_name": "Georgetown University",
+      "unitid": 131496,
+      "location": "Washington, DC",
+      "city": "Washington",
+      "state": "DC",
+      "region": "South",
+      "setting": "City / urban",
+      "size": "Medium",
+      "student_size": 7569,
+      "control": "Private",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 12.9,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 71338,
+      "tuition_out_of_state": 71338,
+      "avg_net_price": 33661,
+      "cost_for_ny_student": 71338,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 205.0,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "https://www.georgetown.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "University of Notre Dame",
+      "official_name": "University of Notre Dame",
+      "unitid": 152080,
+      "location": "Notre Dame, IN",
+      "city": "Notre Dame",
+      "state": "IN",
+      "region": "Midwest",
+      "setting": "Traditional college campus",
+      "size": "Medium",
+      "student_size": 8818,
+      "control": "Private",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 11.3,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 67607,
+      "tuition_out_of_state": 67607,
+      "avg_net_price": 25339,
+      "cost_for_ny_student": 67607,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 639.0,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "www.nd.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Emory University",
+      "official_name": "Emory University",
+      "unitid": 139658,
+      "location": "Atlanta, GA",
+      "city": "Atlanta",
+      "state": "GA",
+      "region": "South",
+      "setting": "City / urban",
+      "size": "Medium",
+      "student_size": 7298,
+      "control": "Private",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 10.7,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 68056,
+      "tuition_out_of_state": 68056,
+      "avg_net_price": 16754,
+      "cost_for_ny_student": 68056,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 741.3,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "www.emory.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Washington University in St. Louis",
+      "official_name": "Washington University in St Louis",
+      "unitid": 179867,
+      "location": "St. Louis, MO",
+      "city": "St. Louis",
+      "state": "MO",
+      "region": "Midwest",
+      "setting": "Traditional college campus",
+      "size": "Medium",
+      "student_size": 7857,
+      "control": "Private",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 12.1,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 69594,
+      "tuition_out_of_state": 69594,
+      "avg_net_price": 13360,
+      "cost_for_ny_student": 69594,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 877.4,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "https://washu.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "University of Southern California",
+      "official_name": "University of Southern California",
+      "unitid": 123961,
+      "location": "Los Angeles, CA",
+      "city": "Los Angeles",
+      "state": "CA",
+      "region": "West",
+      "setting": "City / urban",
+      "size": "Large",
+      "student_size": 20443,
+      "control": "Private",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 9.8,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 75162,
+      "tuition_out_of_state": 75162,
+      "avg_net_price": 33056,
+      "cost_for_ny_student": 75162,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 2448.6,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "www.usc.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Boston College",
+      "official_name": "Boston College",
+      "unitid": 164924,
+      "location": "Chestnut Hill, MA",
+      "city": "Chestnut Hill",
+      "state": "MA",
+      "region": "Northeast",
+      "setting": "City / urban",
+      "size": "Medium",
+      "student_size": 10085,
+      "control": "Private",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 16.4,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 73508,
+      "tuition_out_of_state": 73508,
+      "avg_net_price": 38930,
+      "cost_for_ny_student": 73508,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 184.7,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "www.bc.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "UNC Chapel Hill",
+      "official_name": "University of North Carolina at Chapel Hill",
+      "unitid": 199120,
+      "location": "Chapel Hill, NC",
+      "city": "Chapel Hill",
+      "state": "NC",
+      "region": "South",
+      "setting": "City / urban",
+      "size": "Large",
+      "student_size": 20752,
+      "control": "Public",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 15.3,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 9095,
+      "tuition_out_of_state": 45228,
+      "avg_net_price": 11305,
+      "cost_for_ny_student": 45228,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 429.8,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "https://www.unc.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Wake Forest University",
+      "official_name": "Wake Forest University",
+      "unitid": 199847,
+      "location": "Winston-Salem, NC",
+      "city": "Winston-Salem",
+      "state": "NC",
+      "region": "South",
+      "setting": "City / urban",
+      "size": "Medium",
+      "student_size": 5485,
+      "control": "Private",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 21.7,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 70332,
+      "tuition_out_of_state": 70332,
+      "avg_net_price": 28165,
+      "cost_for_ny_student": 70332,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 463.8,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "www.wfu.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Villanova University",
+      "official_name": "Villanova University",
+      "unitid": 216597,
+      "location": "Villanova, PA",
+      "city": "Villanova",
+      "state": "PA",
+      "region": "Northeast",
+      "setting": "Traditional college campus",
+      "size": "Medium",
+      "student_size": 6938,
+      "control": "Private",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 27.0,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 70826,
+      "tuition_out_of_state": 70826,
+      "avg_net_price": 41536,
+      "cost_for_ny_student": 70826,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 84.4,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "www.villanova.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Babson College",
+      "official_name": "Babson College",
+      "unitid": 164580,
+      "location": "Wellesley, MA",
+      "city": "Wellesley",
+      "state": "MA",
+      "region": "Northeast",
+      "setting": "Traditional college campus",
+      "size": "Small",
+      "student_size": 2728,
+      "control": "Private",
+      "school_type": "Liberal Arts College",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 17.1,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 58560,
+      "tuition_out_of_state": 58560,
+      "avg_net_price": 34096,
+      "cost_for_ny_student": 58560,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 179.2,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": false,
+      "school_url": "www.babson.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Lehigh University",
+      "official_name": "Lehigh University",
+      "unitid": 213543,
+      "location": "Bethlehem, PA",
+      "city": "Bethlehem",
+      "state": "PA",
+      "region": "Northeast",
+      "setting": "City / urban",
+      "size": "Medium",
+      "student_size": 5898,
+      "control": "Private",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 25.9,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 67920,
+      "tuition_out_of_state": 67920,
+      "avg_net_price": 25272,
+      "cost_for_ny_student": 67920,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 72.4,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "www.lehigh.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "University of Georgia",
+      "official_name": "University of Georgia",
+      "unitid": 139959,
+      "location": "Athens, GA",
+      "city": "Athens",
+      "state": "GA",
+      "region": "South",
+      "setting": "City / urban",
+      "size": "Large",
+      "student_size": 32137,
+      "control": "Public",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 37.7,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 11492,
+      "tuition_out_of_state": 32336,
+      "avg_net_price": 13636,
+      "cost_for_ny_student": 32336,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 694.1,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "www.uga.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Indiana University Bloomington",
+      "official_name": "Indiana University-Bloomington",
+      "unitid": 151351,
+      "location": "Bloomington, IN",
+      "city": "Bloomington",
+      "state": "IN",
+      "region": "Midwest",
+      "setting": "City / urban",
+      "size": "Large",
+      "student_size": 37806,
+      "control": "Public",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 78.2,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 12144,
+      "tuition_out_of_state": 42295,
+      "avg_net_price": 16003,
+      "cost_for_ny_student": 42295,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 671.2,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "https://bloomington.iu.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Bentley University",
+      "official_name": "Bentley University",
+      "unitid": 164739,
+      "location": "Waltham, MA",
+      "city": "Waltham",
+      "state": "MA",
+      "region": "Northeast",
+      "setting": "City / urban",
+      "size": "Medium",
+      "student_size": 4474,
+      "control": "Private",
+      "school_type": "Liberal Arts College",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 45.1,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 63390,
+      "tuition_out_of_state": 63390,
+      "avg_net_price": 38969,
+      "cost_for_ny_student": 63390,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 184.6,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": false,
+      "school_url": "www.bentley.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Texas A&M University",
+      "official_name": "Texas A&M University-College Station",
+      "unitid": 228723,
+      "location": "College Station, TX",
+      "city": "College Station",
+      "state": "TX",
+      "region": "South",
+      "setting": "City / urban",
+      "size": "Large",
+      "student_size": 59615,
+      "control": "Public",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 57.4,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 13154,
+      "tuition_out_of_state": 39974,
+      "avg_net_price": 21527,
+      "cost_for_ny_student": 39974,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 1428.5,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "https://www.tamu.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Miami University (Ohio)",
+      "official_name": "Miami University-Oxford",
+      "unitid": 204024,
+      "location": "Oxford, OH",
+      "city": "Oxford",
+      "state": "OH",
+      "region": "Midwest",
+      "setting": "Traditional college campus",
+      "size": "Large",
+      "student_size": 16656,
+      "control": "Public",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 75.4,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 18520,
+      "tuition_out_of_state": 42042,
+      "avg_net_price": 29447,
+      "cost_for_ny_student": 42042,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 572.6,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "miamioh.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "University of Minnesota Twin Cities",
+      "official_name": "University of Minnesota-Twin Cities",
+      "unitid": 174066,
+      "location": "Minneapolis, MN",
+      "city": "Minneapolis",
+      "state": "MN",
+      "region": "Midwest",
+      "setting": "City / urban",
+      "size": "Large",
+      "student_size": 31855,
+      "control": "Public",
+      "school_type": "Research University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 79.8,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 18482,
+      "tuition_out_of_state": 41368,
+      "avg_net_price": 17330,
+      "cost_for_ny_student": 41368,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 1014.9,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": true,
+      "school_url": "https://twin-cities.umn.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Fairfield University",
+      "official_name": "Fairfield University",
+      "unitid": 129242,
+      "location": "Fairfield, CT",
+      "city": "Fairfield",
+      "state": "CT",
+      "region": "Northeast",
+      "setting": "Traditional college campus",
+      "size": "Medium",
+      "student_size": 5373,
+      "control": "Private",
+      "school_type": "Private University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 33.3,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 60810,
+      "tuition_out_of_state": 60810,
+      "avg_net_price": 49906,
+      "cost_for_ny_student": 60810,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 49.8,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": false,
+      "school_url": "fairfield.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Loyola University Maryland",
+      "official_name": "Loyola University Maryland",
+      "unitid": 163046,
+      "location": "Baltimore, MD",
+      "city": "Baltimore",
+      "state": "MD",
+      "region": "Northeast",
+      "setting": "City / urban",
+      "size": "Medium",
+      "student_size": 3869,
+      "control": "Private",
+      "school_type": "Liberal Arts College",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 75.5,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 59150,
+      "tuition_out_of_state": 59150,
+      "avg_net_price": 34082,
+      "cost_for_ny_student": 59150,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 167.5,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": false,
+      "school_url": "https://www.loyola.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Quinnipiac University",
+      "official_name": "Quinnipiac University",
+      "unitid": 130226,
+      "location": "Hamden, CT",
+      "city": "Hamden",
+      "state": "CT",
+      "region": "Northeast",
+      "setting": "Traditional college campus",
+      "size": "Medium",
+      "student_size": 6531,
+      "control": "Private",
+      "school_type": "Private University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 72.2,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 57700,
+      "tuition_out_of_state": 57700,
+      "avg_net_price": 41729,
+      "cost_for_ny_student": 57700,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 75.7,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": false,
+      "school_url": "www.qu.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Seton Hall University",
+      "official_name": "Seton Hall University",
+      "unitid": 186584,
+      "location": "South Orange, NJ",
+      "city": "South Orange",
+      "state": "NJ",
+      "region": "Northeast",
+      "setting": "Traditional college campus",
+      "size": "Medium",
+      "student_size": 6036,
+      "control": "Private",
+      "school_type": "Private University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 73.3,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 55040,
+      "tuition_out_of_state": 55040,
+      "avg_net_price": 31552,
+      "cost_for_ny_student": 55040,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 12.7,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": false,
+      "school_url": "https://www.shu.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "St. John's University (NY)",
+      "official_name": "St. John's University-New York",
+      "unitid": 195809,
+      "location": "Queens, NY",
+      "city": "Queens",
+      "state": "NY",
+      "region": "Northeast",
+      "setting": "City / urban",
+      "size": "Medium",
+      "student_size": 9477,
+      "control": "Private",
+      "school_type": "Private University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 83.4,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 55640,
+      "tuition_out_of_state": 55640,
+      "avg_net_price": 24508,
+      "cost_for_ny_student": 55640,
+      "cost_label": "NY resident tuition & fees",
+      "distance_from_nyc_miles": 11.0,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": false,
+      "school_url": "www.stjohns.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Marist University",
+      "official_name": "Marist University",
+      "unitid": 192819,
+      "location": "Poughkeepsie, NY",
+      "city": "Poughkeepsie",
+      "state": "NY",
+      "region": "Northeast",
+      "setting": "Traditional college campus",
+      "size": "Medium",
+      "student_size": 5182,
+      "control": "Private",
+      "school_type": "Private University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 56.5,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 49900,
+      "tuition_out_of_state": 49900,
+      "avg_net_price": 42789,
+      "cost_for_ny_student": 49900,
+      "cost_label": "NY resident tuition & fees",
+      "distance_from_nyc_miles": 69.8,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": false,
+      "school_url": "www.marist.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Adelphi University",
+      "official_name": "Adelphi University",
+      "unitid": 188429,
+      "location": "Garden City, NY",
+      "city": "Garden City",
+      "state": "NY",
+      "region": "Northeast",
+      "setting": "Traditional college campus",
+      "size": "Medium",
+      "student_size": 5276,
+      "control": "Private",
+      "school_type": "Private University",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 65.9,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 52050,
+      "tuition_out_of_state": 52050,
+      "avg_net_price": 26646,
+      "cost_for_ny_student": 52050,
+      "cost_label": "NY resident tuition & fees",
+      "distance_from_nyc_miles": 18.5,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": false,
+      "school_url": "www.adelphi.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Iona University",
+      "official_name": "Iona University",
+      "unitid": 191931,
+      "location": "New Rochelle, NY",
+      "city": "New Rochelle",
+      "state": "NY",
+      "region": "Northeast",
+      "setting": "Traditional college campus",
+      "size": "Small",
+      "student_size": 2951,
+      "control": "Private",
+      "school_type": "Liberal Arts College",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 86.9,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 48680,
+      "tuition_out_of_state": 48680,
+      "avg_net_price": 26250,
+      "cost_for_ny_student": 48680,
+      "cost_label": "NY resident tuition & fees",
+      "distance_from_nyc_miles": 18.6,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": false,
+      "school_url": "www.iona.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        }
+      ]
+    },
+    {
+      "name": "Rider University",
+      "official_name": "Rider University",
+      "unitid": 186283,
+      "location": "Lawrenceville, NJ",
+      "city": "Lawrenceville",
+      "state": "NJ",
+      "region": "Northeast",
+      "setting": "Traditional college campus",
+      "size": "Medium",
+      "student_size": 3106,
+      "control": "Private",
+      "school_type": "Liberal Arts College",
+      "fields": [
+        "Business",
+        "Economics",
+        "Finance",
+        "Business Analytics"
+      ],
+      "admit_rate": 78.6,
+      "admit_rate_scope": "overall",
+      "rate_label": "College Scorecard latest (IPEDS) \u00b7 overall acceptance",
+      "source_year": "Scorecard latest",
+      "source_url": "https://collegescorecard.ed.gov/data/",
+      "tuition_in_state": 43240,
+      "tuition_out_of_state": 43240,
+      "avg_net_price": 24780,
+      "cost_for_ny_student": 43240,
+      "cost_label": "Out-of-state / published tuition & fees",
+      "distance_from_nyc_miles": 48.8,
+      "hbcu": false,
+      "hispanic_serving": false,
+      "research": false,
+      "school_url": "www.rider.edu/",
+      "notes": null,
+      "data_sources": [
+        {
+          "metric": "tuition_and_net_price",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
+        },
+        {
+          "metric": "acceptance_rate",
+          "source": "College Scorecard / IPEDS",
+          "url": "https://collegescorecard.ed.gov/data/",
+          "year_label": "College Scorecard latest (IPEDS)"
         }
       ]
     }
