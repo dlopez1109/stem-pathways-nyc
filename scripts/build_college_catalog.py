@@ -156,7 +156,7 @@ CURATED = [
     # HSIs / affordable publics
     {"name": "Florida International University", "query": "Florida International University", "unitid": 133951, "region": "South", "research": True, "fields": ["Engineering", "Computer Science", "Biology", "Public Health", "Data Science"]},
     {"name": "University of Texas at El Paso", "query": "The University of Texas at El Paso", "unitid": 228796, "region": "South", "research": True, "fields": ["Engineering", "Computer Science", "Biology", "Data Science"]},
-    {"name": "New Jersey City University", "query": "New Jersey City University", "unitid": 185129, "region": "Northeast", "research": False, "fields": ["Computer Science", "Biology", "Nursing", "Mathematics"]},
+    {"name": "Kean University–Jersey City", "query": "New Jersey City University", "unitid": 185129, "region": "Northeast", "research": False, "fields": ["Computer Science", "Biology", "Nursing", "Mathematics"]},
     {"name": "Montclair State University", "query": "Montclair State University", "unitid": 185590, "region": "Northeast", "research": False, "fields": ["Computer Science", "Biology", "Chemistry", "Data Science", "Public Health"]},
     {"name": "William Paterson University", "query": "William Paterson University of New Jersey", "unitid": 187444, "region": "Northeast", "research": False, "fields": ["Computer Science", "Biology", "Chemistry", "Nursing"]},
     {"name": "College of New Jersey", "query": "The College of New Jersey", "unitid": 187134, "region": "Northeast", "research": False, "fields": ["Computer Science", "Biology", "Engineering", "Mathematics"]},

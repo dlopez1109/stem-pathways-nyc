@@ -4478,7 +4478,7 @@
       ]
     },
     {
-      "name": "New Jersey City University",
+      "name": "Kean University\u2013Jersey City",
       "official_name": "New Jersey City University",
       "unitid": 185129,
       "location": "Jersey City, NJ",
@@ -4511,7 +4511,7 @@
       "hispanic_serving": true,
       "research": false,
       "school_url": "https://www.njcu.edu/",
-      "notes": null,
+      "notes": "Formerly New Jersey City University; merged into Kean University on July 1, 2026 (now the Kean Jersey City campus).",
       "data_sources": [
         {
           "metric": "tuition_and_net_price",

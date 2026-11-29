@@ -112,6 +112,7 @@ COLLEGE_LOGO_FILES = {
 
 # Explicit alias filenames when the catalog name slug would not match the file stem.
 COLLEGE_LOGO_ALIASES = {
+    "New Jersey City University": "kean-university-jersey-city.png",
     "SUNY Polytechnic Institute": "suny-polytechnic-institute.png",
     "RPI": "rpi.svg",
     "NJIT": "njit.svg",
@@ -203,6 +204,11 @@ def favorite_details_from_college_catalog(catalog):
             "control": college.get("control"),
             "school_type": college.get("school_type"),
         }
+        # Favorites saved under a former name (e.g. New Jersey City
+        # University, now Kean University–Jersey City) still get details.
+        official = str(college.get("official_name") or "").strip()
+        if official and official != name and official not in details:
+            details[official] = details[name]
     return details
 
 
@@ -26710,6 +26716,7 @@ def college_list_initials(college_name):
         "North Carolina A&T State University": "A&T",
         "Hampton University": "HU",
         "New Jersey City University": "NJCU",
+        "Kean University–Jersey City": "KEAN",
         "College of New Jersey": "TCNJ",
         "Drexel University": "DU",
         "RPI": "RPI",
