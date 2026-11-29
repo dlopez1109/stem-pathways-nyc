@@ -88,6 +88,26 @@ def infobox_files(title):
     return found
 
 
+def wikidata_files(title):
+    """Logo (P154) then seal (P158) from the article's Wikidata item."""
+    url = "https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({
+        "action": "wbgetentities", "sites": "enwiki", "titles": title,
+        "props": "claims", "format": "json", "redirects": "yes",
+    })
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    found = []
+    for entity in (data.get("entities") or {}).values():
+        claims = entity.get("claims") or {}
+        for prop, label in (("P154", "wikidata logo"), ("P158", "wikidata seal")):
+            for claim in claims.get(prop) or []:
+                value = ((claim.get("mainsnak") or {}).get("datavalue") or {}).get("value")
+                if isinstance(value, str):
+                    found.append((label, value))
+    return found
+
+
 def file_url(filename):
     data = get_json({"action": "query", "titles": "File:" + filename, "prop": "imageinfo", "iiprop": "url|mime|size"})
     pages = (data.get("query") or {}).get("pages") or []
@@ -139,6 +159,10 @@ def main():
         except Exception as exc:  # noqa: BLE001
             missed.append((name, f"Wikipedia lookup failed: {exc}"))
             continue
+        try:
+            candidates += wikidata_files(title)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  wikidata lookup failed for {name}: {exc}")
         done = False
         for param, filename in candidates:
             try:

@@ -173,14 +173,14 @@ BUSINESS_ADDITIONS = [
     {"name": "University of Notre Dame", "query": "University of Notre Dame", "region": "Midwest", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
     {"name": "Emory University", "query": "Emory University", "region": "South", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
     {"name": "Washington University in St. Louis", "query": "Washington University in St Louis", "region": "Midwest", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
-    {"name": "University of Southern California", "query": "University of Southern California", "region": "West", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "University of Southern California", "unitid": 123961, "query": "University of Southern California", "region": "West", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
     {"name": "Boston College", "query": "Boston College", "region": "Northeast", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
     {"name": "UNC Chapel Hill", "query": "University of North Carolina at Chapel Hill", "region": "South", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
     {"name": "Wake Forest University", "query": "Wake Forest University", "region": "South", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
     {"name": "Villanova University", "query": "Villanova University", "region": "Northeast", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
     {"name": "Babson College", "query": "Babson College", "region": "Northeast", "research": False, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
     {"name": "Lehigh University", "query": "Lehigh University", "region": "Northeast", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
-    {"name": "University of Georgia", "query": "University of Georgia", "region": "South", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "University of Georgia", "unitid": 139959, "query": "University of Georgia", "region": "South", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
     {"name": "Indiana University Bloomington", "query": "Indiana University-Bloomington", "region": "Midwest", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
     {"name": "Bentley University", "query": "Bentley University", "region": "Northeast", "research": False, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
     {"name": "Texas A&M University", "query": "Texas A & M University-College Station", "region": "South", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
@@ -422,9 +422,18 @@ def add_only():
     existing = payload.get("colleges") or []
     have = {normalize_name(c["name"]) for c in existing}
     added, failures = [], []
+    by_name = {normalize_name(c["name"]): i for i, c in enumerate(existing)}
+    replace_at = {}
     for curated in CURATED:
-        if normalize_name(curated["name"]) in have:
-            continue
+        key = normalize_name(curated["name"])
+        if key in have:
+            # Re-fetch entries whose pinned unitid differs (wrong name match).
+            idx = by_name.get(key)
+            pinned = curated.get("unitid")
+            if pinned and idx is not None and existing[idx].get("unitid") != pinned:
+                replace_at[key] = idx
+            else:
+                continue
         time.sleep(0.35)
         try:
             row = pick_result(curated)
@@ -437,8 +446,14 @@ def add_only():
             print("MISS", curated["name"])
             continue
         record = build_record(curated, row)
+        key = normalize_name(record["name"])
+        if key in replace_at:
+            existing[replace_at[key]] = record
+            print("FIXED", record["name"], "|", row.get("school.name"), "|",
+                  record["state"], record["admit_rate"])
+            continue
         added.append(record)
-        have.add(normalize_name(record["name"]))
+        have.add(key)
         print("ADD", record["name"], "|", row.get("school.name"), "|",
               record["state"], record["admit_rate"])
     payload["colleges"] = existing + added
