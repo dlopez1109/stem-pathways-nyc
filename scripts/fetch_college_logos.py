@@ -9,6 +9,8 @@ Run from the project folder:
     python3 scripts/fetch_college_logos.py
 Re-download one college:
     python3 scripts/fetch_college_logos.py --force "Fordham University"
+Replace the known-bad logos (blank white files, wrong images):
+    python3 scripts/fetch_college_logos.py --replace-bad
 """
 
 import json
@@ -51,6 +53,26 @@ WIKI_TITLES = {
     "Marist University": "Marist University",
     "Iona University": "Iona University",
 }
+
+# Existing logos that were white-on-transparent (invisible on white),
+# the wrong image, or a fragment. --replace-bad re-downloads these.
+BAD_LOGOS = [
+    "CUNY City Tech", "CUNY Baruch College", "CUNY Brooklyn College",
+    "Queensborough Community College", "Bronx Community College",
+    "Kingsborough Community College", "Binghamton University", "SUNY Geneseo",
+    "Northeastern University", "Wentworth Institute of Technology",
+    "Hofstra University", "CUNY Medgar Evers College",
+    "Buffalo State University", "University of Pennsylvania",
+]
+
+WIKI_TITLES.update({
+    "CUNY City Tech": "New York City College of Technology",
+    "CUNY Baruch College": "Baruch College",
+    "CUNY Brooklyn College": "Brooklyn College",
+    "CUNY Medgar Evers College": "Medgar Evers College",
+    "SUNY Geneseo": "State University of New York at Geneseo",
+    "Buffalo State University": "Buffalo State University",
+})
 
 # Infobox parameters to try, best first.
 PARAMS = ["logo", "wordmark", "image_name", "image", "seal"]
@@ -143,6 +165,7 @@ def main():
     force = None
     if "--force" in sys.argv:
         force = sys.argv[sys.argv.index("--force") + 1]
+    replace = set(BAD_LOGOS) if "--replace-bad" in sys.argv else set()
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))["colleges"]
     report = json.loads(REPORT.read_text(encoding="utf-8")) if REPORT.is_file() else {}
     saved, missed = [], []
@@ -151,7 +174,9 @@ def main():
         name = college["name"]
         if force and name != force:
             continue
-        if not force and has_logo(name):
+        if replace and name not in replace:
+            continue
+        if not force and not replace and has_logo(name):
             continue
         title = WIKI_TITLES.get(name, name)
         try:
@@ -176,7 +201,7 @@ def main():
                 if len(raw) > MAX_BYTES or not valid(raw, ext):
                     continue
                 for old in LOGO_DIR.glob(slug(name) + ".*"):
-                    if force:
+                    if force or replace:
                         old.unlink()
                 out = LOGO_DIR / f"{slug(name)}{ext}"
                 out.write_bytes(raw)

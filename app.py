@@ -2120,17 +2120,18 @@ st.markdown(
     }
 
     .sp-fav-college-mark {
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
+        /* Rounded rectangle: fits wide wordmarks and square seals. */
+        width: 128px;
+        height: 64px;
+        border-radius: 12px;
         overflow: hidden;
-        border: 1px solid #D5DEE6;
+        border: 1px solid #D9E8E4;
         background: #FFFFFF;
-        box-shadow: 0 2px 8px rgba(8, 60, 93, 0.08);
+        box-shadow: 0 1px 2px rgba(17, 17, 17, 0.05);
         flex-shrink: 0;
         box-sizing: border-box;
         /* Keep logos fully visible: never stretch or crop. */
-        padding: 8px;
+        padding: 8px 10px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -2166,9 +2167,9 @@ st.markdown(
         font-size: 0.98rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.04em;
-        background: #E7F6FC;
-        border-radius: 50%;
-        border: 1px solid #B9E5F5;
+        background: #E3F4F1;
+        border-radius: 8px;
+        border: 1px solid #BFE3DC;
         box-sizing: border-box;
         line-height: 1 !important;
         text-align: center;
@@ -2191,9 +2192,9 @@ st.markdown(
 
     @media (max-width: 768px) {
         .sp-fav-college-mark {
-            width: 56px;
-            height: 56px;
-            padding: 6px;
+            width: 104px;
+            height: 52px;
+            padding: 6px 8px;
         }
 
         .sp-fav-college-initials {
