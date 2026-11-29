@@ -69,7 +69,7 @@ COLLEGE_LOGO_FILES = {
     "Kingsborough Community College": "kingsborough-community-college.png",
     "University at Buffalo": "university-at-buffalo.svg",
     "Binghamton University": "binghamton-university.svg",
-    "University at Albany": "university-at-albany.svg",
+    "University at Albany": "university-at-albany.png",
     "SUNY Geneseo": "suny-geneseo.svg",
     "SUNY Polytechnic Institute": "suny-polytechnic-institute.png",
     "SUNY Oswego": "suny-oswego.svg",
