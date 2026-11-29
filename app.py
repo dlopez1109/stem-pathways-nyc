@@ -4782,7 +4782,7 @@ st.markdown(
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
         border: 1px solid rgba(255,255,255,0.92) !important;
-        box-shadow: 0 6px 18px rgba(0, 12, 28, 0.18) !important;
+        box-shadow: 0 6px 18px rgba(17, 17, 17, 0.063) !important;
         font-weight: 700 !important;
     }
 
@@ -5538,7 +5538,7 @@ st.markdown(
     }
 
     .sp-landing-hero {
-        background: linear-gradient(165deg, #041E33 0%, #063250 42%, #0A4A6E 100%);
+        background: linear-gradient(165deg, #E3F4F1 0%, #E3F4F1 42%, #E3F4F1 100%);
         border-radius: 0;
         padding: 0;
         box-shadow: none;
@@ -5556,7 +5556,7 @@ st.markdown(
         right: -140px;
         top: -180px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(56,189,248,0.16) 0%, rgba(56,189,248,0) 70%);
+        background: radial-gradient(circle, rgba(14, 124, 111, 0.12) 0%, rgba(14, 124, 111, 0.0) 70%);
         pointer-events: none;
     }
 
@@ -5568,7 +5568,7 @@ st.markdown(
         left: -120px;
         bottom: -160px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(45,212,191,0.12) 0%, rgba(45,212,191,0) 70%);
+        background: radial-gradient(circle, rgba(14, 124, 111, 0.12) 0%, rgba(14, 124, 111, 0.0) 70%);
         pointer-events: none;
     }
 
@@ -5599,8 +5599,8 @@ st.markdown(
 
     .sp-landing-brand-name {
         display: block;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.02rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.04em;
@@ -5619,8 +5619,8 @@ st.markdown(
 
     .sp-landing-nav-link,
     .sp-landing-nav-link:visited {
-        color: #D7ECF7 !important;
-        -webkit-text-fill-color: #D7ECF7 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         text-decoration: none !important;
         font-size: 0.92rem !important;
         font-weight: 650 !important;
@@ -5631,16 +5631,16 @@ st.markdown(
     }
 
     .sp-landing-nav-link:hover {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-        background: rgba(255,255,255,0.06);
-        border-color: rgba(255,255,255,0.12);
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        background: #F4F8F7;
+        border-color: #D9E8E4;
     }
 
     .sp-landing-nav-cta,
     .sp-landing-nav-cta:visited {
-        color: #041E33 !important;
-        -webkit-text-fill-color: #041E33 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         background: #FFFFFF;
         text-decoration: none !important;
         font-size: 0.92rem !important;
@@ -5648,13 +5648,13 @@ st.markdown(
         padding: 0.55rem 0.95rem;
         border-radius: 10px;
         border: 1px solid rgba(255,255,255,0.85);
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        box-shadow: 0 4px 14px rgba(17, 17, 17, 0.042);
         transition: transform 140ms ease, box-shadow 140ms ease;
     }
 
     .sp-landing-nav-cta:hover {
         transform: translateY(-1px);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+        box-shadow: 0 8px 18px rgba(17, 17, 17, 0.056);
     }
 
     .sp-landing-hero-copy {
@@ -5663,8 +5663,8 @@ st.markdown(
     }
 
     .sp-landing-kicker {
-        color: #9AD8F0 !important;
-        -webkit-text-fill-color: #9AD8F0 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         text-transform: uppercase;
         letter-spacing: 0.11em;
         font-size: 0.72rem !important;
@@ -5675,8 +5675,8 @@ st.markdown(
     .sp-landing-title,
     .sp-landing-hero h1,
     .sp-landing-hero h1.sp-landing-title {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         margin: 0 0 0.85rem 0 !important;
         font-size: clamp(2rem, 4.2vw, 2.85rem) !important;
         font-weight: 800 !important;
@@ -5686,8 +5686,8 @@ st.markdown(
     }
 
     .sp-landing-gradient-line {
-        color: #E8F4FB !important;
-        -webkit-text-fill-color: #E8F4FB !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         margin: 0 0 1rem 0 !important;
         font-size: clamp(1.15rem, 2.4vw, 1.45rem) !important;
         font-weight: 650 !important;
@@ -5695,7 +5695,7 @@ st.markdown(
     }
 
     .sp-landing-gradient-text {
-        background: linear-gradient(90deg, #5EC8F2 0%, #2DD4BF 100%);
+        background: linear-gradient(90deg, #D4F0EA 0%, #D4F0EA 100%);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent !important;
@@ -5705,15 +5705,15 @@ st.markdown(
 
     @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
         .sp-landing-gradient-text {
-            color: #7DD3FC !important;
-            -webkit-text-fill-color: #7DD3FC !important;
+            color: #0E7C6F !important;
+            -webkit-text-fill-color: #0E7C6F !important;
             background: none;
         }
     }
 
     .sp-landing-desc {
-        color: #D5E8F4 !important;
-        -webkit-text-fill-color: #D5E8F4 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         margin: 0 0 1.55rem 0 !important;
         font-size: 1.05rem !important;
         font-weight: 500 !important;
@@ -5736,20 +5736,20 @@ st.markdown(
         min-height: 2.85rem;
         padding: 0.7rem 1.25rem;
         border-radius: 12px;
-        background: linear-gradient(135deg, #38BDF8 0%, #14B8A6 100%);
-        color: #041E33 !important;
-        -webkit-text-fill-color: #041E33 !important;
+        background: linear-gradient(135deg, #D4F0EA 0%, #D4F0EA 100%);
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.98rem !important;
         font-weight: 750 !important;
         text-decoration: none !important;
-        border: 1px solid rgba(255,255,255,0.25);
-        box-shadow: 0 8px 22px rgba(20, 184, 166, 0.22);
+        border: 1px solid #D9E8E4;
+        box-shadow: 0 8px 22px rgba(14, 124, 111, 0.18);
         transition: transform 140ms ease, box-shadow 140ms ease;
     }
 
     .sp-landing-btn-primary:hover {
         transform: translateY(-1px);
-        box-shadow: 0 12px 26px rgba(20, 184, 166, 0.28);
+        box-shadow: 0 12px 26px rgba(14, 124, 111, 0.18);
     }
 
     .sp-landing-btn-secondary,
@@ -5761,18 +5761,18 @@ st.markdown(
         padding: 0.7rem 1.25rem;
         border-radius: 12px;
         background: transparent;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.98rem !important;
         font-weight: 700 !important;
         text-decoration: none !important;
-        border: 1px solid rgba(255,255,255,0.32);
+        border: 1px solid #D9E8E4;
         transition: background 140ms ease, border-color 140ms ease;
     }
 
     .sp-landing-btn-secondary:hover {
-        background: rgba(255,255,255,0.08);
-        border-color: rgba(255,255,255,0.5);
+        background: #F4F8F7;
+        border-color: #D9E8E4;
     }
 
     .sp-landing-evidence {
@@ -5782,11 +5782,11 @@ st.markdown(
         width: 100%;
         margin: 0 0 0.7rem 0;
         padding: 1rem 0.35rem;
-        border: 1px solid rgba(255,255,255,0.14);
+        border: 1px solid #D9E8E4;
         border-radius: 14px;
-        background: rgba(255,255,255,0.05);
+        background: #FFFFFF;
         backdrop-filter: blur(6px);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        box-shadow: 0 8px 24px rgba(17, 17, 17, 0.042);
     }
 
     .sp-landing-evidence-item {
@@ -5797,7 +5797,7 @@ st.markdown(
         text-align: center;
         gap: 0.22rem;
         padding: 0.55rem 0.75rem;
-        border-right: 1px solid rgba(255,255,255,0.12);
+        border-right: 1px solid #D9E8E4;
         min-width: 0;
     }
 
@@ -5806,8 +5806,8 @@ st.markdown(
     }
 
     .sp-landing-evidence-value {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.55rem !important;
         font-weight: 800 !important;
         line-height: 1.1 !important;
@@ -5816,8 +5816,8 @@ st.markdown(
     }
 
     .sp-landing-evidence-label {
-        color: #A9CBDC !important;
-        -webkit-text-fill-color: #A9CBDC !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         font-size: 0.72rem !important;
         font-weight: 650 !important;
         line-height: 1.3 !important;
@@ -5827,8 +5827,8 @@ st.markdown(
     }
 
     .sp-landing-evidence-note {
-        color: #8FB4C8 !important;
-        -webkit-text-fill-color: #8FB4C8 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         font-size: 0.74rem !important;
         font-weight: 500 !important;
         line-height: 1.4 !important;
@@ -5840,7 +5840,7 @@ st.markdown(
     }
 
     .sp-landing-body {
-        background: linear-gradient(180deg, #0A3552 0%, #0C4568 48%, #0B3D5C 100%);
+        background: linear-gradient(180deg, #F4F8F7 0%, #F4F8F7 48%, #F4F8F7 100%);
         width: 100%;
         margin: 0;
         padding: 0;
@@ -5851,7 +5851,7 @@ st.markdown(
         content: "";
         position: absolute;
         inset: 0;
-        background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(56,189,248,0.10) 0%, rgba(56,189,248,0) 65%);
+        background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(14, 124, 111, 0.1) 0%, rgba(14, 124, 111, 0.0) 65%);
         pointer-events: none;
     }
 
@@ -5870,8 +5870,8 @@ st.markdown(
     }
 
     .sp-landing-section-intro h2 {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: clamp(1.35rem, 2.5vw, 1.72rem) !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -5880,8 +5880,8 @@ st.markdown(
     }
 
     .sp-landing-section-intro p {
-        color: #B7D4E6 !important;
-        -webkit-text-fill-color: #B7D4E6 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.02rem !important;
         font-weight: 500 !important;
         line-height: 1.55 !important;
@@ -5896,10 +5896,10 @@ st.markdown(
     }
 
     .sp-landing-feature {
-        background: rgba(6, 28, 46, 0.42);
-        border: 1px solid rgba(148, 185, 208, 0.28);
+        background: #FFFFFF;
+        border: 1px solid #D9E8E4;
         border-radius: 16px;
-        box-shadow: 0 8px 24px rgba(0, 12, 28, 0.18);
+        box-shadow: 0 8px 24px rgba(17, 17, 17, 0.063);
         padding: 1.65rem 1.4rem 1.7rem;
         min-height: 100%;
         box-sizing: border-box;
@@ -5913,9 +5913,9 @@ st.markdown(
         display: inline-grid;
         place-items: center;
         margin: 0 0 0.95rem 0;
-        color: #5EEAD4;
-        background: linear-gradient(135deg, rgba(56,189,248,0.18) 0%, rgba(45,212,191,0.16) 100%);
-        border: 1px solid rgba(94, 234, 212, 0.28);
+        color: #0E7C6F;
+        background: linear-gradient(135deg, rgba(14, 124, 111, 0.12) 0%, rgba(14, 124, 111, 0.12) 100%);
+        border: 1px solid rgba(14, 124, 111, 0.35);
     }
 
     .sp-landing-feature-icon svg {
@@ -5925,8 +5925,8 @@ st.markdown(
     }
 
     .sp-landing-feature h3 {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.12rem !important;
         font-weight: 750 !important;
         line-height: 1.3 !important;
@@ -5934,8 +5934,8 @@ st.markdown(
     }
 
     .sp-landing-feature p {
-        color: #AFCADF !important;
-        -webkit-text-fill-color: #AFCADF !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         font-size: 0.95rem !important;
         font-weight: 500 !important;
         line-height: 1.55 !important;
@@ -5950,8 +5950,8 @@ st.markdown(
     }
 
     .sp-landing-welcome-title {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.55rem !important;
         font-weight: 800 !important;
         line-height: 1.2 !important;
@@ -5962,8 +5962,8 @@ st.markdown(
     }
 
     .sp-landing-welcome-copy {
-        color: #B7D4E6 !important;
-        -webkit-text-fill-color: #B7D4E6 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.98rem !important;
         font-weight: 500 !important;
         line-height: 1.55 !important;
@@ -5975,7 +5975,7 @@ st.markdown(
     }
 
     .sp-landing-footer-wrap {
-        background: linear-gradient(180deg, #0A3550 0%, #082B42 100%);
+        background: linear-gradient(180deg, #F4F8F7 0%, #F4F8F7 100%);
         width: 100%;
         padding: 0.75rem 0 1.1rem;
     }
@@ -5990,18 +5990,18 @@ st.markdown(
     }
 
     .sp-landing-contact {
-        background: rgba(6, 28, 46, 0.45);
-        border: 1px solid rgba(148, 185, 208, 0.26);
+        background: #FFFFFF;
+        border: 1px solid #D9E8E4;
         border-radius: 14px;
-        box-shadow: 0 6px 18px rgba(0, 12, 28, 0.16);
+        box-shadow: 0 6px 18px rgba(17, 17, 17, 0.056);
         padding: 1rem 1.2rem 1.05rem;
         max-width: 390px;
         width: 100%;
     }
 
     .sp-landing-contact-title {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 0.92rem !important;
         font-weight: 700 !important;
         line-height: 1.35 !important;
@@ -6009,8 +6009,8 @@ st.markdown(
     }
 
     .sp-landing-contact p {
-        color: #A8C4D6 !important;
-        -webkit-text-fill-color: #A8C4D6 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         font-size: 0.84rem !important;
         font-weight: 500 !important;
         line-height: 1.45 !important;
@@ -6019,8 +6019,8 @@ st.markdown(
 
     .sp-landing-contact a,
     .sp-landing-contact a:visited {
-        color: #5EC8F2 !important;
-        -webkit-text-fill-color: #5EC8F2 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-size: 0.88rem !important;
         font-weight: 650 !important;
         text-decoration: none !important;
@@ -6028,13 +6028,13 @@ st.markdown(
     }
 
     .sp-landing-contact a:hover {
-        color: #A5E4F8 !important;
-        -webkit-text-fill-color: #A5E4F8 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         text-decoration: underline !important;
     }
 
     [data-testid="stMain"]:has(.sp-landing-hero) {
-        background: #0A3550 !important;
+        background: #F4F8F7 !important;
     }
 
     /* Landing only: collapse Streamlit top chrome so navy hero starts at page top */
@@ -6043,7 +6043,7 @@ st.markdown(
     html body .stApp:has(.sp-landing-hero) [data-testid="stAppViewBlockContainer"],
     html body .stApp:has(.sp-landing-hero) [data-testid="stMain"],
     html body .stApp:has(.sp-landing-hero) section[data-testid="stMain"] {
-        background: #041E33 !important;
+        background: #F4F8F7 !important;
     }
 
     html body .stApp:has(.sp-landing-hero) [data-testid="stHeader"],
@@ -6134,10 +6134,10 @@ st.markdown(
 
     [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"],
     [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stVerticalBlockBorderWrapper"] {
-        background: linear-gradient(165deg, #0A3C5C 0%, #083250 100%) !important;
-        border: 1px solid rgba(148, 185, 208, 0.28) !important;
+        background: linear-gradient(165deg, #FFFFFF 0%, #FFFFFF 100%) !important;
+        border: 1px solid #D9E8E4 !important;
         border-radius: 20px !important;
-        box-shadow: 0 14px 36px rgba(0, 10, 24, 0.28) !important;
+        box-shadow: 0 14px 36px rgba(17, 17, 17, 0.08) !important;
         padding: 3rem 3.25rem 2.85rem !important;
         max-width: min(1180px, calc(100vw - 64px)) !important;
         margin: 5.5rem auto 2.35rem auto !important;
@@ -6183,8 +6183,8 @@ st.markdown(
 
     [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] label p,
     [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stWidgetLabel"] p {
-        color: #B7D4E6 !important;
-        -webkit-text-fill-color: #B7D4E6 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stWidgetLabel"],
@@ -6215,10 +6215,10 @@ st.markdown(
         border-radius: 12px !important;
         width: 100% !important;
         background: #FFFFFF !important;
-        color: #083B5C !important;
-        -webkit-text-fill-color: #083B5C !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         border: 1px solid rgba(255,255,255,0.92) !important;
-        box-shadow: 0 6px 18px rgba(0, 12, 28, 0.18) !important;
+        box-shadow: 0 6px 18px rgba(17, 17, 17, 0.063) !important;
         transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease, background-color 140ms ease !important;
     }
 
@@ -6234,8 +6234,8 @@ st.markdown(
         height: 1.65rem;
         margin-right: 0;
         border-radius: 50%;
-        color: #4285F4 !important;
-        -webkit-text-fill-color: #4285F4 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         background: #F6F9FE !important;
         border: 1px solid #D7E4FA !important;
         font-weight: 850;
@@ -6246,8 +6246,8 @@ st.markdown(
     [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button span,
     [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button [data-testid="stMarkdownContainer"],
     [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button [data-testid="stMarkdownContainer"] p {
-        color: #083B5C !important;
-        -webkit-text-fill-color: #083B5C !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
         position: relative;
         z-index: 0;
@@ -6257,11 +6257,11 @@ st.markdown(
     [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button:focus,
     [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button:active {
         background: #EAF7FC !important;
-        color: #083B5C !important;
-        -webkit-text-fill-color: #083B5C !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         transform: translateY(-1px) !important;
-        border-color: #5EC8F2 !important;
-        box-shadow: 0 10px 22px rgba(0, 12, 28, 0.24) !important;
+        border-color: #0E7C6F !important;
+        box-shadow: 0 10px 22px rgba(17, 17, 17, 0.08) !important;
     }
 
     .sp-auth-divider {
@@ -6269,7 +6269,7 @@ st.markdown(
         align-items: center;
         gap: 0.75rem;
         margin: 2.55rem 0 2.4rem 0;
-        color: #8FB4C8;
+        color: #3A3A3A;
         font-size: 0.82rem;
         font-weight: 650;
         letter-spacing: 0.01em;
@@ -6287,8 +6287,8 @@ st.markdown(
 
     .sp-auth-divider span {
         white-space: nowrap;
-        color: #8FB4C8 !important;
-        -webkit-text-fill-color: #8FB4C8 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_auth_mode"],
@@ -6322,8 +6322,8 @@ st.markdown(
         min-width: 0 !important;
         gap: 0.35rem !important;
         padding: 0.35rem !important;
-        background: rgba(4, 24, 40, 0.45) !important;
-        border: 1px solid rgba(148, 185, 208, 0.24) !important;
+        background: #FFFFFF !important;
+        border: 1px solid #D9E8E4 !important;
         border-radius: 13px !important;
         box-sizing: border-box !important;
         overflow: hidden !important;
@@ -6348,8 +6348,8 @@ st.markdown(
         margin: 0 !important;
         padding: 0 0.65rem !important;
         border-radius: 9px !important;
-        color: #A8C4D6 !important;
-        -webkit-text-fill-color: #A8C4D6 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         font-weight: 750 !important;
         cursor: pointer !important;
         transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
@@ -6361,18 +6361,18 @@ st.markdown(
 
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_auth_mode"] [data-testid="stRadioOption"]:has(input:checked),
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_auth_mode"] [role="radiogroup"] label:has(input:checked) {
-        color: #041E33 !important;
-        -webkit-text-fill-color: #041E33 !important;
-        background: linear-gradient(135deg, #5EC8F2 0%, #2DD4BF 100%) !important;
-        box-shadow: 0 4px 12px rgba(45, 212, 191, 0.22) !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        background: linear-gradient(135deg, #D4F0EA 0%, #D4F0EA 100%) !important;
+        box-shadow: 0 4px 12px rgba(14, 124, 111, 0.18) !important;
     }
 
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_auth_mode"] [data-testid="stRadioOption"]:has(input:checked) p,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_auth_mode"] [data-testid="stRadioOption"]:has(input:checked) [data-testid="stMarkdownContainer"],
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_auth_mode"] [role="radiogroup"] label:has(input:checked) p,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_auth_mode"] [role="radiogroup"] label:has(input:checked) [data-testid="stMarkdownContainer"] {
-        color: #041E33 !important;
-        -webkit-text-fill-color: #041E33 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_auth_mode"] [role="radiogroup"] input[type="radio"] {
@@ -6463,8 +6463,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"]:hover,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"],
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"]:hover {
-        background: rgba(4, 24, 40, 0.35) !important;
-        border: 1px solid rgba(148, 185, 208, 0.22) !important;
+        background: #FFFFFF !important;
+        border: 1px solid #D9E8E4 !important;
         border-radius: 14px !important;
         box-shadow: none !important;
         padding: 2rem 1.85rem 1.85rem !important;
@@ -6551,8 +6551,8 @@ st.markdown(
         margin: 0 !important;
         padding: 0 !important;
         width: 100% !important;
-        color: #F4FBFF !important;
-        -webkit-text-fill-color: #F4FBFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] [data-testid="stCaption"] p,
@@ -6563,16 +6563,16 @@ st.markdown(
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stForm"] [data-testid="stCaptionContainer"] p,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stForm"] [data-testid="stCaption"] *,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stForm"] [data-testid="stCaptionContainer"] * {
-        color: #F4FBFF !important;
-        -webkit-text-fill-color: #F4FBFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         opacity: 1 !important;
     }
 
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] [data-testid="stTextInput"] [data-baseweb="input"],
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] [data-baseweb="input"],
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] [data-baseweb="input"] > div {
-        background: rgba(255,255,255,0.06) !important;
-        border: 1px solid rgba(148, 185, 208, 0.32) !important;
+        background: #FFFFFF !important;
+        border: 1px solid #D9E8E4 !important;
         border-radius: 12px !important;
         box-shadow: none !important;
         min-height: 3.35rem !important;
@@ -6585,19 +6585,19 @@ st.markdown(
 
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] [data-baseweb="input"]:hover,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] [data-baseweb="input"]:hover > div {
-        border-color: rgba(94, 200, 242, 0.55) !important;
+        border-color: rgba(14, 124, 111, 0.35) !important;
         box-shadow: none !important;
     }
 
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] [data-baseweb="input"]:focus-within,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] [data-baseweb="input"]:focus-within > div,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] input:focus {
-        border-color: #2DD4BF !important;
-        box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.22) !important;
+        border-color: #0E7C6F !important;
+        box-shadow: 0 0 0 2px rgba(14, 124, 111, 0.18) !important;
         outline: none !important;
-        color: #111827 !important;
-        -webkit-text-fill-color: #111827 !important;
-        caret-color: #111827 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        caret-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] input,
@@ -6609,9 +6609,9 @@ st.markdown(
         border: none !important;
         border-radius: 12px !important;
         box-shadow: none !important;
-        color: #111827 !important;
-        -webkit-text-fill-color: #111827 !important;
-        caret-color: #111827 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        caret-color: #111111 !important;
         box-sizing: border-box !important;
     }
 
@@ -6619,15 +6619,15 @@ st.markdown(
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] input:active,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stForm"] input:focus,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stForm"] input:active {
-        color: #111827 !important;
-        -webkit-text-fill-color: #111827 !important;
-        caret-color: #111827 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        caret-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] input::placeholder,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stForm"] input::placeholder {
-        color: #8FB4C8 !important;
-        -webkit-text-fill-color: #8FB4C8 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         opacity: 1 !important;
     }
 
@@ -6638,9 +6638,9 @@ st.markdown(
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] input:-webkit-autofill:active,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stForm"] input:-webkit-autofill,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stForm"] input:-webkit-autofill:focus {
-        color: #111827 !important;
-        -webkit-text-fill-color: #111827 !important;
-        caret-color: #111827 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        caret-color: #111111 !important;
         transition: background-color 99999s ease-out 0s !important;
     }
 
@@ -6650,8 +6650,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] [data-baseweb="input"] [data-testid="stIconMaterial"],
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stForm"] [data-baseweb="input"] button,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stForm"] [data-baseweb="input"] svg {
-        color: #E5EEF5 !important;
-        fill: #E5EEF5 !important;
+        color: #111111 !important;
+        fill: #111111 !important;
         opacity: 1 !important;
     }
 
@@ -6670,18 +6670,18 @@ st.markdown(
         max-width: 100% !important;
         border-radius: 12px !important;
         font-weight: 700 !important;
-        color: #041E33 !important;
-        background: linear-gradient(135deg, #5EC8F2 0%, #2DD4BF 100%) !important;
-        border: 1px solid rgba(255,255,255,0.18) !important;
-        box-shadow: 0 8px 18px rgba(45, 212, 191, 0.22) !important;
+        color: #111111 !important;
+        background: linear-gradient(135deg, #D4F0EA 0%, #D4F0EA 100%) !important;
+        border: 1px solid #D9E8E4 !important;
+        box-shadow: 0 8px 18px rgba(14, 124, 111, 0.18) !important;
         margin: 0 !important;
         padding: 0 1.25rem !important;
         box-sizing: border-box !important;
     }
 
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"] [data-testid="stFormSubmitButton"] button p {
-        color: #041E33 !important;
-        -webkit-text-fill-color: #041E33 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stVerticalBlockBorderWrapper"]:has(form),
@@ -6699,7 +6699,7 @@ st.markdown(
         gap: 0.4rem;
         margin-top: 1.75rem;
         margin-bottom: 0.2rem;
-        color: #8FB4C8 !important;
+        color: #3A3A3A !important;
         font-size: 0.78rem;
         font-weight: 560;
         text-align: center;
@@ -6713,8 +6713,8 @@ st.markdown(
     }
 
     [data-testid="stMain"]:has(.sp-landing-hero) .sp-auth-trust {
-        color: #8FB4C8 !important;
-        -webkit-text-fill-color: #8FB4C8 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
     }
 
     /* Final: signup helper caption must stay high-contrast on navy */
@@ -6725,8 +6725,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stForm"] [data-testid="stCaption"] *,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stForm"] [data-testid="stCaptionContainer"] *,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stForm"] [data-testid="stCaptionContainer"] p {
-        color: #F4FBFF !important;
-        -webkit-text-fill-color: #F4FBFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         opacity: 1 !important;
     }
 
@@ -6767,7 +6767,16 @@ st.markdown(
     }
 
     /* Beat landing VerticalBlockBorderWrapper navy text (#083C5D !important). */
-    html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) .sp-signup-confirm .sp-signup-confirm-title,
+    html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) .sp-signup-confirm .sp-signup-confirm-title {
+        margin: 0 0 0.28rem !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        font-size: 1.02rem !important;
+        font-weight: 800 !important;
+        line-height: 1.25 !important;
+        opacity: 1 !important;
+    }
+
     html body .stApp [data-testid="stMain"] .sp-signup-confirm .sp-signup-confirm-title,
     html body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] .sp-signup-confirm .sp-signup-confirm-title,
     html body .stApp [data-testid="stMain"] [data-testid="stMarkdownContainer"] .sp-signup-confirm .sp-signup-confirm-title,
@@ -6781,7 +6790,16 @@ st.markdown(
         opacity: 1 !important;
     }
 
-    html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) .sp-signup-confirm .sp-signup-confirm-text,
+    html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) .sp-signup-confirm .sp-signup-confirm-text {
+        margin: 0 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        font-size: 0.9rem !important;
+        font-weight: 500 !important;
+        line-height: 1.45 !important;
+        opacity: 1 !important;
+    }
+
     html body .stApp [data-testid="stMain"] .sp-signup-confirm .sp-signup-confirm-text,
     html body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] .sp-signup-confirm .sp-signup-confirm-text,
     html body .stApp [data-testid="stMain"] [data-testid="stMarkdownContainer"] .sp-signup-confirm .sp-signup-confirm-text,
@@ -6795,7 +6813,16 @@ st.markdown(
         opacity: 1 !important;
     }
 
-    html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) .sp-signup-confirm .sp-signup-confirm-secondary,
+    html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) .sp-signup-confirm .sp-signup-confirm-secondary {
+        margin: 0.45rem 0 0 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        font-size: 0.8rem !important;
+        font-weight: 500 !important;
+        line-height: 1.4 !important;
+        opacity: 1 !important;
+    }
+
     html body .stApp [data-testid="stMain"] .sp-signup-confirm .sp-signup-confirm-secondary,
     html body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] .sp-signup-confirm .sp-signup-confirm-secondary,
     html body .stApp [data-testid="stMain"] [data-testid="stMarkdownContainer"] .sp-signup-confirm .sp-signup-confirm-secondary,
@@ -6809,7 +6836,15 @@ st.markdown(
         opacity: 1 !important;
     }
 
-    html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) .sp-signup-confirm a,
+    html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) .sp-signup-confirm a {
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+        font-weight: 650 !important;
+        text-decoration: underline !important;
+        text-underline-offset: 0.14em !important;
+        text-decoration-thickness: 1.5px !important;
+    }
+
     html body .stApp [data-testid="stMain"] .sp-signup-confirm a,
     html body .stApp [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] .sp-signup-confirm a,
     html body .stApp [data-testid="stMain"] [data-testid="stMarkdownContainer"] .sp-signup-confirm a,
@@ -6857,7 +6892,7 @@ st.markdown(
         border: 1px solid #F1CEC5;
         border-left: 3px solid #D9654F;
         border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(91, 42, 33, 0.06);
+        box-shadow: 0 2px 8px rgba(17, 17, 17, 0.021);
         box-sizing: border-box;
         text-align: left;
     }
@@ -6879,7 +6914,7 @@ st.markdown(
 
     .sp-auth-error-text {
         margin: 0;
-        color: #71372D;
+        color: #111111;
         font-size: 0.88rem;
         font-weight: 650;
         line-height: 1.45;
@@ -7095,7 +7130,7 @@ st.markdown(
         }
 
         .sp-landing-evidence-item:nth-child(odd) {
-            border-right: 1px solid rgba(255,255,255,0.12);
+            border-right: 1px solid #D9E8E4;
         }
     }
 
@@ -7229,7 +7264,7 @@ st.markdown(
         }
 
         .sp-landing-evidence-item:nth-child(odd) {
-            border-right: 1px solid rgba(255,255,255,0.12);
+            border-right: 1px solid #D9E8E4;
         }
 
         .sp-landing-evidence-value {
@@ -7280,9 +7315,9 @@ st.markdown(
             min-height: 0 !important;
             margin: 3.85rem auto 1.5rem auto !important;
             border-radius: 16px !important;
-            box-shadow: 0 12px 28px rgba(0, 10, 24, 0.26) !important;
-            background: linear-gradient(165deg, #0A3C5C 0%, #083250 100%) !important;
-            border: 1px solid rgba(148, 185, 208, 0.28) !important;
+            box-shadow: 0 12px 28px rgba(17, 17, 17, 0.08) !important;
+            background: linear-gradient(165deg, #FFFFFF 0%, #FFFFFF 100%) !important;
+            border: 1px solid #D9E8E4 !important;
         }
 
         [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_welcome"] [data-testid="stVerticalBlock"] {
@@ -7294,7 +7329,7 @@ st.markdown(
         html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [data-testid="stForm"]:hover {
             padding: 1.45rem 1.15rem 1.35rem !important;
             border-radius: 12px !important;
-            border: 1px solid rgba(148, 185, 208, 0.22) !important;
+            border: 1px solid #D9E8E4 !important;
             box-shadow: none !important;
         }
 
@@ -7574,14 +7609,14 @@ st.markdown(
     html body [data-testid="stMain"] .sp-landing-title *,
     html body [data-testid="stMain"] .sp-landing-brand-name,
     html body [data-testid="stMain"] .sp-landing-brand-name * {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body [data-testid="stMain"] .sp-landing-kicker,
     html body [data-testid="stMain"] .sp-landing-kicker * {
-        color: #9AD8F0 !important;
-        -webkit-text-fill-color: #9AD8F0 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body [data-testid="stMain"] .sp-hero p,
@@ -7593,19 +7628,19 @@ st.markdown(
 
     html body [data-testid="stMain"] .sp-landing-desc,
     html body [data-testid="stMain"] .sp-landing-desc * {
-        color: #D5E8F4 !important;
-        -webkit-text-fill-color: #D5E8F4 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 500 !important;
     }
 
     html body [data-testid="stMain"] .sp-landing-gradient-line {
-        color: #E8F4FB !important;
-        -webkit-text-fill-color: #E8F4FB !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 650 !important;
     }
 
     html body [data-testid="stMain"] .sp-landing-gradient-text {
-        background: linear-gradient(90deg, #5EC8F2 0%, #2DD4BF 100%);
+        background: linear-gradient(90deg, #D4F0EA 0%, #D4F0EA 100%);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent !important;
@@ -7615,16 +7650,16 @@ st.markdown(
 
     html body [data-testid="stMain"] .sp-landing-evidence-value,
     html body [data-testid="stMain"] .sp-landing-evidence-value * {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body [data-testid="stMain"] .sp-landing-evidence-label,
     html body [data-testid="stMain"] .sp-landing-evidence-label *,
     html body [data-testid="stMain"] .sp-landing-evidence-note,
     html body [data-testid="stMain"] .sp-landing-evidence-note * {
-        color: #A9CBDC !important;
-        -webkit-text-fill-color: #A9CBDC !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
         font-weight: 650 !important;
     }
 
@@ -7636,8 +7671,8 @@ st.markdown(
     html body [data-testid="stMain"] .sp-landing-section-intro h2 *,
     html body [data-testid="stMain"] .sp-landing-contact-title,
     html body [data-testid="stMain"] .sp-landing-contact-title * {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body [data-testid="stMain"] .sp-landing-welcome-copy,
@@ -7648,15 +7683,15 @@ st.markdown(
     html body [data-testid="stMain"] .sp-landing-section-intro p *,
     html body [data-testid="stMain"] .sp-landing-contact p,
     html body [data-testid="stMain"] .sp-landing-contact p * {
-        color: #B7D4E6 !important;
-        -webkit-text-fill-color: #B7D4E6 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 500 !important;
     }
 
     html body [data-testid="stMain"] .sp-landing-contact a,
     html body [data-testid="stMain"] .sp-landing-contact a:visited {
-        color: #5EC8F2 !important;
-        -webkit-text-fill-color: #5EC8F2 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-weight: 650 !important;
         text-decoration: none !important;
     }
@@ -7832,8 +7867,8 @@ st.markdown(
 
     html body [data-testid="stMain"] .sp-landing-section-intro h2,
     html body [data-testid="stMain"] .sp-landing-section-intro h2 * {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 800 !important;
         margin-top: 0 !important;
         line-height: 1.25 !important;
@@ -13957,8 +13992,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
  html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button:active {
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
-        color: #083B5C !important;
-        -webkit-text-fill-color: #083B5C !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
         position: relative !important;
         display: inline-flex !important;
@@ -13980,8 +14015,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button:active {
         background: #EAF7FC !important;
         background-color: #EAF7FC !important;
-        color: #083B5C !important;
-        -webkit-text-fill-color: #083B5C !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
     html body .stApp [data-testid="stMain"] [class*="st-key-google_continue"] .stButton > button p,
@@ -14001,16 +14036,16 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button p,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button span,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button [data-testid="stMarkdownContainer"] p {
-        color: #083B5C !important;
-        -webkit-text-fill-color: #083B5C !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-weight: 700 !important;
     }
 
     /* Keep Google "G" icon mark blue — do not inherit navy label color */
     html body .stApp [data-testid="stMain"] [class*="st-key-google_continue"] .stButton > button::before,
     html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button::before {
-        color: #4285F4 !important;
-        -webkit-text-fill-color: #4285F4 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         background: #F6F9FE !important;
         border: 1px solid #D7E4FA !important;
         position: absolute !important;
@@ -14121,8 +14156,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button,
         html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button p,
         html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button span {
-            color: #083B5C !important;
-            -webkit-text-fill-color: #083B5C !important;
+            color: #111111 !important;
+            -webkit-text-fill-color: #111111 !important;
             font-weight: 700 !important;
         }
 
@@ -14134,14 +14169,14 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
         html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button:hover {
             background: #EAF7FC !important;
-            color: #083B5C !important;
-            -webkit-text-fill-color: #083B5C !important;
+            color: #111111 !important;
+            -webkit-text-fill-color: #111111 !important;
         }
 
         html body .stApp [data-testid="stMain"] [class*="st-key-google_continue"] .stButton > button::before,
         html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-google_continue"] button::before {
-            color: #4285F4 !important;
-            -webkit-text-fill-color: #4285F4 !important;
+            color: #0E7C6F !important;
+            -webkit-text-fill-color: #0E7C6F !important;
             left: 0.85rem !important;
         }
     }
@@ -16515,13 +16550,13 @@ html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-la
 }
 html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_auth_mode"] [role="radiogroup"] label:has(input:checked),
 html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_auth_mode"] [data-testid="stRadioOption"]:has(input:checked) {
-  background: linear-gradient(135deg, #5EC8F2 0%, #2DD4BF 100%) !important;
-  color: #041E33 !important;
+  background: linear-gradient(135deg, #D4F0EA 0%, #D4F0EA 100%) !important;
+  color: #111111 !important;
 }
 html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_auth_mode"] [role="radiogroup"] label:has(input:checked) p,
 html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-landing_auth_mode"] [data-testid="stRadioOption"]:has(input:checked) p {
-  color: #041E33 !important;
-  -webkit-text-fill-color: #041E33 !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
 }
 
 @media (max-width: 720px) {
