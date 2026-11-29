@@ -30181,6 +30181,19 @@ MAJOR_ALIASES = {
 }
 
 
+# Catalog field tags that count as a related match when program data is missing.
+MAJOR_FIELD_TAGS = {
+    "Accounting": ["Business", "Finance"],
+    "Business Administration": ["Business"],
+    "Business Analytics": ["Business Analytics", "Business", "Data Science"],
+    "Economics": ["Economics"],
+    "Entrepreneurship": ["Business"],
+    "Finance": ["Finance", "Business"],
+    "Management Information Systems": ["Business", "Information Technology / Information Science"],
+    "Marketing": ["Business"],
+}
+
+
 def major_options():
     return sorted(MAJOR_PROGRAM_CODES)
 
@@ -30273,7 +30286,7 @@ def college_major_fit(college, majors, programs_by_unitid):
                 reason = f"No {major} major listed, but offers related {top['title']}."
         else:
             fields = set(college.get("fields") or [])
-            wanted = expand_stem_fields([major])
+            wanted = expand_stem_fields([major]) | set(MAJOR_FIELD_TAGS.get(major, []))
             if major in fields:
                 fit = 0.75
                 reason = f"Lists {major} among its STEM fields."

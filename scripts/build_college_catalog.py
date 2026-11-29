@@ -9,6 +9,7 @@ an official Common Data Set URL is supplied.
 from __future__ import annotations
 
 import json
+import os
 import math
 import time
 import urllib.parse
@@ -18,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "college_catalog.json"
 API = "https://api.data.gov/ed/collegescorecard/v1/schools.json"
-API_KEY = "DEMO_KEY"
+API_KEY = os.environ.get("SCORECARD_API_KEY", "DEMO_KEY")
 NYC = (40.7128, -74.0060)
 SCORECARD_SOURCE = "https://collegescorecard.ed.gov/data/"
 SCORECARD_YEAR_LABEL = "College Scorecard latest (IPEDS)"
@@ -165,6 +166,37 @@ CURATED = [
     {"name": "University of Delaware", "query": "University of Delaware", "unitid": 130943, "region": "Northeast", "research": True, "fields": ["Engineering", "Computer Science", "Biology", "Chemistry"]},
 ]
 
+
+# Business-focused additions (Nov 2026). Admit rates come from College Scorecard.
+BUSINESS_ADDITIONS = [
+    {"name": "Georgetown University", "query": "Georgetown University", "region": "South", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "University of Notre Dame", "query": "University of Notre Dame", "region": "Midwest", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Emory University", "query": "Emory University", "region": "South", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Washington University in St. Louis", "query": "Washington University in St Louis", "region": "Midwest", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "University of Southern California", "query": "University of Southern California", "region": "West", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Boston College", "query": "Boston College", "region": "Northeast", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "UNC Chapel Hill", "query": "University of North Carolina at Chapel Hill", "region": "South", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Wake Forest University", "query": "Wake Forest University", "region": "South", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Villanova University", "query": "Villanova University", "region": "Northeast", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Babson College", "query": "Babson College", "region": "Northeast", "research": False, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Lehigh University", "query": "Lehigh University", "region": "Northeast", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "University of Georgia", "query": "University of Georgia", "region": "South", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Indiana University Bloomington", "query": "Indiana University-Bloomington", "region": "Midwest", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Bentley University", "query": "Bentley University", "region": "Northeast", "research": False, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Texas A&M University", "query": "Texas A & M University-College Station", "region": "South", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Miami University (Ohio)", "query": "Miami University-Oxford", "region": "Midwest", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "University of Minnesota Twin Cities", "query": "University of Minnesota-Twin Cities", "region": "Midwest", "research": True, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Fairfield University", "query": "Fairfield University", "region": "Northeast", "research": False, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Loyola University Maryland", "query": "Loyola University Maryland", "region": "Northeast", "research": False, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Quinnipiac University", "query": "Quinnipiac University", "region": "Northeast", "research": False, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Seton Hall University", "query": "Seton Hall University", "region": "Northeast", "research": False, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "St. John's University (NY)", "query": "St. John's University-New York", "region": "Northeast", "research": False, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Marist University", "query": "Marist", "region": "Northeast", "research": False, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Adelphi University", "query": "Adelphi University", "region": "Northeast", "research": False, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Iona University", "query": "Iona University", "region": "Northeast", "research": False, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+    {"name": "Rider University", "query": "Rider University", "region": "Northeast", "research": False, "fields": ["Business", "Economics", "Finance", "Business Analytics"]},
+]
+CURATED.extend(BUSINESS_ADDITIONS)
 
 def haversine_miles(lat1, lon1, lat2, lon2):
     r = 3958.8
@@ -384,6 +416,37 @@ def normalize_name(name: str) -> str:
     return "".join(ch.lower() for ch in name if ch.isalnum())
 
 
+def add_only():
+    """Fetch only colleges missing from the existing catalog and append them."""
+    payload = json.loads(Path(OUT).read_text(encoding="utf-8"))
+    existing = payload.get("colleges") or []
+    have = {normalize_name(c["name"]) for c in existing}
+    added, failures = [], []
+    for curated in CURATED:
+        if normalize_name(curated["name"]) in have:
+            continue
+        time.sleep(0.35)
+        try:
+            row = pick_result(curated)
+        except Exception as exc:  # noqa: BLE001
+            failures.append((curated["name"], str(exc)))
+            print("FAIL", curated["name"], exc)
+            continue
+        if not row:
+            failures.append((curated["name"], "not found"))
+            print("MISS", curated["name"])
+            continue
+        record = build_record(curated, row)
+        added.append(record)
+        have.add(normalize_name(record["name"]))
+        print("ADD", record["name"], "|", row.get("school.name"), "|",
+              record["state"], record["admit_rate"])
+    payload["colleges"] = existing + added
+    payload["count"] = len(payload["colleges"])
+    Path(OUT).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    print("WROTE", OUT, "added", len(added), "failures", len(failures))
+
+
 def main():
     built = []
     failures = []
@@ -457,4 +520,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--add-only" in sys.argv:
+        add_only()
+    else:
+        main()
