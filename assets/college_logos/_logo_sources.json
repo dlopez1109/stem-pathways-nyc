@@ -35,6 +35,12 @@
   "source": "https://upload.wikimedia.org/wikipedia/en/0/00/Boston_College_seal.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
   "wikipedia": "Boston College"
  },
+ "Bronx Community College": {
+  "file": "bronx-community-college.png",
+  "infobox": "logo",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/0/05/Bronx_cc_black_logo.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "Bronx Community College"
+ },
  "Buffalo State University": {
   "file": "buffalo-state-university.svg",
   "infobox": "logo",
@@ -268,6 +274,12 @@
   "infobox": "logo",
   "source": "https://upload.wikimedia.org/wikipedia/commons/1/1d/University_of_North_Carolina_at_Chapel_Hill_logo%2C_2025.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
   "wikipedia": "University of North Carolina at Chapel Hill"
+ },
+ "University at Albany": {
+  "file": "university-at-albany.png",
+  "infobox": "logo",
+  "source": "https://upload.wikimedia.org/wikipedia/en/3/3d/Logo_for_the_University_at_Albany_2.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "wikipedia": "University at Albany, SUNY"
  },
  "University of Connecticut": {
   "file": "university-of-connecticut.svg",
