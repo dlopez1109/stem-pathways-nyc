@@ -16053,6 +16053,285 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background: #BFE6DD !important;
     }
 
+
+    /* ============================================================
+       FEEDBACK_REDESIGN_V1
+       Clean layout for the Feedback page (keys prefixed fbv2_).
+       ============================================================ */
+
+    /* Narrower column and even spacing between sections */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [data-testid="stMainBlockContainer"] {
+        max-width: 860px !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_page"] {
+        gap: 24px !important;
+    }
+
+    /* Info note: quiet mint strip */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) .sp-fb2-callout {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin: 0 !important;
+        padding: 12px 16px !important;
+        background: #E3F4F1 !important;
+        border: 1px solid #BFE3DC !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) .sp-fb2-callout p {
+        margin: 0 !important;
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) .sp-fb2-callout-icon {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        color: #0E7C6F !important;
+    }
+
+    /* Section cards */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_card_"] {
+        background: #FFFFFF !important;
+        border: 1px solid #D9E8E4 !important;
+        border-radius: 16px !important;
+        padding: 28px 32px !important;
+        gap: 20px !important;
+        box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04) !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_card_"]:hover {
+        border-color: #D9E8E4 !important;
+        transform: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) .sp-fb2-card-title {
+        margin: 0 0 6px 0 !important;
+        padding: 0 !important;
+        font-size: 1.3rem !important;
+        font-weight: 750 !important;
+        line-height: 1.25 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) .sp-fb2-card-sub {
+        margin: 0 !important;
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
+    }
+
+    /* Question labels */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_card_"] [data-testid="stWidgetLabel"] p {
+        font-size: 0.98rem !important;
+        font-weight: 650 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        margin-bottom: 6px !important;
+    }
+
+    /* Rating + recommend: separate pills with breathing room */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] {
+        display: grid !important;
+        gap: 10px !important;
+        width: 100% !important;
+        border: none !important;
+        background: transparent !important;
+        overflow: visible !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        max-width: 420px !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] > div,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] > div {
+        margin: 0 !important;
+        min-width: 0 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"] {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 48px !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 10px 8px !important;
+        box-sizing: border-box !important;
+        background: #FFFFFF !important;
+        background-image: none !important;
+        border: 1.5px solid #D9E8E4 !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+        cursor: pointer !important;
+        transition: background-color 0.15s ease, border-color 0.15s ease !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"] {
+        min-height: 72px !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"]::before,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"]::before,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"]::after,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"]::after {
+        content: none !important;
+        display: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"]:hover,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"]:hover {
+        background: #F4F8F7 !important;
+        border-color: #0E7C6F !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"][data-selected="true"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"][data-selected="true"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] > div[data-selected="true"] [data-testid="stRadioOption"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] > div[data-selected="true"] [data-testid="stRadioOption"] {
+        background: #D4F0EA !important;
+        border-color: #0E7C6F !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"]:has(input:focus-visible),
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"]:has(input:focus-visible) {
+        outline: 2px solid #0E7C6F !important;
+        outline-offset: 2px !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"] input,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"] input {
+        outline: none !important;
+    }
+
+    /* Hide the round radio mark; the whole pill is the target */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"] > div > div:not([data-testid]),
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"] > div > div:not([data-testid]),
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"] [class*="ex50key4"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"] [class*="ex50key4"] {
+        display: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"] > div,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] [data-testid="stRadioOption"] > div {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stMarkdownContainer"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] [data-testid="stMarkdownContainer"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stMarkdownContainer"] p,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] [data-testid="stMarkdownContainer"] p {
+        display: block !important;
+        visibility: visible !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 0.92rem !important;
+        font-weight: 650 !important;
+        line-height: 1.3 !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        opacity: 1 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] > div[data-selected="true"] [data-testid="stMarkdownContainer"] p,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] > div[data-selected="true"] [data-testid="stMarkdownContainer"] p {
+        font-weight: 750 !important;
+    }
+
+    /* Gold stars above each rating word */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] [data-testid="stMarkdownContainer"] p::before {
+        display: block !important;
+        margin-bottom: 4px !important;
+        font-size: 0.95rem !important;
+        letter-spacing: 1px !important;
+        color: #F5B82E !important;
+        -webkit-text-fill-color: #F5B82E !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] > div:nth-child(1) [data-testid="stMarkdownContainer"] p::before {
+        content: "★☆☆☆☆";
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] > div:nth-child(2) [data-testid="stMarkdownContainer"] p::before {
+        content: "★★☆☆☆";
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] > div:nth-child(3) [data-testid="stMarkdownContainer"] p::before {
+        content: "★★★☆☆";
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] > div:nth-child(4) [data-testid="stMarkdownContainer"] p::before {
+        content: "★★★★☆";
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] > div:nth-child(5) [data-testid="stMarkdownContainer"] p::before {
+        content: "★★★★★";
+    }
+
+    /* Ease + feeling: two plain columns, no boxes inside the card */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_ease_feeling"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_ease_field"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_feeling_field"] {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_ease_feeling"] [data-testid="stHorizontalBlock"] {
+        gap: 32px !important;
+        align-items: flex-start !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_ease_field"] {
+        gap: 0 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) .sp-fb2-slider-ends {
+        display: flex !important;
+        justify-content: space-between !important;
+        margin: 2px 0 0 0 !important;
+        font-size: 0.82rem !important;
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) .sp-fb2-slider-ends span {
+        color: #3A3A3A !important;
+        -webkit-text-fill-color: #3A3A3A !important;
+    }
+
+    /* Submit: full width, light teal like the rest of the site */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_submit"] button {
+        min-height: 52px !important;
+        border-radius: 12px !important;
+        background: #D4F0EA !important;
+        border: 1.5px solid #0E7C6F !important;
+        box-shadow: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_submit"] button:hover {
+        background: #BFE6DD !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_submit"] button,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_submit"] button * {
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+
+    /* Phones: stack columns, wrap rating pills */
+    @media (max-width: 640px) {
+        html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_card_"] {
+            padding: 20px 18px !important;
+        }
+        html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_rating"] [data-testid="stRadioGroup"] {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        }
+        html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has([class*="st-key-fbv2_page"]) [class*="st-key-fbv2_recommend"] [data-testid="stRadioGroup"] {
+            max-width: none !important;
+        }
+    }
+
     </style>
     """,
     unsafe_allow_html=True
@@ -46716,11 +46995,11 @@ elif page == "Feedback":
         user_sub
     ) or {}
 
-    with st.container(key="feedback_page"):
+    with st.container(key="fbv2_page"):
 
         st.html(
-            '<div class="sp-fb-callout" role="status">'
-            '<div class="sp-fb-callout-icon" aria-hidden="true">'
+            '<div class="sp-fb2-callout" role="status">'
+            '<div class="sp-fb2-callout-icon" aria-hidden="true">'
             '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" '
             'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
             'stroke-linejoin="round">'
@@ -46737,21 +47016,21 @@ elif page == "Feedback":
         # STAR RATING
         # --------------------------------------------------------
 
-        with st.container(key="feedback_overall", border=True):
+        with st.container(key="fbv2_card_overall", border=True):
 
             st.html(
-                '<h2 class="sp-fb-card-title">Overall Experience</h2>'
-                '<p class="sp-fb-card-sub">'
+                '<h2 class="sp-fb2-card-title">Overall Experience</h2>'
+                '<p class="sp-fb2-card-sub">'
                 "Rate the site and how it feels to use."
                 "</p>"
             )
 
             rating_options = {
-                "★☆☆☆☆  1 — Poor": 1,
-                "★★☆☆☆  2 — Fair": 2,
-                "★★★☆☆  3 — Good": 3,
-                "★★★★☆  4 — Very Good": 4,
-                "★★★★★  5 — Excellent": 5
+                "Poor": 1,
+                "Fair": 2,
+                "Good": 3,
+                "Very good": 4,
+                "Excellent": 5
             }
 
             existing_rating = int(
@@ -46771,7 +47050,7 @@ elif page == "Feedback":
                     ==
                     existing_rating
                 ),
-                "★★★★★  5 — Excellent"
+                "Excellent"
             )
 
             rating_label = st.radio(
@@ -46785,7 +47064,7 @@ elif page == "Feedback":
                     default_rating_label
                 ),
                 horizontal=True,
-                key="feedback_rating"
+                key="fbv2_rating"
             )
 
             rating = rating_options[
@@ -46796,7 +47075,7 @@ elif page == "Feedback":
             # EASE OF USE / FEELING
             # --------------------------------------------------------
 
-            with st.container(key="feedback_ease_feeling"):
+            with st.container(key="fbv2_ease_feeling"):
 
                 col1, col2 = st.columns(2)
 
@@ -46810,18 +47089,18 @@ elif page == "Feedback":
                         or 4
                     )
 
-                    with st.container(key="feedback_ease_field"):
+                    with st.container(key="fbv2_ease_field"):
 
                         ease_of_use = st.slider(
                             "How easy is the website to use?",
                             1,
                             5,
                             existing_ease,
-                            key="feedback_ease"
+                            key="fbv2_ease"
                         )
 
                         st.html(
-                            '<div class="sp-fb-slider-ends" aria-hidden="true">'
+                            '<div class="sp-fb2-slider-ends" aria-hidden="true">'
                             "<span>Difficult</span>"
                             "<span>Very easy</span>"
                             "</div>"
@@ -46846,7 +47125,7 @@ elif page == "Feedback":
                         "I really like it"
                     )
 
-                    with st.container(key="feedback_feeling_field"):
+                    with st.container(key="fbv2_feeling_field"):
 
                         overall_feeling = st.selectbox(
                             "How do you feel about the website overall?",
@@ -46859,18 +47138,18 @@ elif page == "Feedback":
                                 in feeling_options
                                 else 0
                             ),
-                            key="feedback_feeling"
+                            key="fbv2_feeling"
                         )
 
         # --------------------------------------------------------
         # FAVORITE FEATURES
         # --------------------------------------------------------
 
-        with st.container(key="feedback_working", border=True):
+        with st.container(key="fbv2_card_working", border=True):
 
             st.html(
-                '<h2 class="sp-fb-card-title">What Is Working?</h2>'
-                '<p class="sp-fb-card-sub">'
+                '<h2 class="sp-fb2-card-title">What Is Working?</h2>'
+                '<p class="sp-fb2-card-sub">'
                 "Select any parts of the site that have been useful so far."
                 "</p>"
             )
@@ -46908,18 +47187,18 @@ elif page == "Feedback":
                     if feature
                     in feature_options
                 ],
-                key="feedback_features"
+                key="fbv2_features"
             )
 
         # --------------------------------------------------------
         # IMPROVEMENTS
         # --------------------------------------------------------
 
-        with st.container(key="feedback_improve", border=True):
+        with st.container(key="fbv2_card_improve", border=True):
 
             st.html(
-                '<h2 class="sp-fb-card-title">What Should We Improve?</h2>'
-                '<p class="sp-fb-card-sub">'
+                '<h2 class="sp-fb2-card-title">What Should We Improve?</h2>'
+                '<p class="sp-fb2-card-sub">'
                 "Share what felt confusing or what you would like to see next."
                 "</p>"
             )
@@ -46939,7 +47218,7 @@ elif page == "Feedback":
                     "the sidebar feels crowded, or I want more beginner projects..."
                 ),
                 height=140,
-                key="feedback_improvements"
+                key="fbv2_improvements"
             )
 
             additional_comments = st.text_area(
@@ -46956,7 +47235,7 @@ elif page == "Feedback":
                     "Share ideas, feature requests, or anything you liked."
                 ),
                 height=120,
-                key="feedback_comments"
+                key="fbv2_comments"
             )
 
             recommend_options = [
@@ -46986,10 +47265,10 @@ elif page == "Feedback":
                     else 0
                 ),
                 horizontal=True,
-                key="feedback_recommend"
+                key="fbv2_recommend"
             )
 
-        with st.container(key="feedback_submit"):
+        with st.container(key="fbv2_submit"):
 
             if st.button(
                 "Submit Feedback",
