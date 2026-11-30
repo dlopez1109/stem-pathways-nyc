@@ -18971,7 +18971,7 @@ extra_opportunities = [
         "organization": "University of Delaware Horn Entrepreneurship",
         "description": "Global entrepreneurship competition for high school teams developing business or social-impact ventures.",
         "opportunity_type": "Competition",
-        "fields": "Engineering;Computer Science;Environmental Science",
+        "fields": "Entrepreneurship;Business;Engineering;Computer Science;Environmental Science",
         "grades": "9;10;11;12",
         "age_range": "14–18",
         "boroughs_served": "Bronx;Brooklyn;Manhattan;Queens;Staten Island",
@@ -29645,9 +29645,40 @@ def opportunity_matches_stem_area_fields(fields_value, area_fields):
         for item in str(fields_value or "").split(";")
         if item.strip()
     ]
-    own = set(raw_fields)
-    own.update(canonicalize_stem_field_list(raw_fields))
-    own.update(research_areas_from_fields(fields_value))
+    raw_lower = [item.lower() for item in raw_fields]
+
+    # "Any major" scholarships belong under General STEM, not under
+    # whichever specific fields happen to be listed next to it.
+    if any(item in {"any major", "all fields"} for item in raw_lower):
+        own = {"STEM / General Science", "Undecided STEM"}
+    else:
+        own = set(raw_fields)
+        own.update(canonicalize_stem_field_list(raw_fields))
+        own.update(research_areas_from_fields(fields_value))
+
+        # Loose word matches in research_areas_from_fields that put
+        # programs in the wrong area:
+        # "Biomedical Science" is not engineering.
+        if not any(
+            "engineering" in item or "bioengineering" in item
+            for item in raw_lower
+        ):
+            own -= {
+                "Biomedical Engineering",
+                "Bioengineering",
+                "Engineering",
+                "General Engineering / Undecided Engineering",
+            }
+        # "Biochemistry" alone is a life science, not a physical science.
+        if not any(
+            "chemistry" in item and "biochemistry" not in item
+            for item in raw_lower
+        ):
+            own.discard("Chemistry")
+        # "Space Science" is physics/astronomy, not aerospace engineering.
+        if not any("aerospace" in item for item in raw_lower):
+            own.discard("Aerospace Engineering")
+
     own.discard("")
 
     selected_lower = {item.lower() for item in selected if item}
