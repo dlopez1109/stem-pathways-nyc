@@ -35849,6 +35849,43 @@ def deadline_round_already_passed(value):
     return False
 
 
+OPPORTUNITY_STATUS_SORT_RANK = {
+    "OPEN NOW": 0,
+    "UPCOMING": 1,
+    "CLOSED": 2,
+}
+
+
+def opportunity_result_sort_key(opportunity, score):
+    """Sort key for opportunity lists: open first, best match, soonest deadline."""
+
+    try:
+        status = opportunity_window_status(opportunity)
+    except Exception:
+        status = "UPCOMING"
+    status_rank = OPPORTUNITY_STATUS_SORT_RANK.get(status, 1)
+
+    try:
+        score_value = float(score or 0)
+    except (TypeError, ValueError):
+        score_value = 0.0
+
+    try:
+        deadline_dt = parse_confirmed_deadline(opportunity.get("deadline"))
+    except Exception:
+        deadline_dt = None
+    if deadline_dt is not None:
+        try:
+            deadline_ordinal = deadline_dt.date().toordinal()
+        except AttributeError:
+            deadline_ordinal = 10**7
+    else:
+        deadline_ordinal = 10**7
+
+    name = str(opportunity.get("name") or "")
+    return (status_rank, -score_value, deadline_ordinal, name)
+
+
 def parse_confirmed_deadline(value):
 
     if value is None or pd.isna(value):
@@ -41405,6 +41442,10 @@ elif page == "Opportunities":
             best_matches.sort(
                 key=lambda item: (
                     0 if item[0]["eligibility_status"] == "eligible" else 1,
+                    OPPORTUNITY_STATUS_SORT_RANK.get(
+                        opportunity_window_status(item[1]),
+                        1,
+                    ),
                     0 if item[0].get("fit_score") is not None else 1,
                     -int(item[0]["rank_score"]),
                     str(item[1].get("name") or ""),
@@ -41667,10 +41708,14 @@ elif page == "Opportunities":
                     )
                 )
 
+            # Open programs first, then upcoming, then closed. Within each
+            # group: higher match score first, then the nearest deadline.
             search_results.sort(
                 key=lambda item:
-                    item[0],
-                reverse=True
+                    opportunity_result_sort_key(
+                        item[2],
+                        item[0],
+                    )
             )
 
             if opportunity_search_started is not None:
