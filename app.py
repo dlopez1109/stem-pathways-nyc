@@ -16646,27 +16646,45 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         -webkit-text-fill-color: #111111 !important;
     }
 
-    /* Sidebar menu on the dark sidebar */
-    html body .stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language {
+    /* Sidebar menu on the dark sidebar: styled like the nav buttons */
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language {
         margin: 0.35rem 0 0.1rem 0 !important;
     }
-    html body .stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stWidgetLabel"] p {
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stWidgetLabel"] p {
         font-size: 0.78rem !important;
         font-weight: 600 !important;
         color: #CFE5E1 !important;
         -webkit-text-fill-color: #CFE5E1 !important;
     }
-    html body .stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] > div {
-        background: #FFFFFF !important;
-        border: 1px solid #CFE0DD !important;
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] > div {
+        background: rgba(255, 255, 255, 0.07) !important;
+        border: 1px solid rgba(255, 255, 255, 0.24) !important;
         border-radius: 10px !important;
-        min-height: 38px !important;
+        min-height: 40px !important;
+        box-shadow: none !important;
     }
-    html body .stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] > div *,
-    html body .stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] svg {
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] > div:hover,
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] > div:focus-within {
+        background: rgba(255, 255, 255, 0.12) !important;
+        border-color: rgba(255, 255, 255, 0.45) !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] > div *,
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] input,
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] [role="combobox"] {
         background: transparent !important;
+        background-color: transparent !important;
+        border: 0 !important;
+        border-left: 0 !important;
+        box-shadow: none !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        font-weight: 600 !important;
+        opacity: 1 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] svg,
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] svg * {
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
     }
 
     /* ============================================================
