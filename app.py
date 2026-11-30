@@ -35412,21 +35412,6 @@ if not app_user:
                 unsafe_allow_html=True,
             )
 
-    st.markdown(
-        """
-        <div class="sp-landing-footer-wrap">
-          <div class="sp-landing-footer">
-            <div class="sp-landing-contact">
-              <div class="sp-landing-contact-title">Questions or feedback?</div>
-              <p>Have a suggestion, found a problem, or want to share feedback about STEM Pathways NYC? I’d love to hear from you.</p>
-              <a href="mailto:danlopez0911@gmail.com">danlopez0911@gmail.com</a>
-            </div>
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
     st.stop()
 
 
