@@ -16656,33 +16656,34 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         color: #CFE5E1 !important;
         -webkit-text-fill-color: #CFE5E1 !important;
     }
-    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] > div {
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] {
         background: rgba(255, 255, 255, 0.07) !important;
+        background-color: rgba(255, 255, 255, 0.07) !important;
         border: 1px solid rgba(255, 255, 255, 0.24) !important;
         border-radius: 10px !important;
         min-height: 40px !important;
         box-shadow: none !important;
     }
-    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] > div:hover,
-    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] > div:focus-within {
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"]:hover,
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"]:focus-within {
         background: rgba(255, 255, 255, 0.12) !important;
+        background-color: rgba(255, 255, 255, 0.12) !important;
         border-color: rgba(255, 255, 255, 0.45) !important;
     }
-    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] > div *,
-    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] input,
-    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] [role="combobox"] {
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] input,
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] button,
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] [role="combobox"] {
         background: transparent !important;
         background-color: transparent !important;
         border: 0 !important;
-        border-left: 0 !important;
         box-shadow: none !important;
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
         font-weight: 600 !important;
         opacity: 1 !important;
     }
-    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] svg,
-    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] svg * {
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] svg,
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] svg * {
         color: #FFFFFF !important;
         fill: #FFFFFF !important;
     }
@@ -16922,6 +16923,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     /* Dropdown and notes: one clean white field, no grey chevron block */
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="select"] > div,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-testid="stSelectbox"] [role="group"],
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="textarea"],
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="textarea"] > div {
         background: #FFFFFF !important;
@@ -16930,7 +16932,9 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         box-shadow: none !important;
     }
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="select"] > div *,
-    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="select"] svg {
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="select"] svg,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-testid="stSelectbox"] [role="group"] *,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-testid="stSelectbox"] [role="group"] svg {
         background: transparent !important;
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
@@ -16946,6 +16950,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         -webkit-text-fill-color: #6B7C7A !important;
     }
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="select"] > div:focus-within,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-testid="stSelectbox"] [role="group"]:focus-within,
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="textarea"]:focus-within {
         border-color: #0E7C6F !important;
         box-shadow: 0 0 0 3px rgba(14, 124, 111, 0.15) !important;
