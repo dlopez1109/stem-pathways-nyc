@@ -22,7 +22,175 @@ from opportunity_transparency import (
     NAME_ALIASES,
 )
 
+from i18n import LANGUAGES, normalize_language, translate as _translate
+
 APP_DIR = Path(__file__).resolve().parent
+
+# ------------------------------------------------------------
+# LANGUAGE (hand-written strings in i18n.py; Google Translate
+# covers everything else when a non-English language is chosen)
+# ------------------------------------------------------------
+SP_LANG_KEY = "sp_lang"
+SP_LANG_COOKIE = "sp_lang"
+
+
+def current_language():
+    lang = st.session_state.get(SP_LANG_KEY)
+    if not lang:
+        cookie_value = None
+        try:
+            cookies = getattr(st.context, "cookies", None) or {}
+            cookie_value = cookies.get(SP_LANG_COOKIE)
+        except Exception:
+            cookie_value = None
+        lang = normalize_language(cookie_value)
+        st.session_state[SP_LANG_KEY] = lang
+    return normalize_language(lang)
+
+
+def T(text, **values):
+    """Translate interface text into the student's chosen language."""
+
+    return _translate(text, current_language(), **values)
+
+
+def _on_language_change(widget_key):
+    st.session_state[SP_LANG_KEY] = normalize_language(
+        st.session_state.get(widget_key)
+    )
+
+
+def render_language_picker(widget_key):
+    """Language menu. The choice is saved in a cookie by the runtime script."""
+
+    codes = list(LANGUAGES.keys())
+    current = current_language()
+    if st.session_state.get(widget_key) not in codes:
+        st.session_state[widget_key] = current
+    with st.container(key=f"sp_lang_picker_{widget_key}"):
+        st.selectbox(
+            "🌐 " + T("Language"),
+            codes,
+            format_func=lambda code: LANGUAGES.get(code, code),
+            key=widget_key,
+            on_change=_on_language_change,
+            args=(widget_key,),
+        )
+
+
+def render_translation_runtime():
+    """Save the language choice and run Google Translate for non-English.
+
+    Hand-translated areas are marked translate="no" so Google leaves them
+    alone. Switching between two non-English languages, or back to English,
+    reloads the page so Google starts clean.
+    """
+
+    lang = current_language()
+    lang_json = json.dumps(lang)
+    st.html(
+        f"""
+<script>
+(function () {{
+  var lang = {lang_json};
+  var oneYear = 60 * 60 * 24 * 365;
+  document.cookie = "sp_lang=" + encodeURIComponent(lang) + "; path=/; max-age=" + oneYear + "; SameSite=Lax";
+
+  function setGoogCookie(value) {{
+    var host = window.location.hostname;
+    var parts = host.split(".");
+    var domains = ["", host];
+    if (parts.length > 2) {{ domains.push("." + parts.slice(-2).join(".")); }}
+    else {{ domains.push("." + host); }}
+    domains.forEach(function (domain) {{
+      var domainPart = domain ? "; domain=" + domain : "";
+      if (value) {{
+        document.cookie = "googtrans=" + value + "; path=/" + domainPart + "; SameSite=Lax";
+      }} else {{
+        document.cookie = "googtrans=; path=/" + domainPart + "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+      }}
+    }});
+  }}
+
+  function pageIsTranslated() {{
+    var cls = document.documentElement.className || "";
+    return cls.indexOf("translated-") !== -1;
+  }}
+
+  if (lang === "en") {{
+    var hadCookie = document.cookie.indexOf("googtrans=") !== -1;
+    setGoogCookie("");
+    if (window.__spGTLang || pageIsTranslated() || (hadCookie && window.__spGTLoaded)) {{
+      window.location.reload();
+    }}
+    return;
+  }}
+
+  if (window.__spGTLoaded && window.__spGTLang && window.__spGTLang !== lang) {{
+    setGoogCookie("/en/" + lang);
+    window.location.reload();
+    return;
+  }}
+
+  setGoogCookie("/en/" + lang);
+  window.__spGTLang = lang;
+
+  // Google Translate rewrites text nodes; keep React from crashing on them.
+  if (typeof Node === "function" && Node.prototype && !Node.prototype.__spGTPatched) {{
+    Node.prototype.__spGTPatched = true;
+    var originalRemove = Node.prototype.removeChild;
+    Node.prototype.removeChild = function (child) {{
+      if (child && child.parentNode !== this) {{ return child; }}
+      return originalRemove.apply(this, arguments);
+    }};
+    var originalInsert = Node.prototype.insertBefore;
+    Node.prototype.insertBefore = function (newNode, referenceNode) {{
+      if (referenceNode && referenceNode.parentNode !== this) {{ return newNode; }}
+      return originalInsert.apply(this, arguments);
+    }};
+  }}
+
+  // Areas with hand-written translations: Google should not touch them.
+  function markHandTranslated() {{
+    document.querySelectorAll(
+      '[data-testid="stSidebar"], .sp-landing-shell, .sp-i18n, ' +
+      '.st-key-dash_start_here, [class*="st-key-sp_lang_picker_"]'
+    ).forEach(function (el) {{
+      el.setAttribute("translate", "no");
+      el.classList.add("notranslate");
+    }});
+  }}
+  markHandTranslated();
+  if (!window.__spGTObserver) {{
+    window.__spGTObserver = new MutationObserver(function () {{
+      window.requestAnimationFrame(markHandTranslated);
+    }});
+    window.__spGTObserver.observe(document.body, {{ childList: true, subtree: true }});
+  }}
+
+  if (!window.__spGTLoaded) {{
+    window.__spGTLoaded = true;
+    var holder = document.createElement("div");
+    holder.id = "google_translate_element";
+    holder.style.display = "none";
+    document.body.appendChild(holder);
+    window.spGoogleTranslateInit = function () {{
+      new google.translate.TranslateElement(
+        {{ pageLanguage: "en", autoDisplay: false }},
+        "google_translate_element"
+      );
+    }};
+    var script = document.createElement("script");
+    script.src = "https://translate.google.com/translate_a/element.js?cb=spGoogleTranslateInit";
+    script.async = true;
+    document.head.appendChild(script);
+  }}
+}})();
+</script>
+        """,
+        unsafe_allow_javascript=True,
+    )
+
 COLLEGE_LOGO_DIR = APP_DIR / "assets" / "college_logos"
 SITE_FAVICON_PATH = APP_DIR / "assets" / "stem_pathways_favicon.png"
 
@@ -16442,6 +16610,66 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
 
     /* ============================================================
+       LANGUAGE_PICKER_V1 + hide Google Translate chrome
+       ============================================================ */
+    iframe.skiptranslate,
+    .goog-te-banner-frame,
+    #goog-gt-tt,
+    .goog-te-balloon-frame,
+    .goog-tooltip,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd,
+    .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+    .VIpgJd-yAWNEb-L7lbkb,
+    #google_translate_element {
+        display: none !important;
+        visibility: hidden !important;
+    }
+    html body {
+        top: 0 !important;
+    }
+    font.goog-text-highlight,
+    .goog-text-highlight {
+        background: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Landing page: small menu at the top right */
+    html body .stApp [data-testid="stMain"] .st-key-sp_lang_picker_landing_language {
+        width: 220px !important;
+        max-width: 100% !important;
+        margin: 0.25rem 0 0.25rem auto !important;
+    }
+    html body .stApp [data-testid="stMain"] .st-key-sp_lang_picker_landing_language [data-testid="stWidgetLabel"] p {
+        font-size: 0.82rem !important;
+        font-weight: 600 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+
+    /* Sidebar menu on the dark sidebar */
+    html body .stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language {
+        margin: 0.35rem 0 0.1rem 0 !important;
+    }
+    html body .stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stWidgetLabel"] p {
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
+        color: #CFE5E1 !important;
+        -webkit-text-fill-color: #CFE5E1 !important;
+    }
+    html body .stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] > div {
+        background: #FFFFFF !important;
+        border: 1px solid #CFE0DD !important;
+        border-radius: 10px !important;
+        min-height: 38px !important;
+    }
+    html body .stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] > div *,
+    html body .stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-baseweb="select"] svg {
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        background: transparent !important;
+    }
+
+    /* ============================================================
        MONEY_LABELS_V1: Free / Pays a stipend / Costs money
        ============================================================ */
     html body .stApp.stApp.stApp [data-testid="stMain"] .sp-money-row {
@@ -17370,7 +17598,9 @@ def start_here_steps(profile, saved_apps, favorites):
             "title": "Save 2 programs",
             "body": "Browse opportunities and save ones you might apply to.",
             "done": program_count >= 2,
-            "progress": f"{min(program_count, 2)} of 2",
+            "progress": "yes",
+            "count": min(program_count, 2),
+            "target": 2,
             "button": "Browse Opportunities",
             "page": "Opportunities",
         },
@@ -17379,7 +17609,9 @@ def start_here_steps(profile, saved_apps, favorites):
             "title": "Save 3 colleges",
             "body": "Match colleges to your major and save the ones you like.",
             "done": college_count >= 3,
-            "progress": f"{min(college_count, 3)} of 3",
+            "progress": "yes",
+            "count": min(college_count, 3),
+            "target": 3,
             "button": "Find College Matches",
             "page": "College Suggestions",
         },
@@ -17414,7 +17646,7 @@ def render_start_here_checklist(profile, saved_apps, favorites):
         )
         mark = "&#10003;" if step["done"] else str(number)
         progress_html = (
-            f'<span class="sp-start-progress">{html_module.escape(step["progress"])}</span>'
+            f'<span class="sp-start-progress">{html_module.escape(T("{count} of {target}", count=step["count"], target=step["target"]))}</span>'
             if step["progress"] and not step["done"]
             else ""
         )
@@ -17422,9 +17654,9 @@ def render_start_here_checklist(profile, saved_apps, favorites):
             f'<li class="sp-start-step sp-start-{state}">'
             f'<span class="sp-start-mark" aria-hidden="true">{mark}</span>'
             '<div class="sp-start-text">'
-            f'<div class="sp-start-step-title">{html_module.escape(step["title"])}'
+            f'<div class="sp-start-step-title">{html_module.escape(T(step["title"]))}'
             f"{progress_html}</div>"
-            f'<p>{html_module.escape(step["body"])}</p>'
+            f'<p>{html_module.escape(T(step["body"]))}</p>'
             "</div>"
             "</li>"
         )
@@ -17434,10 +17666,16 @@ def render_start_here_checklist(profile, saved_apps, favorites):
             '<div class="sp-start-card">'
             '<div class="sp-start-head">'
             "<div>"
-            '<div class="sp-start-kicker">Start here</div>'
-            '<h2 class="sp-start-title">Your first steps on STEM Pathways NYC</h2>'
+            '<div class="sp-start-kicker">'
+            + html_module.escape(T("Start here"))
+            + "</div>"
+            '<h2 class="sp-start-title">'
+            + html_module.escape(T("Your first steps on STEM Pathways NYC"))
+            + "</h2>"
             "</div>"
-            f'<div class="sp-start-count">{done_count} of {total} done</div>'
+            '<div class="sp-start-count">'
+            + html_module.escape(T("{done} of {total} done", done=done_count, total=total))
+            + "</div>"
             "</div>"
             '<div class="sp-start-bar" role="progressbar" '
             f'aria-valuenow="{percent}" aria-valuemin="0" aria-valuemax="100">'
@@ -17448,7 +17686,7 @@ def render_start_here_checklist(profile, saved_apps, favorites):
         )
 
         if st.button(
-            f"Next step: {next_step['button']}",
+            T("Next step: {action}", action=T(next_step["button"])),
             key="dash_start_here_next",
             type="primary",
             use_container_width=True,
@@ -29566,9 +29804,11 @@ def opportunity_money_chip_html(opportunity):
     """Small colored label: Free, Pays a stipend, or Costs money."""
 
     bucket, aid_available = opportunity_money_info(opportunity)
-    label = OPPORTUNITY_MONEY_LABELS[bucket]
+    label = T(OPPORTUNITY_MONEY_LABELS[bucket])
     aid_html = (
-        '<span class="sp-money-aid">Financial aid available</span>'
+        '<span class="sp-money-aid">'
+        + html_module.escape(T("Financial aid available"))
+        + "</span>"
         if bucket == "costs" and aid_available
         else ""
     )
@@ -35403,6 +35643,8 @@ _auth_timing_log("get_app_user", _auth_boot_started)
 # (which previously swallowed sidebar navigation and felt like a double-click).
 flush_pending_auth_cookie_navigation()
 
+render_translation_runtime()
+
 if not app_user:
 
     # --------------------------------------------------------
@@ -35633,6 +35875,18 @@ if not app_user:
     landing_college_value_safe = html_module.escape(landing_college_value)
     landing_major_value_safe = html_module.escape(landing_major_value)
 
+    def TH(text, **values):
+        return html_module.escape(T(text, **values))
+
+    landing_title_html = TH("Your pathway to what's next in STEM.")
+    landing_desc_html = TH(
+        "STEM Pathways NYC helps New York City high school students find "
+        "real opportunities, compare colleges, and build a personalized "
+        "STEM pathway—from first interests to concrete next steps."
+    )
+
+    render_language_picker("landing_language")
+
     # Honor top-nav deep links without changing auth behavior.
     auth_query = str(st.query_params.get("auth", "") or "").strip().lower()
     if auth_query in {"create", "signup", "register"}:
@@ -35650,99 +35904,97 @@ if not app_user:
                   <span class="sp-landing-brand-name">STEM PATHWAYS NYC</span>
                 </div>
                 <div class="sp-landing-nav-actions">
-                  <a class="sp-landing-nav-link" href="#sp-landing-auth" target="_self">Sign In</a>
-                  <a class="sp-landing-nav-cta" href="#sp-landing-auth" target="_self">Create Account</a>
+                  <a class="sp-landing-nav-link" href="#sp-landing-auth" target="_self">{TH('Sign In')}</a>
+                  <a class="sp-landing-nav-cta" href="#sp-landing-auth" target="_self">{TH('Create Account')}</a>
                 </div>
               </nav>
               <div class="sp-landing-hero-copy">
-                <p class="sp-landing-kicker">Built for NYC high school students</p>
+                <p class="sp-landing-kicker">{TH('Built for NYC high school students')}</p>
                 <h1 class="sp-landing-title">
-                  Your pathway to what's next in STEM.
+                  {landing_title_html}
                 </h1>
                 <p class="sp-landing-gradient-line">
-                  Discover
-                  <span class="sp-landing-gradient-text">research, colleges, and careers.</span>
+                  {TH('Discover')}
+                  <span class="sp-landing-gradient-text">{TH('research, colleges, and careers.')}</span>
                 </p>
                 <p class="sp-landing-desc">
-                  STEM Pathways NYC helps New York City high school students find
-                  real opportunities, compare colleges, and build a personalized
-                  STEM pathway—from first interests to concrete next steps.
+                  {landing_desc_html}
                 </p>
                 <div class="sp-landing-cta-row">
-                  <a class="sp-landing-btn-primary" href="#sp-landing-features">Explore Opportunities</a>
-                  <a class="sp-landing-btn-secondary" href="#sp-landing-auth" target="_self">Sign In / Create Account</a>
+                  <a class="sp-landing-btn-primary" href="#sp-landing-features">{TH('Explore Opportunities')}</a>
+                  <a class="sp-landing-btn-secondary" href="#sp-landing-auth" target="_self">{TH('Sign In / Create Account')}</a>
                 </div>
               </div>
               <div class="sp-landing-evidence" role="group" aria-label="Current database snapshot">
                 <div class="sp-landing-evidence-item">
                   <div class="sp-landing-evidence-value">{landing_opp_value_safe}</div>
-                  <div class="sp-landing-evidence-label">Opportunities</div>
+                  <div class="sp-landing-evidence-label">{TH('Opportunities')}</div>
                 </div>
                 <div class="sp-landing-evidence-item">
                   <div class="sp-landing-evidence-value">{landing_college_value_safe}</div>
-                  <div class="sp-landing-evidence-label">Colleges</div>
+                  <div class="sp-landing-evidence-label">{TH('Colleges')}</div>
                 </div>
                 <div class="sp-landing-evidence-item">
                   <div class="sp-landing-evidence-value">{landing_career_value_safe}</div>
-                  <div class="sp-landing-evidence-label">Career Paths</div>
+                  <div class="sp-landing-evidence-label">{TH('Career Paths')}</div>
                 </div>
                 <div class="sp-landing-evidence-item">
                   <div class="sp-landing-evidence-value">{landing_major_value_safe}</div>
-                  <div class="sp-landing-evidence-label">Majors Represented</div>
+                  <div class="sp-landing-evidence-label">{TH('Majors Represented')}</div>
                 </div>
               </div>
-              <p class="sp-landing-evidence-note">Counts come from the live opportunity, college, and career data in this app and update as listings change.</p>
+              <p class="sp-landing-evidence-note">{TH('Counts come from the live opportunity, college, and career data in this app and update as listings change.')}</p>
             </div>
           </section>
 
           <section class="sp-landing-body" id="sp-landing-features">
             <div class="sp-landing-body-inner">
               <div class="sp-landing-section-intro">
-                <h2>Everything you need to explore STEM with confidence</h2>
-                <p>Start with opportunities, colleges, and a path that fits how you learn—then sign in when you are ready to save your progress.</p>
+                <h2>{TH('Everything you need to explore STEM with confidence')}</h2>
+                <p>{TH('Start with opportunities, colleges, and a path that fits how you learn—then sign in when you are ready to save your progress.')}</p>
               </div>
               <div class="sp-landing-features">
                 <article class="sp-landing-feature">
                   <div class="sp-landing-feature-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
                   </div>
-                  <h3>Discover Opportunities</h3>
-                  <p>Browse research programs, internships, scholarships, and STEM experiences available to students across New York City.</p>
+                  <h3>{TH('Discover Opportunities')}</h3>
+                  <p>{TH('Browse research programs, internships, scholarships, and STEM experiences available to students across New York City.')}</p>
                 </article>
                 <article class="sp-landing-feature">
                   <div class="sp-landing-feature-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M9 10h.01M15 10h.01"/></svg>
                   </div>
-                  <h3>Compare Colleges</h3>
-                  <p>Explore colleges with clear admissions context, costs where available, and matches tied to your interests and goals.</p>
+                  <h3>{TH('Compare Colleges')}</h3>
+                  <p>{TH('Explore colleges with clear admissions context, costs where available, and matches tied to your interests and goals.')}</p>
                 </article>
                 <article class="sp-landing-feature">
                   <div class="sp-landing-feature-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c3-6 5-9 8-9s5 3 8 9"/><circle cx="12" cy="8" r="2.2"/><path d="M12 10v4"/></svg>
                   </div>
-                  <h3>Build Your Path</h3>
-                  <p>Connect interests, projects, applications, and next steps into one student-friendly STEM pathway you can keep updating.</p>
+                  <h3>{TH('Build Your Path')}</h3>
+                  <p>{TH('Connect interests, projects, applications, and next steps into one student-friendly STEM pathway you can keep updating.')}</p>
                 </article>
                 <article class="sp-landing-feature">
                   <div class="sp-landing-feature-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
                   </div>
-                  <h3>Find Your Major</h3>
-                  <p>Rate what you care about most and get major suggestions that fit, with the careers and colleges that go with them.</p>
+                  <h3>{TH('Find Your Major')}</h3>
+                  <p>{TH('Rate what you care about most and get major suggestions that fit, with the careers and colleges that go with them.')}</p>
                 </article>
                 <article class="sp-landing-feature">
                   <div class="sp-landing-feature-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
                   </div>
-                  <h3>Never Miss a Deadline</h3>
-                  <p>See every program deadline on one calendar, so you know what is due this month and what is coming next.</p>
+                  <h3>{TH('Never Miss a Deadline')}</h3>
+                  <p>{TH('See every program deadline on one calendar, so you know what is due this month and what is coming next.')}</p>
                 </article>
                 <article class="sp-landing-feature">
                   <div class="sp-landing-feature-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg>
                   </div>
-                  <h3>Track Your Applications</h3>
-                  <p>Save programs, set a status for each one, and keep notes on essays, recommendations, and next steps.</p>
+                  <h3>{TH('Track Your Applications')}</h3>
+                  <p>{TH('Save programs, set a status for each one, and keep notes on essays, recommendations, and next steps.')}</p>
                 </article>
               </div>
             </div>
@@ -35758,16 +36010,19 @@ if not app_user:
 
         st.markdown(
             '<div id="sp-landing-auth" style="scroll-margin-top: 40px;"></div>'
-            '<div class="sp-landing-welcome-title">'
-            'Sign in to personalize your pathway</div>',
+            '<div class="sp-landing-welcome-title sp-i18n">'
+            + TH("Sign in to personalize your pathway")
+            + '</div>',
             unsafe_allow_html=True
         )
 
         st.markdown(
-            '<div class="sp-landing-welcome-copy">'
-            'Use Google or email to save programs, track applications, '
-            'build a college list, and keep your STEM progress in one place.'
-            '</div>',
+            '<div class="sp-landing-welcome-copy sp-i18n">'
+            + TH(
+                "Use Google or email to save programs, track applications, "
+                "build a college list, and keep your STEM progress in one place."
+            )
+            + '</div>',
             unsafe_allow_html=True
         )
 
@@ -36768,7 +37023,7 @@ with st.sidebar:
 
     st.markdown(
         '<div class="sp-sidebar-meta">'
-        f"Grade {html_module.escape(str(profile['grade']))}"
+        f"{html_module.escape(T('Grade'))} {html_module.escape(str(profile['grade']))}"
         "  •  "
         f"{html_module.escape(str(profile['borough']))}"
         '</div>',
@@ -36779,60 +37034,62 @@ with st.sidebar:
         f"[{user_email}](mailto:{user_email})"
     )
 
-    st.divider()
-
-    st.markdown(
-        '<div class="sp-nav-section">HOME</div>',
-        unsafe_allow_html=True
-    )
-
-    sidebar_nav_button("Dashboard", "Dashboard", "nav_v3_dashboard")
-    sidebar_nav_button("My STEM Pathway", "My STEM Pathway", "nav_v3_stem_pathway")
+    render_language_picker("sidebar_language")
 
     st.divider()
 
     st.markdown(
-        '<div class="sp-nav-section">DISCOVER</div>',
+        '<div class="sp-nav-section">' + html_module.escape(T("HOME")) + '</div>',
         unsafe_allow_html=True
     )
 
-    sidebar_nav_button("Opportunities", "Opportunities", "nav_v3_opportunities")
-    sidebar_nav_button("Deadline Calendar", "Deadline Calendar", "nav_v3_deadline_calendar")
-    sidebar_nav_button("College Suggestions", "College Suggestions", "nav_v3_college_suggestions")
-    sidebar_nav_button("Project Explorer", "Projects", "nav_v3_projects")
-    sidebar_nav_button("Resources", "Resources", "nav_v3_resources")
+    sidebar_nav_button(T("Dashboard"), "Dashboard", "nav_v3_dashboard")
+    sidebar_nav_button(T("My STEM Pathway"), "My STEM Pathway", "nav_v3_stem_pathway")
 
     st.divider()
 
     st.markdown(
-        '<div class="sp-nav-section">MY PROGRESS</div>',
+        '<div class="sp-nav-section">' + html_module.escape(T("DISCOVER")) + '</div>',
         unsafe_allow_html=True
     )
 
-    sidebar_nav_button("My Applications", "My Applications", "nav_v3_applications")
-    sidebar_nav_button("Favorite Colleges", "My Favorite Colleges", "nav_v3_favorite_colleges")
+    sidebar_nav_button(T("Opportunities"), "Opportunities", "nav_v3_opportunities")
+    sidebar_nav_button(T("Deadline Calendar"), "Deadline Calendar", "nav_v3_deadline_calendar")
+    sidebar_nav_button(T("College Suggestions"), "College Suggestions", "nav_v3_college_suggestions")
+    sidebar_nav_button(T("Project Explorer"), "Projects", "nav_v3_projects")
+    sidebar_nav_button(T("Resources"), "Resources", "nav_v3_resources")
 
     st.divider()
 
     st.markdown(
-        '<div class="sp-nav-section">TOOLS</div>',
+        '<div class="sp-nav-section">' + html_module.escape(T("MY PROGRESS")) + '</div>',
         unsafe_allow_html=True
     )
 
-    sidebar_nav_button("GPA Calculator", "GPA Calculator", "nav_v3_gpa_calculator")
+    sidebar_nav_button(T("My Applications"), "My Applications", "nav_v3_applications")
+    sidebar_nav_button(T("Favorite Colleges"), "My Favorite Colleges", "nav_v3_favorite_colleges")
 
     st.divider()
 
     st.markdown(
-        '<div class="sp-nav-section">ACCOUNT</div>',
+        '<div class="sp-nav-section">' + html_module.escape(T("TOOLS")) + '</div>',
         unsafe_allow_html=True
     )
 
-    sidebar_nav_button("Feedback", "Feedback", "nav_v3_feedback")
-    sidebar_nav_button("My Profile", "My Profile", "nav_v3_my_profile")
+    sidebar_nav_button(T("GPA Calculator"), "GPA Calculator", "nav_v3_gpa_calculator")
+
+    st.divider()
+
+    st.markdown(
+        '<div class="sp-nav-section">' + html_module.escape(T("ACCOUNT")) + '</div>',
+        unsafe_allow_html=True
+    )
+
+    sidebar_nav_button(T("Feedback"), "Feedback", "nav_v3_feedback")
+    sidebar_nav_button(T("My Profile"), "My Profile", "nav_v3_my_profile")
 
     if st.button(
-        "Sign Out",
+        T("Sign Out"),
         key="nav_v3_sign_out",
         icon=None,
         use_container_width=True
@@ -36847,20 +37104,20 @@ with st.sidebar:
         st.divider()
 
         st.markdown(
-            '<div class="sp-nav-section">ADMIN</div>',
+            '<div class="sp-nav-section">' + html_module.escape(T("ADMIN")) + '</div>',
             unsafe_allow_html=True
         )
 
-        sidebar_nav_button("Admin Dashboard", "Admin Dashboard", "nav_v3_admin_dashboard")
+        sidebar_nav_button(T("Admin Dashboard"), "Admin Dashboard", "nav_v3_admin_dashboard")
 
     st.divider()
 
     st.markdown(
-        """
+        f"""
         <div class="sp-contact-card">
-            <div class="sp-contact-title">Contact</div>
+            <div class="sp-contact-title">{html_module.escape(T("Contact"))}</div>
             <div class="sp-contact-text">
-                Have feedback, questions, or suggestions?
+                {html_module.escape(T("Have feedback, questions, or suggestions?"))}
             </div>
             <a class="sp-contact-email" href="mailto:danlopez0911@gmail.com">
                 danlopez0911@gmail.com
@@ -36871,7 +37128,7 @@ with st.sidebar:
     )
 
     st.caption(
-        "Explore • Build • Discover"
+        T("Explore • Build • Discover")
     )
 
 
@@ -37180,11 +37437,10 @@ if page == "Dashboard":
     st.markdown(
         f"""
         <div class="sp-hero sp-app-hero">
-            <div class="sp-kicker">Your personalized STEM workspace</div>
-            <h1>Welcome back, {profile['first_name']} 👋</h1>
+            <div class="sp-kicker">{html_module.escape(T("Your personalized STEM workspace"))}</div>
+            <h1>{html_module.escape(T("Welcome back, {name}", name=profile['first_name']))} 👋</h1>
             <p>
-                Explore careers, discover colleges and opportunities,
-                build projects, and keep your STEM journey organized in one place.
+                {html_module.escape(T("Explore careers, discover colleges and opportunities, build projects, and keep your STEM journey organized in one place."))}
             </p>
         </div>
         """,
@@ -37206,11 +37462,13 @@ if page == "Dashboard":
     # --------------------------------------------------------
 
     st.header(
-        "Your STEM Journey"
+        T("Your STEM Journey")
     )
 
     st.markdown(
-        '<div class="sp-section-subtitle">A quick snapshot of where you are right now.</div>',
+        '<div class="sp-section-subtitle">'
+        + html_module.escape(T("A quick snapshot of where you are right now."))
+        + '</div>',
         unsafe_allow_html=True
     )
 
@@ -37222,25 +37480,33 @@ if page == "Dashboard":
             '<div class="sp-dash-metric-value">'
             + html_module.escape(str(primary_interest))
             + "</div>"
-            '<div class="sp-dash-metric-label">Primary Interest</div>'
+            '<div class="sp-dash-metric-label">'
+            + html_module.escape(T("Primary Interest"))
+            + '</div>'
             "</article>"
             '<article class="sp-dash-metric sp-app-metric">'
             '<div class="sp-dash-metric-value">'
             + html_module.escape(str(len(dashboard_saved_apps)))
             + "</div>"
-            '<div class="sp-dash-metric-label">Saved Programs</div>'
+            '<div class="sp-dash-metric-label">'
+            + html_module.escape(T("Saved Programs"))
+            + '</div>'
             "</article>"
             '<article class="sp-dash-metric sp-app-metric">'
             '<div class="sp-dash-metric-value">'
             + html_module.escape(str(len(dashboard_favorites)))
             + "</div>"
-            '<div class="sp-dash-metric-label">Favorite Colleges</div>'
+            '<div class="sp-dash-metric-label">'
+            + html_module.escape(T("Favorite Colleges"))
+            + '</div>'
             "</article>"
             '<article class="sp-dash-metric sp-app-metric">'
             '<div class="sp-dash-metric-value">'
             + html_module.escape(str(submitted_applications))
             + "</div>"
-            '<div class="sp-dash-metric-label">Applications Submitted</div>'
+            '<div class="sp-dash-metric-label">'
+            + html_module.escape(T("Applications Submitted"))
+            + '</div>'
             "</article>"
             "</div>"
         )
@@ -37374,11 +37640,13 @@ if page == "Dashboard":
     with st.container(key="dash_continue_heading"):
 
         st.header(
-            "Continue Your Journey"
+            T("Continue Your Journey")
         )
 
     st.markdown(
-        '<div class="sp-section-subtitle">Choose what you want to work on next.</div>',
+        '<div class="sp-section-subtitle">'
+        + html_module.escape(T("Choose what you want to work on next."))
+        + '</div>',
         unsafe_allow_html=True
     )
 
@@ -37485,15 +37753,15 @@ if page == "Dashboard":
 
                 st.html(
                     '<h3 class="sp-dash-action-title">'
-                    + html_module.escape(card["title"])
+                    + html_module.escape(T(card["title"]))
                     + "</h3>"
                     + '<p class="sp-dash-action-copy">'
-                    + html_module.escape(card["copy"])
+                    + html_module.escape(T(card["copy"]))
                     + "</p>"
                 )
 
                 if st.button(
-                    card["button"],
+                    T(card["button"]),
                     key=card["key"],
                     use_container_width=True
                 ):
@@ -40081,8 +40349,9 @@ elif page == "Opportunities":
                         st.session_state["opportunity_filter_cost"] = "All"
 
                     cost_filter = st.selectbox(
-                        "Cost",
+                        T("Cost"),
                         OPPORTUNITY_COST_FILTER_OPTIONS,
+                        format_func=T,
                         key="opportunity_filter_cost",
                         help=(
                             "Free: no cost to attend. Pays a stipend: you get paid "
