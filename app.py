@@ -17236,18 +17236,40 @@ st.html(
   outline-offset: 2px !important;
 }
 
+/* Keyboard focus: a clear teal outline (no heavy gold box + navy shadow). */
 html body .stApp button:focus-visible,
 html body .stApp a:focus-visible,
-html body .stApp input:focus-visible,
-html body .stApp textarea:focus-visible,
 html body .stApp select:focus-visible,
 html body .stApp [role="button"]:focus-visible,
 html body .stApp [role="option"]:focus-visible,
 html body .stApp [role="slider"]:focus-visible,
-html body .stApp [tabindex]:not([tabindex="-1"]):focus-visible {
-  outline: 3px solid #F5B82E !important;
-  outline-offset: 3px !important;
-  box-shadow: 0 0 0 5px rgba(4, 30, 51, 0.72) !important;
+html body .stApp [tabindex]:not([tabindex="-1"]):not(input):not(textarea):focus-visible {
+  outline: 3px solid #0E7C6F !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+
+/* Text boxes and dropdowns: no box drawn inside the field. The whole
+   field gets a teal border and a soft teal ring instead. */
+html body .stApp input:focus,
+html body .stApp input:focus-visible,
+html body .stApp textarea:focus,
+html body .stApp textarea:focus-visible,
+html body .stApp [role="combobox"]:focus,
+html body .stApp [role="combobox"]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+html body .stApp [data-testid="stMain"] [data-testid="stSelectbox"] [role="group"]:focus-within,
+html body .stApp [data-testid="stMain"] [data-testid="stMultiSelect"] [role="group"]:focus-within,
+html body .stApp [data-testid="stMain"] [data-baseweb="select"] > div:focus-within,
+html body .stApp [data-testid="stMain"] [data-baseweb="input"]:focus-within,
+html body .stApp [data-testid="stMain"] [data-baseweb="textarea"]:focus-within,
+html body .stApp [data-testid="stMain"] [data-testid="stTextInput"] > div > div:focus-within,
+html body .stApp [data-testid="stMain"] [data-testid="stNumberInput"] > div > div:focus-within {
+  border-color: #0E7C6F !important;
+  box-shadow: 0 0 0 3px rgba(14, 124, 111, 0.18) !important;
+  outline: none !important;
 }
 
 html body .stApp [data-testid="stMain"] .stButton > button,
