@@ -16442,6 +16442,107 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
 
     /* ============================================================
+       APPLICATION_TRACKER_V1: "Track Your Application" panel
+       ============================================================ */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] {
+        background: #F4FAF9 !important;
+        border: 1px solid #D5E6E3 !important;
+        border-radius: 14px !important;
+        padding: 1.1rem 1.2rem 1.2rem !important;
+        margin-top: 0.4rem !important;
+        gap: 0.85rem !important;
+        box-shadow: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] .sp-app-track-title {
+        border-top: 0 !important;
+        padding-top: 0 !important;
+        margin: 0 !important;
+        font-size: 1rem !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-testid="stWidgetLabel"] p,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-testid="stWidgetLabel"] label {
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        font-size: 0.86rem !important;
+        font-weight: 600 !important;
+    }
+
+    /* Dropdown and notes: one clean white field, no grey chevron block */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="select"] > div,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="textarea"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="textarea"] > div {
+        background: #FFFFFF !important;
+        border: 1px solid #CFE0DD !important;
+        border-radius: 10px !important;
+        box-shadow: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="select"] > div *,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="select"] svg {
+        background: transparent !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="textarea"] textarea {
+        background: #FFFFFF !important;
+        border: 0 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="textarea"] textarea::placeholder {
+        color: #6B7C7A !important;
+        -webkit-text-fill-color: #6B7C7A !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="select"] > div:focus-within,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [data-baseweb="textarea"]:focus-within {
+        border-color: #0E7C6F !important;
+        box-shadow: 0 0 0 3px rgba(14, 124, 111, 0.15) !important;
+    }
+
+    /* Buttons: same height, same radius, teal borders (no blue) */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] .stButton > button,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] .stLinkButton > a {
+        min-height: 44px !important;
+        border-radius: 10px !important;
+        border: 1px solid #CFE0DD !important;
+        background: #FFFFFF !important;
+        box-shadow: none !important;
+        transform: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] .stButton > button *,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] .stLinkButton > a * {
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        font-weight: 700 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] .stButton > button:hover,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] .stLinkButton > a:hover {
+        background: #EEF7F5 !important;
+        border-color: #0E7C6F !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [class*="st-key-save_tracker_"] .stButton > button,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [class*="st-key-save_tracker_"] button {
+        background: #D9F0EC !important;
+        border: 1px solid #0E7C6F !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [class*="st-key-save_tracker_"] button:hover {
+        background: #C6E8E2 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [class*="st-key-remove_tracker_"] button {
+        border-color: #F1CFCB !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [class*="st-key-remove_tracker_"] button *,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [class*="st-key-remove_tracker_"] button:hover * {
+        color: #B42318 !important;
+        -webkit-text-fill-color: #B42318 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] [class*="st-key-remove_tracker_"] button:hover {
+        background: #FDF1EF !important;
+        border-color: #B42318 !important;
+    }
+
+    /* ============================================================
        HIDE_MAIN_MENU_V1: hide Streamlit's three-dot menu
        ============================================================ */
     html body .stApp [data-testid="stMainMenu"],
@@ -43852,6 +43953,15 @@ html body .stApp [data-testid="stMain"]:has(.my-applications-page) [class*="st-k
                     )
                 )
 
+            if st.session_state.pop(
+                "application_tracker_toast",
+                False
+            ):
+                st.toast(
+                    "Application tracker updated.",
+                    icon="✅"
+                )
+
             with st.container(
                 key=f"application_card_{saved_item['id']}"
             ):
@@ -43869,106 +43979,110 @@ html body .stApp [data-testid="stMain"]:has(.my-applications-page) [class*="st-k
                     )
                 )
 
-                st.html(
-                    '<div class="sp-app-track-title">'
-                    "Track Your Application"
-                    "</div>"
-                )
+                with st.container(
+                    key=f"application_track_{saved_item['id']}"
+                ):
 
-                status_col, notes_col = (
-                    st.columns(
-                        [1, 2]
-                    )
-                )
-
-                with status_col:
-
-                    selected_status = st.selectbox(
-                        "Application Status",
-                        APPLICATION_STATUSES,
-                        index=(
-                            APPLICATION_STATUSES.index(
-                                current_status
-                            )
-                            if current_status
-                            in APPLICATION_STATUSES
-                            else 0
-                        ),
-                        key=f"application_status_{saved_item['id']}"
+                    st.html(
+                        '<div class="sp-app-track-title">'
+                        "Track Your Application"
+                        "</div>"
                     )
 
-                with notes_col:
-
-                    selected_notes = st.text_area(
-                        "Notes",
-                        value=current_notes,
-                        height=100,
-                        placeholder=(
-                            "Add notes, reminders, essay tasks, "
-                            "recommendation requests, or next steps..."
-                        ),
-                        key=f"application_notes_{saved_item['id']}"
+                    status_col, notes_col = (
+                        st.columns(
+                            [1, 2]
+                        )
                     )
 
-                action1, action2, action3 = (
-                    st.columns(
-                        [1, 1, 1]
-                    )
-                )
+                    with status_col:
 
-                with action1:
-
-                    if st.button(
-                        "Save Changes",
-                        key=f"save_tracker_{saved_item['id']}",
-                        type="primary",
-                        use_container_width=True
-                    ):
-
-                        if update_saved_opportunity(
-                            user_sub,
-                            saved_item["id"],
-                            selected_status,
-                            selected_notes
-                        ):
-
-                            st.success(
-                                "Application tracker updated."
-                            )
-
-                            st.rerun()
-
-                with action2:
-
-                    if not opportunity_match.empty:
-
-                        opportunity_url = safe_http_url(
-                            opportunity_match.iloc[0].get(
-                                "url"
-                            )
+                        selected_status = st.selectbox(
+                            "Application Status",
+                            APPLICATION_STATUSES,
+                            index=(
+                                APPLICATION_STATUSES.index(
+                                    current_status
+                                )
+                                if current_status
+                                in APPLICATION_STATUSES
+                                else 0
+                            ),
+                            key=f"application_status_{saved_item['id']}"
                         )
 
-                        if opportunity_url:
+                    with notes_col:
 
-                            st.link_button(
-                                "Official Website",
-                                opportunity_url,
-                                use_container_width=True
+                        selected_notes = st.text_area(
+                            "Notes",
+                            value=current_notes,
+                            height=100,
+                            placeholder=(
+                                "Add notes, reminders, essay tasks, "
+                                "recommendation requests, or next steps..."
+                            ),
+                            key=f"application_notes_{saved_item['id']}"
+                        )
+
+                    action1, action2, action3 = (
+                        st.columns(
+                            [1, 1, 1]
+                        )
+                    )
+
+                    with action1:
+
+                        if st.button(
+                            "Save Changes",
+                            key=f"save_tracker_{saved_item['id']}",
+                            type="primary",
+                            use_container_width=True
+                        ):
+
+                            if update_saved_opportunity(
+                                user_sub,
+                                saved_item["id"],
+                                selected_status,
+                                selected_notes
+                            ):
+
+                                st.session_state[
+                                    "application_tracker_toast"
+                                ] = True
+
+                                st.rerun()
+
+                    with action2:
+
+                        if not opportunity_match.empty:
+
+                            opportunity_url = safe_http_url(
+                                opportunity_match.iloc[0].get(
+                                    "url"
+                                )
                             )
 
-                with action3:
+                            if opportunity_url:
 
-                    if st.button(
-                        "Remove",
-                        key=f"remove_tracker_{saved_item['id']}",
-                        use_container_width=True
-                    ):
+                                st.link_button(
+                                    "Official Website",
+                                    opportunity_url,
+                                    use_container_width=True
+                                )
 
-                        st.session_state[
-                            "confirm_remove_saved_id"
-                        ] = saved_item[
-                            "id"
-                        ]
+                    with action3:
+
+                        if st.button(
+                            "Remove",
+                            key=f"remove_tracker_{saved_item['id']}",
+                            use_container_width=True
+                        ):
+
+                            st.session_state[
+                                "confirm_remove_saved_id"
+                            ] = saved_item[
+                                "id"
+                            ]
 
                 if (
                     st.session_state.get(
