@@ -35223,6 +35223,27 @@ if not app_user:
                   <h3>Build Your Path</h3>
                   <p>Connect interests, projects, applications, and next steps into one student-friendly STEM pathway you can keep updating.</p>
                 </article>
+                <article class="sp-landing-feature">
+                  <div class="sp-landing-feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
+                  </div>
+                  <h3>Find Your Major</h3>
+                  <p>Rate what you care about most and get major suggestions that fit, with the careers and colleges that go with them.</p>
+                </article>
+                <article class="sp-landing-feature">
+                  <div class="sp-landing-feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+                  </div>
+                  <h3>Never Miss a Deadline</h3>
+                  <p>See every program deadline on one calendar, so you know what is due this month and what is coming next.</p>
+                </article>
+                <article class="sp-landing-feature">
+                  <div class="sp-landing-feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg>
+                  </div>
+                  <h3>Track Your Applications</h3>
+                  <p>Save programs, set a status for each one, and keep notes on essays, recommendations, and next steps.</p>
+                </article>
               </div>
             </div>
           </section>
