@@ -16442,6 +16442,160 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
 
     /* ============================================================
+       START_HERE_CHECKLIST_V1
+       ============================================================ */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here {
+        background: #FFFFFF !important;
+        border: 1px solid #D5E6E3 !important;
+        border-radius: 16px !important;
+        padding: 1.4rem 1.5rem 1.4rem !important;
+        margin: 0.4rem 0 1.6rem 0 !important;
+        gap: 1rem !important;
+        box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04) !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-kicker {
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+        font-size: 0.78rem !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 0.25rem;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-title {
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 1.3rem !important;
+        font-weight: 800 !important;
+        line-height: 1.25 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-count {
+        font-size: 0.9rem !important;
+        font-weight: 700 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        white-space: nowrap;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-bar {
+        height: 8px;
+        border-radius: 999px;
+        background: #E3F1EE;
+        overflow: hidden;
+        margin: 0.9rem 0 1rem;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: #0E7C6F;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-list {
+        list-style: none;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.85rem;
+        margin: 0 !important;
+        padding: 0.75rem 0.9rem;
+        border-radius: 12px;
+        border: 1px solid #E4EEEC;
+        background: #FFFFFF;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-step.sp-start-next {
+        background: #F4FAF9;
+        border-color: #0E7C6F;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-mark {
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 800;
+        border: 1.5px solid #B9D6D1;
+        color: #3B5452 !important;
+        -webkit-text-fill-color: #3B5452 !important;
+        background: #FFFFFF;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-next .sp-start-mark {
+        border-color: #0E7C6F;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-done .sp-start-mark {
+        background: #0E7C6F;
+        border-color: #0E7C6F;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-step-title {
+        font-size: 0.98rem !important;
+        font-weight: 700 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-done .sp-start-step-title {
+        color: #5B6B69 !important;
+        -webkit-text-fill-color: #5B6B69 !important;
+        text-decoration: line-through;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-progress {
+        font-size: 0.75rem !important;
+        font-weight: 700 !important;
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        background: #E3F1EE;
+        color: #0B5E55 !important;
+        -webkit-text-fill-color: #0B5E55 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-text p {
+        margin: 0.15rem 0 0 0 !important;
+        font-size: 0.9rem !important;
+        line-height: 1.45 !important;
+        color: #3B4A48 !important;
+        -webkit-text-fill-color: #3B4A48 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .sp-start-done .sp-start-text p {
+        display: none;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .stButton > button {
+        min-height: 46px !important;
+        border-radius: 10px !important;
+        background: #D9F0EC !important;
+        border: 1px solid #0E7C6F !important;
+        box-shadow: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .stButton > button * {
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        font-weight: 700 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here .stButton > button:hover {
+        background: #C6E8E2 !important;
+    }
+
+    /* ============================================================
        APPLICATION_TRACKER_V1: "Track Your Application" panel
        ============================================================ */
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-application_track_"] {
@@ -17116,6 +17270,141 @@ def render_page_header(
         header_html,
         unsafe_allow_html=True
     )
+
+
+def start_here_steps(profile, saved_apps, favorites):
+    """Ordered first steps for a new student, each with a done flag."""
+
+    saved_apps = saved_apps or []
+    favorites = favorites or []
+    profile = profile or {}
+
+    profile_done = bool(profile.get("interests")) and bool(profile.get("goals"))
+    college_count = len(favorites)
+    program_count = len(saved_apps)
+    status_done = any(
+        str(item.get("status") or "Saved").strip() != "Saved"
+        for item in saved_apps
+    )
+    # Quiz answers live only for this visit, so also count the quiz as done
+    # once the student has moved on to saving programs or colleges.
+    quiz_done = (
+        bool(st.session_state.get("career_results"))
+        or program_count >= 2
+        or college_count >= 3
+        or status_done
+    )
+
+    return [
+        {
+            "id": "profile",
+            "title": "Finish your profile",
+            "body": "Add your interests and goals so suggestions fit you.",
+            "done": profile_done,
+            "progress": "",
+            "button": "Open My Profile",
+            "page": "My Profile",
+        },
+        {
+            "id": "quiz",
+            "title": "Find majors that fit you",
+            "body": "Rate what you care about and see majors and careers that match.",
+            "done": quiz_done,
+            "progress": "",
+            "button": "Take the Major Quiz",
+            "page": "My STEM Pathway",
+        },
+        {
+            "id": "programs",
+            "title": "Save 2 programs",
+            "body": "Browse opportunities and save ones you might apply to.",
+            "done": program_count >= 2,
+            "progress": f"{min(program_count, 2)} of 2",
+            "button": "Browse Opportunities",
+            "page": "Opportunities",
+        },
+        {
+            "id": "colleges",
+            "title": "Save 3 colleges",
+            "body": "Match colleges to your major and save the ones you like.",
+            "done": college_count >= 3,
+            "progress": f"{min(college_count, 3)} of 3",
+            "button": "Find College Matches",
+            "page": "College Suggestions",
+        },
+        {
+            "id": "status",
+            "title": "Plan your first application",
+            "body": "Set a status like Planning to Apply and add notes on what is due.",
+            "done": status_done,
+            "progress": "",
+            "button": "Open My Applications",
+            "page": "My Applications",
+        },
+    ]
+
+
+def render_start_here_checklist(profile, saved_apps, favorites):
+    """Dashboard card that tells a new student exactly what to do next."""
+
+    steps = start_here_steps(profile, saved_apps, favorites)
+    done_count = sum(1 for step in steps if step["done"])
+    total = len(steps)
+    if done_count >= total:
+        return
+
+    next_step = next(step for step in steps if not step["done"])
+    percent = round(done_count / total * 100)
+
+    items_html = ""
+    for number, step in enumerate(steps, start=1):
+        state = "done" if step["done"] else (
+            "next" if step is next_step else "todo"
+        )
+        mark = "&#10003;" if step["done"] else str(number)
+        progress_html = (
+            f'<span class="sp-start-progress">{html_module.escape(step["progress"])}</span>'
+            if step["progress"] and not step["done"]
+            else ""
+        )
+        items_html += (
+            f'<li class="sp-start-step sp-start-{state}">'
+            f'<span class="sp-start-mark" aria-hidden="true">{mark}</span>'
+            '<div class="sp-start-text">'
+            f'<div class="sp-start-step-title">{html_module.escape(step["title"])}'
+            f"{progress_html}</div>"
+            f'<p>{html_module.escape(step["body"])}</p>'
+            "</div>"
+            "</li>"
+        )
+
+    with st.container(key="dash_start_here"):
+        st.html(
+            '<div class="sp-start-card">'
+            '<div class="sp-start-head">'
+            "<div>"
+            '<div class="sp-start-kicker">Start here</div>'
+            '<h2 class="sp-start-title">Your first steps on STEM Pathways NYC</h2>'
+            "</div>"
+            f'<div class="sp-start-count">{done_count} of {total} done</div>'
+            "</div>"
+            '<div class="sp-start-bar" role="progressbar" '
+            f'aria-valuenow="{percent}" aria-valuemin="0" aria-valuemax="100">'
+            f'<div class="sp-start-bar-fill" style="width: {percent}%;"></div>'
+            "</div>"
+            f'<ol class="sp-start-list">{items_html}</ol>'
+            "</div>"
+        )
+
+        if st.button(
+            f"Next step: {next_step['button']}",
+            key="dash_start_here_next",
+            type="primary",
+            use_container_width=True,
+        ):
+            st.session_state.current_page = next_step["page"]
+            st.session_state[SP_ROUTE_HISTORY_MODE_KEY] = "push"
+            st.rerun()
 
 
 def sidebar_nav_button(
@@ -36689,6 +36978,16 @@ if page == "Dashboard":
         </div>
         """,
         unsafe_allow_html=True
+    )
+
+    # --------------------------------------------------------
+    # START HERE CHECKLIST (hidden once every step is done)
+    # --------------------------------------------------------
+
+    render_start_here_checklist(
+        profile,
+        dashboard_saved_apps,
+        dashboard_favorites,
     )
 
     # --------------------------------------------------------
