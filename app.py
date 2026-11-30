@@ -60,7 +60,7 @@ def _on_language_change(widget_key):
     )
 
 
-def render_language_picker(widget_key):
+def render_language_picker(widget_key, compact=False):
     """Language menu. The choice is saved in a cookie by the runtime script."""
 
     codes = list(LANGUAGES.keys())
@@ -75,6 +75,7 @@ def render_language_picker(widget_key):
             key=widget_key,
             on_change=_on_language_change,
             args=(widget_key,),
+            label_visibility="collapsed" if compact else "visible",
         )
 
 
@@ -16649,46 +16650,79 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         -webkit-text-fill-color: #111111 !important;
     }
 
-    /* Sidebar menu on the dark sidebar: styled like the nav buttons */
+    /* Sidebar language menu: one compact pill with a globe */
     html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language {
-        margin: 0.35rem 0 0.1rem 0 !important;
-    }
-    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stWidgetLabel"] p {
-        font-size: 0.78rem !important;
-        font-weight: 600 !important;
-        color: #CFE5E1 !important;
-        -webkit-text-fill-color: #CFE5E1 !important;
+        margin: 0.6rem 0 0.2rem 0 !important;
     }
     html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] {
-        background: rgba(255, 255, 255, 0.07) !important;
-        background-color: rgba(255, 255, 255, 0.07) !important;
-        border: 1px solid rgba(255, 255, 255, 0.24) !important;
-        border-radius: 10px !important;
-        min-height: 40px !important;
+        position: relative !important;
+        display: flex !important;
+        align-items: center !important;
+        min-height: 36px !important;
+        height: 36px !important;
+        padding: 0 0.35rem 0 2.1rem !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+        border-radius: 999px !important;
         box-shadow: none !important;
+        cursor: pointer !important;
+        transition: background-color 0.15s ease, border-color 0.15s ease !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"]::before {
+        content: "🌐";
+        position: absolute;
+        left: 0.8rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.9rem;
+        line-height: 1;
+        pointer-events: none;
     }
     html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"]:hover,
     html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"]:focus-within {
-        background: rgba(255, 255, 255, 0.12) !important;
-        background-color: rgba(255, 255, 255, 0.12) !important;
-        border-color: rgba(255, 255, 255, 0.45) !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        border-color: rgba(255, 255, 255, 0.4) !important;
     }
     html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] input,
-    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] button,
     html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] [role="combobox"] {
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        color: #E6F2F0 !important;
+        -webkit-text-fill-color: #E6F2F0 !important;
+        font-size: 0.88rem !important;
+        font-weight: 600 !important;
+        cursor: pointer !important;
+        opacity: 1 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] button {
+        min-height: 0 !important;
+        height: 28px !important;
+        width: 28px !important;
+        padding: 0 !important;
         background: transparent !important;
         background-color: transparent !important;
         border: 0 !important;
         box-shadow: none !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-        font-weight: 600 !important;
-        opacity: 1 !important;
+        color: #E6F2F0 !important;
+        -webkit-text-fill-color: #E6F2F0 !important;
     }
-    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] svg,
-    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] svg * {
-        color: #FFFFFF !important;
-        fill: #FFFFFF !important;
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] svg {
+        width: 16px !important;
+        height: 16px !important;
+        color: #E6F2F0 !important;
+        background: transparent !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] svg path[fill="none"] {
+        fill: none !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .st-key-sp_lang_picker_sidebar_language [data-testid="stSelectbox"] [role="group"] svg path:not([fill="none"]) {
+        fill: #E6F2F0 !important;
     }
 
     /* ============================================================
@@ -37060,7 +37094,7 @@ with st.sidebar:
         f"[{user_email}](mailto:{user_email})"
     )
 
-    render_language_picker("sidebar_language")
+    render_language_picker("sidebar_language", compact=True)
 
     st.divider()
 
