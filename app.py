@@ -29618,6 +29618,42 @@ def opportunity_matches_stem_selection(fields_value, selected_fields):
     return bool(selected_expanded.intersection(opportunity_expanded))
 
 
+def opportunity_matches_stem_area_fields(fields_value, area_fields):
+    """Strict STEM-area match for the Opportunities filter.
+
+    Unlike opportunity_matches_stem_selection, this does not follow
+    "related field" links. Those links connect Finance to Math, Math to
+    Computer Science, and so on, which made almost every program show up
+    under every area. Here an opportunity matches only when one of its own
+    tags (or the canonical name of that tag) is in the chosen area.
+    """
+
+    selected = {
+        str(item).strip()
+        for item in (area_fields or [])
+        if str(item).strip()
+    }
+    if not selected:
+        return True
+    selected |= {
+        canonicalize_stem_field(item)
+        for item in list(selected)
+    }
+
+    raw_fields = [
+        item.strip()
+        for item in str(fields_value or "").split(";")
+        if item.strip()
+    ]
+    own = set(raw_fields)
+    own.update(canonicalize_stem_field_list(raw_fields))
+    own.update(research_areas_from_fields(fields_value))
+    own.discard("")
+
+    selected_lower = {item.lower() for item in selected if item}
+    return any(item.lower() in selected_lower for item in own)
+
+
 def opportunity_matches_format(format_value, selected_formats):
     """Match one or more student-selected delivery formats using OR logic."""
 
@@ -41297,7 +41333,7 @@ elif page == "Opportunities":
                 if (
                     active_research_areas
                     and
-                    not opportunity_matches_stem_selection(
+                    not opportunity_matches_stem_area_fields(
                         opportunity.get(
                             "fields",
                             ""
