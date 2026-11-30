@@ -16442,6 +16442,30 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
 
     /* ============================================================
+       SIDEBAR_BRAND_CENTER_V1
+       ============================================================ */
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .sp-sidebar-brand {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        width: 100% !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .sp-sidebar-brand .sp-sidebar-title,
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .sp-sidebar-brand .sp-sidebar-brand-name {
+        width: 100% !important;
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stSidebar"] .sp-sidebar-brand .sp-sidebar-accent {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* ============================================================
        COLLEGE_CARD_FIXES_V1
        ============================================================ */
 
