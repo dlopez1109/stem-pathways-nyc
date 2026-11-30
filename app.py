@@ -16611,6 +16611,72 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
 
     /* ============================================================
+       ADMIN_ACCOUNTS_LIST_V1: account rows as clean cards
+       ============================================================ */
+    html body .stApp.stApp.stApp [data-testid="stMain"] .st-key-admin_accounts_list {
+        gap: 0.55rem !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .st-key-admin_accounts_list [data-testid="stExpander"] {
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .st-key-admin_accounts_list [data-testid="stExpander"] details {
+        border: 1px solid #D5E6E3 !important;
+        border-radius: 12px !important;
+        background: #FFFFFF !important;
+        box-shadow: none !important;
+        overflow: hidden;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .st-key-admin_accounts_list [data-testid="stExpander"] summary {
+        padding: 0.8rem 1rem !important;
+        border: 0 !important;
+        border-radius: 12px !important;
+        background: #FFFFFF !important;
+        transition: background-color 0.15s ease;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .st-key-admin_accounts_list [data-testid="stExpander"] summary:hover {
+        background: #F4FAF9 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .st-key-admin_accounts_list [data-testid="stExpander"] details[open] > summary {
+        background: #F4FAF9 !important;
+        border-bottom: 1px solid #E4EEEC !important;
+        border-radius: 12px 12px 0 0 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .st-key-admin_accounts_list [data-testid="stExpander"] summary p,
+    html body .stApp.stApp.stApp [data-testid="stMain"] .st-key-admin_accounts_list [data-testid="stExpander"] summary span {
+        color: #3B4A48 !important;
+        -webkit-text-fill-color: #3B4A48 !important;
+        font-size: 0.92rem !important;
+        font-weight: 500 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .st-key-admin_accounts_list [data-testid="stExpander"] summary strong {
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        font-weight: 700 !important;
+        font-size: 0.98rem !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .st-key-admin_accounts_list [data-testid="stExpander"] summary code {
+        background: #EEF5F4 !important;
+        color: #0B5E55 !important;
+        -webkit-text-fill-color: #0B5E55 !important;
+        font-family: inherit !important;
+        font-size: 0.86rem !important;
+        font-weight: 600 !important;
+        padding: 0.1rem 0.45rem !important;
+        border-radius: 6px !important;
+        border: 0 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .st-key-admin_accounts_list [data-testid="stExpander"] summary svg {
+        color: #0E7C6F !important;
+        fill: #0E7C6F !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .st-key-admin_accounts_list [data-testid="stExpanderDetails"] {
+        padding: 0.9rem 1.1rem 1.1rem !important;
+        background: #FFFFFF !important;
+    }
+
+    /* ============================================================
        LANGUAGE_PICKER_V1 + hide Google Translate chrome
        ============================================================ */
     iframe.skiptranslate,
@@ -48901,142 +48967,157 @@ elif page == "Admin Dashboard":
                 '</p>'
             )
 
-        for row in page_rows:
-            email_label = row.get("email") or "No email on file"
-            name_label = row.get("student_name") or "Name not available"
-            created_label = row.get("created_at_label") or "Unknown"
-            profile_label = (
-                "Profile complete"
-                if row.get("profile_complete")
-                else "Profile not completed"
-            )
-            grade_borough = " · ".join(
-                part
-                for part in (
-                    f"Grade {row['grade']}" if row.get("grade") else "",
-                    row.get("borough") or "",
-                )
-                if part
-            )
-
-            expander_title = (
-                f"{name_label} · {email_label} · {created_label}"
-            )
-
-            with st.expander(expander_title, expanded=False):
-                badge_class = (
-                    "sp-admin-pathway-badge-ok"
+        with st.container(key="admin_accounts_list"):
+            for row in page_rows:
+                email_label = row.get("email") or "No email on file"
+                name_label = row.get("student_name") or "Name not available"
+                created_label = row.get("created_at_label") or "Unknown"
+                profile_label = (
+                    "Profile complete"
                     if row.get("profile_complete")
-                    else "sp-admin-pathway-badge-missing"
+                    else "Profile not completed"
                 )
-                st.html(
-                    f'<span class="sp-admin-pathway-badge {badge_class}">'
-                    f'{html_module.escape(profile_label)}'
-                    f'</span>'
-                    f'<p class="sp-admin-pathway-meta">'
-                    f'{html_module.escape(email_label)}'
-                    + (
-                        f' · {html_module.escape(grade_borough)}'
-                        if grade_borough
-                        else ""
+                grade_borough = " · ".join(
+                    part
+                    for part in (
+                        f"Grade {row['grade']}" if row.get("grade") else "",
+                        row.get("borough") or "",
                     )
-                    + f' · Joined {html_module.escape(created_label)}'
-                    f'</p>'
+                    if part
                 )
 
-                if not row.get("profile_complete"):
+                # Markdown label: bold name, status marker, then details.
+                # The email is wrapped in backticks so it is not auto-linked.
+                status_marker = (
+                    "✅" if row.get("profile_complete") else "⚪"
+                )
+                label_name = (
+                    row.get("student_name") or "No name yet"
+                ).replace("*", "").replace("`", "")
+                label_email = str(email_label).replace("`", "")
+                label_parts = [
+                    f"{status_marker} **{label_name}**",
+                    f"`{label_email}`",
+                ]
+                if grade_borough:
+                    label_parts.append(grade_borough)
+                label_parts.append(f"Joined {created_label}")
+                expander_title = "  ·  ".join(label_parts)
+
+                with st.expander(expander_title, expanded=False):
+                    badge_class = (
+                        "sp-admin-pathway-badge-ok"
+                        if row.get("profile_complete")
+                        else "sp-admin-pathway-badge-missing"
+                    )
                     st.html(
-                        '<p class="sp-admin-empty">'
-                        'Profile not completed'
-                        '</p>'
-                    )
-
-                join_diagnostic = str(row.get("join_diagnostic") or "").strip()
-                if join_diagnostic:
-                    st.info(join_diagnostic)
-
-                st.html(
-                    '<p class="sp-admin-pathway-subtitle">'
-                    'Potential / recommended majors'
-                    '</p>'
-                )
-                majors = row.get("majors") or []
-                if not majors:
-                    st.html(
-                        '<p class="sp-admin-empty">'
-                        'No potential majors generated'
-                        '</p>'
-                    )
-                else:
-                    major_items = []
-                    for index, item in enumerate(majors, start=1):
-                        major_items.append(
-                            '<li>'
-                            f'<strong>#{index} '
-                            f'{html_module.escape(str(item.get("major") or ""))}'
-                            f'</strong>'
-                            f'<div class="sp-admin-pathway-reason">'
-                            f'{html_module.escape(str(item.get("reason") or ""))}'
-                            f'</div>'
-                            '</li>'
+                        f'<span class="sp-admin-pathway-badge {badge_class}">'
+                        f'{html_module.escape(profile_label)}'
+                        f'</span>'
+                        f'<p class="sp-admin-pathway-meta">'
+                        f'{html_module.escape(email_label)}'
+                        + (
+                            f' · {html_module.escape(grade_borough)}'
+                            if grade_borough
+                            else ""
                         )
-                    st.html(
-                        '<ol class="sp-admin-pathway-list">'
-                        + "".join(major_items)
-                        + '</ol>'
+                        + f' · Joined {html_module.escape(created_label)}'
+                        f'</p>'
                     )
 
-                st.html(
-                    '<p class="sp-admin-pathway-subtitle">'
-                    'Saved opportunities / programs'
-                    '</p>'
-                )
-                programs = row.get("saved_programs") or []
-                if not programs:
-                    st.html(
-                        '<p class="sp-admin-empty">'
-                        'No programs saved'
-                        '</p>'
-                    )
-                else:
-                    program_items = []
-                    for item in programs:
-                        program_items.append(
-                            '<li>'
-                            f'{html_module.escape(str(item.get("name") or ""))}'
-                            f' — <em>'
-                            f'{html_module.escape(str(item.get("status") or "Saved"))}'
-                            f'</em>'
-                            '</li>'
+                    if not row.get("profile_complete"):
+                        st.html(
+                            '<p class="sp-admin-empty">'
+                            'Profile not completed'
+                            '</p>'
                         )
-                    st.html(
-                        '<ul class="sp-admin-pathway-list">'
-                        + "".join(program_items)
-                        + '</ul>'
-                    )
 
-                st.html(
-                    '<p class="sp-admin-pathway-subtitle">'
-                    'Favorite colleges'
-                    '</p>'
-                )
-                colleges = row.get("favorite_colleges") or []
-                if not colleges:
+                    join_diagnostic = str(row.get("join_diagnostic") or "").strip()
+                    if join_diagnostic:
+                        st.info(join_diagnostic)
+
                     st.html(
-                        '<p class="sp-admin-empty">'
-                        'No favorite colleges selected'
+                        '<p class="sp-admin-pathway-subtitle">'
+                        'Potential / recommended majors'
                         '</p>'
                     )
-                else:
-                    college_items = [
-                        f'<li>{html_module.escape(str(name))}</li>'
-                        for name in colleges
-                    ]
+                    majors = row.get("majors") or []
+                    if not majors:
+                        st.html(
+                            '<p class="sp-admin-empty">'
+                            'No potential majors generated'
+                            '</p>'
+                        )
+                    else:
+                        major_items = []
+                        for index, item in enumerate(majors, start=1):
+                            major_items.append(
+                                '<li>'
+                                f'<strong>#{index} '
+                                f'{html_module.escape(str(item.get("major") or ""))}'
+                                f'</strong>'
+                                f'<div class="sp-admin-pathway-reason">'
+                                f'{html_module.escape(str(item.get("reason") or ""))}'
+                                f'</div>'
+                                '</li>'
+                            )
+                        st.html(
+                            '<ol class="sp-admin-pathway-list">'
+                            + "".join(major_items)
+                            + '</ol>'
+                        )
+
                     st.html(
-                        '<ul class="sp-admin-pathway-list">'
-                        + "".join(college_items)
-                        + '</ul>'
+                        '<p class="sp-admin-pathway-subtitle">'
+                        'Saved opportunities / programs'
+                        '</p>'
                     )
+                    programs = row.get("saved_programs") or []
+                    if not programs:
+                        st.html(
+                            '<p class="sp-admin-empty">'
+                            'No programs saved'
+                            '</p>'
+                        )
+                    else:
+                        program_items = []
+                        for item in programs:
+                            program_items.append(
+                                '<li>'
+                                f'{html_module.escape(str(item.get("name") or ""))}'
+                                f' — <em>'
+                                f'{html_module.escape(str(item.get("status") or "Saved"))}'
+                                f'</em>'
+                                '</li>'
+                            )
+                        st.html(
+                            '<ul class="sp-admin-pathway-list">'
+                            + "".join(program_items)
+                            + '</ul>'
+                        )
+
+                    st.html(
+                        '<p class="sp-admin-pathway-subtitle">'
+                        'Favorite colleges'
+                        '</p>'
+                    )
+                    colleges = row.get("favorite_colleges") or []
+                    if not colleges:
+                        st.html(
+                            '<p class="sp-admin-empty">'
+                            'No favorite colleges selected'
+                            '</p>'
+                        )
+                    else:
+                        college_items = [
+                            f'<li>{html_module.escape(str(name))}</li>'
+                            for name in colleges
+                        ]
+                        st.html(
+                            '<ul class="sp-admin-pathway-list">'
+                            + "".join(college_items)
+                            + '</ul>'
+                        )
 
     unmatched_legacy = build_admin_unmatched_legacy_ownership_report(
         auth_users,
