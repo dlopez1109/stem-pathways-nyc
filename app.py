@@ -16442,6 +16442,16 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
 
     /* ============================================================
+       HIDE_MAIN_MENU_V1: hide Streamlit's three-dot menu
+       ============================================================ */
+    html body .stApp [data-testid="stMainMenu"],
+    html body .stApp [data-testid="stMainMenuButton"],
+    html body .stApp [data-testid="stToolbarActions"],
+    html body .stApp [data-testid="stAppDeployButton"] {
+        display: none !important;
+    }
+
+    /* ============================================================
        SIDEBAR_BRAND_CENTER_V1
        ============================================================ */
     html body .stApp.stApp.stApp [data-testid="stSidebar"] .sp-sidebar-brand {
