@@ -22744,6 +22744,168 @@ OPPORTUNITY_OPENS_DATES = {
 }
 
 
+# ------------------------------------------------------------
+# 2027 DEADLINE UPDATES (checked 2026-11-30). Applied last, so these win
+# over older 2026 dates stored in data/opportunities.csv,
+# extra_opportunities, or opportunity_transparency.py.
+# Text without a full past date keeps a program "upcoming" instead of
+# "closed" until its 2027 date is announced.
+# ------------------------------------------------------------
+OPPORTUNITY_2027_DEADLINE_UPDATES = {
+    "Regeneron Science Talent Search": (
+        "Future Cycle",
+        "Next deadline expected in early November 2027; the application typically opens in June",
+    ),
+    "Congressional App Challenge": (
+        "Future Cycle",
+        "Next deadline expected in late October 2027",
+    ),
+    "Summer Science Program": (
+        "Opens January 2027",
+        "Applications open in early January 2027; the domestic deadline is in February 2027 (exact date on ssp.org)",
+    ),
+    "Simons Summer Research Program": (
+        "Open",
+        "February 5, 2027 at 11:59 p.m. ET (school nomination and teacher recommendations have separate due dates)",
+    ),
+    "Garcia Summer Research Program": (
+        "Open",
+        "February 22, 2027 at 11:59 p.m.",
+    ),
+    "Rockefeller Summer Science Research Program": (
+        "Open",
+        "January 4, 2027 at 5:00 p.m. ET (confirm on the RockEDU site)",
+    ),
+    "RockEDU Jumpstart": (
+        "Future Cycle",
+        "Expected in early January 2027; check RockEDU for the exact date",
+    ),
+    "Rockefeller Summer Neuroscience Program": (
+        "Future Cycle",
+        "Expected in mid-March 2027; check RockEDU for the exact date",
+    ),
+    "MSK Summer Student Program": (
+        "Opens December 2026",
+        "February 5, 2027",
+    ),
+    "MSK Bridge to Biostats Summer Program": (
+        "Future Cycle",
+        "Expected in late February 2027; MSK high school applications open in December",
+    ),
+    "NYU ARISE": (
+        "Future Cycle",
+        "Expected in late February 2027; check NYU Tandon for the exact date",
+    ),
+    "Cooper Union Summer STEM": (
+        "Future Cycle",
+        "Applications typically open in mid-December and close in late March; 2027 sessions start in July",
+    ),
+    "Columbia SHAPE": (
+        "Future Cycle",
+        "Applications typically open in December for the two three-week sessions in July and August 2027",
+    ),
+    "Columbia Science Honors Program": (
+        "Future Cycle",
+        "Applications typically open in early February with a mid-April deadline",
+    ),
+    "NASA GeneLab for High Schools": (
+        "Future Cycle",
+        "2027 application expected in early 2027; check NASA GeneLab for dates",
+    ),
+    "New York Academy of Sciences Junior Academy": (
+        "Future Cycle",
+        "Next recruitment expected in spring 2027; check NYAS for dates",
+    ),
+    "Boston University RISE": (
+        "Opens December 2026",
+        "February 3, 2027 (per published 2027 deadline lists; confirm with BU)",
+    ),
+    "PROMYS": (
+        "Opens January 2027",
+        "Expected at the end of February 2027; the application opens in January",
+    ),
+    "Stanford University Mathematics Camp (SUMaC)": (
+        "Future Cycle",
+        "Expected in early February 2027; check Stanford Pre-Collegiate Studies for the exact date",
+    ),
+    "BioBus High School Junior Scientist Internship": (
+        "Future Cycle",
+        "Next application date not yet announced; check BioBus",
+    ),
+    "AMC 10": (
+        "Future Cycle",
+        "Next AMC 10 contests expected in November 2027; schools register in the fall",
+    ),
+    "AMC 12": (
+        "Future Cycle",
+        "Next AMC 12 contests expected in November 2027; schools register in the fall",
+    ),
+    "NYC Envirothon": (
+        "Future Cycle",
+        "2027 competition expected in spring 2027; teams register through NYC Soil & Water Conservation District",
+    ),
+    "U.S. Physics Olympiad (F=ma / USAPhO)": (
+        "Open",
+        "January 14, 2027 (F=ma registration deadline); F=ma exam February 9, 2027",
+    ),
+    "AAPT PhysicsBowl": (
+        "Future Cycle",
+        "Registration expected to close in late February 2027, with the exam window in March–April",
+    ),
+    "Math Prize for Girls": (
+        "Future Cycle",
+        "2027 application expected in spring 2027 for students with qualifying AMC 10/12 scores",
+    ),
+    "Cooper Union Saturday Program": (
+        "Future Cycle",
+        "Next application dates not yet announced; check Cooper Union",
+    ),
+    "NYU Tandon Computer Science for Cyber Security (CS4CS)": (
+        "Future Cycle",
+        "Summer 2027 application expected in spring 2027",
+    ),
+    "Johns Hopkins Explore Engineering Innovation": (
+        "Future Cycle",
+        "Summer 2027 applications expected to open in winter, with deadlines in spring 2027",
+    ),
+    "Johns Hopkins Engineering Innovation Research Program": (
+        "Future Cycle",
+        "Summer 2027 applications expected in spring 2027",
+    ),
+    "CDC Museum Public Health Academy Online Summer Course": (
+        "Opens January 2027",
+        "Applications expected to open in January 2027",
+    ),
+    "Economics for Leaders": (
+        "Opens December 2026",
+        "Summer 2027 applications open in December 2026",
+    ),
+    "Columbia Climate School Pre-College Programs": (
+        "Future Cycle",
+        "Summer 2027 application dates not yet announced",
+    ),
+}
+
+
+def apply_2027_deadline_updates(records):
+    """Overwrite stale 2026 deadlines with checked 2027 information."""
+
+    for record in records:
+        name = str(record.get("name") or "").strip()
+        update = (
+            OPPORTUNITY_2027_DEADLINE_UPDATES.get(name)
+            or OPPORTUNITY_2027_DEADLINE_UPDATES.get(
+                NAME_ALIASES.get(name, name)
+            )
+        )
+        if not update:
+            continue
+        record["application_status"] = update[0]
+        record["deadline"] = update[1]
+        record["last_verified"] = "2026-11-30"
+    return records
+
+
 def apply_opportunity_opens_dates(records, fill_missing=True):
 
     for record in records:
@@ -23047,8 +23209,10 @@ def prepare_opportunity_catalog(csv_version, app_version):
             leftover_extra.append(extra_row)
         working_records = merged_rows + leftover_extra
 
-    normalized_opportunity_records = apply_opportunity_opens_dates(
-        apply_opportunity_transparency(working_records)
+    normalized_opportunity_records = apply_2027_deadline_updates(
+        apply_opportunity_opens_dates(
+            apply_opportunity_transparency(working_records)
+        )
     )
     return pd.DataFrame(
         [
