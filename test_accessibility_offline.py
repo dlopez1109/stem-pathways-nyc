@@ -37,7 +37,7 @@ required = (
     'class="sp-skip-link"',
     'href="#sp-main-content"',
     'button:focus-visible',
-    'outline: 3px solid #F5B82E',
+    'outline: 3px solid #0E7C6F',
     'min-height: 44px',
     'min-width: 44px',
     '@media (max-width: 720px)',
