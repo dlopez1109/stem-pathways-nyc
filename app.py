@@ -16633,11 +16633,14 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         box-shadow: none !important;
     }
 
-    /* Landing page: small menu at the top right */
+    /* Landing page: small menu centered at the bottom */
     html body .stApp [data-testid="stMain"] .st-key-sp_lang_picker_landing_language {
-        width: 220px !important;
+        width: 240px !important;
         max-width: 100% !important;
-        margin: 0.25rem 0 0.25rem auto !important;
+        margin: 1.5rem auto 2.5rem auto !important;
+    }
+    html body .stApp [data-testid="stMain"] .st-key-sp_lang_picker_landing_language [data-testid="stWidgetLabel"] {
+        justify-content: center !important;
     }
     html body .stApp [data-testid="stMain"] .st-key-sp_lang_picker_landing_language [data-testid="stWidgetLabel"] p {
         font-size: 0.82rem !important;
@@ -35908,8 +35911,6 @@ if not app_user:
         "STEM pathway—from first interests to concrete next steps."
     )
 
-    render_language_picker("landing_language")
-
     # Honor top-nav deep links without changing auth behavior.
     auth_query = str(st.query_params.get("auth", "") or "").strip().lower()
     if auth_query in {"create", "signup", "register"}:
@@ -36189,6 +36190,8 @@ if not app_user:
                 '</div>',
                 unsafe_allow_html=True,
             )
+
+    render_language_picker("landing_language")
 
     st.stop()
 
