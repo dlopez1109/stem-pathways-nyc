@@ -16442,6 +16442,57 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
 
     /* ============================================================
+       MONEY_LABELS_V1: Free / Pays a stipend / Costs money
+       ============================================================ */
+    html body .stApp.stApp.stApp [data-testid="stMain"] .sp-money-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        margin: 0.45rem 0 0.2rem 0;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .sp-money-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.22rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.82rem !important;
+        font-weight: 800 !important;
+        line-height: 1.3 !important;
+        border: 1px solid transparent;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .sp-money-chip.sp-money-free {
+        background: #E3F4EE !important;
+        border-color: #9FD3C3 !important;
+        color: #0B5E4A !important;
+        -webkit-text-fill-color: #0B5E4A !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .sp-money-chip.sp-money-stipend {
+        background: #E6F0FB !important;
+        border-color: #A9C8EC !important;
+        color: #164C86 !important;
+        -webkit-text-fill-color: #164C86 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .sp-money-chip.sp-money-costs {
+        background: #FDF1E4 !important;
+        border-color: #EFC38F !important;
+        color: #8A4B08 !important;
+        -webkit-text-fill-color: #8A4B08 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .sp-money-chip.sp-money-unknown {
+        background: #F1F3F4 !important;
+        border-color: #D3D8DB !important;
+        color: #3B4448 !important;
+        -webkit-text-fill-color: #3B4448 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"] .sp-money-aid {
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
+        color: #3B4A48 !important;
+        -webkit-text-fill-color: #3B4A48 !important;
+    }
+
+    /* ============================================================
        START_HERE_CHECKLIST_V1
        ============================================================ */
     html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-dash_start_here {
@@ -23123,7 +23174,8 @@ def application_saved_card_html(
     deadline,
     cycle,
     badge_label,
-    badge_class
+    badge_class,
+    money_html=""
 ):
 
     name_safe = html_module.escape(
@@ -23164,6 +23216,7 @@ def application_saved_card_html(
         '</span>'
         f'<h3>{name_safe}</h3>'
         f'{org_html}'
+        f'{money_html}'
         '<div class="sp-app-info-grid">'
         '<div class="sp-app-stat">'
         '<div class="sp-app-stat-label">Type</div>'
@@ -24047,7 +24100,8 @@ def opportunity_recommendation_card_html(
         '<div class="sp-rec-heading">'
         f'<h3>{name_safe}</h3>'
         f'<p class="sp-rec-org">{org_safe}</p>'
-        '</div>'
+        + opportunity_money_chip_html(opportunity)
+        + '</div>'
         f'<div class="sp-rec-match {score_class}" role="status" '
         f'aria-label="Match score">'
         '<div class="sp-rec-match-label">Match score</div>'
@@ -29374,6 +29428,159 @@ def normalize_opportunity_cost_bucket(opportunity):
     return "unknown"
 
 
+OPPORTUNITY_COST_FILTER_OPTIONS = [
+    "All",
+    "Free or pays a stipend",
+    "Free",
+    "Pays a stipend",
+    "Costs money",
+]
+
+OPPORTUNITY_MONEY_LABELS = {
+    "free": "Free",
+    "stipend": "Pays a stipend",
+    "costs": "Costs money",
+    "unknown": "Cost not listed",
+}
+
+_MONEY_NO_PAY_PREFIXES = (
+    "not paid",
+    "none",
+    "unpaid",
+    "no stipend",
+    "no standard stipend",
+    "not publicly listed",
+    "check",
+    "program-dependent",
+    "varies",
+    "amount not published",
+    "scholarship",
+    "limited need-based",
+)
+
+_MONEY_AID_MARKERS = (
+    "need-based",
+    "waiver",
+    "scholarship",
+    "financial aid",
+    "aid available",
+    "sliding",
+    "free for",
+)
+
+_MONEY_CONDITIONAL_MARKERS = (
+    "varies",
+    "qualifying famil",
+    "family income",
+    "before aid",
+    "free for accepted maryland",
+)
+
+_MONEY_FEE_MARKERS = (
+    "registration fee",
+    "registration required",
+    "fee required",
+    "fees vary",
+    "fees set",
+    "membership",
+    "seat deposit",
+    "lab fee",
+    "laboratory fee",
+)
+
+
+def opportunity_money_info(opportunity):
+    """Classify a program as free, paying a stipend, or costing money.
+
+    Returns (bucket, aid_available). bucket is one of the keys in
+    OPPORTUNITY_MONEY_LABELS. aid_available is True when a program that
+    costs money lists need-based aid, fee waivers, or scholarships.
+    """
+
+    getter = (
+        opportunity.get
+        if hasattr(opportunity, "get")
+        else (lambda key, default=None: default)
+    )
+
+    def text(*keys):
+        parts = []
+        for key in keys:
+            value = getter(key)
+            value = "" if value is None else str(value).strip()
+            if value.lower() in {"nan", "none", "<na>"}:
+                value = ""
+            parts.append(value.lower())
+        return parts
+
+    cost, cost_category, tuition = text("cost", "cost_category", "tuition_cost")
+    paid_status, stipend = text("paid_status", "stipend")
+    aid = " ".join(text("financial_aid", "financial_aid_status"))
+    cost_text = " ".join(part for part in (cost, cost_category, tuition) if part)
+
+    aid_available = (
+        any(marker in aid for marker in _MONEY_AID_MARKERS)
+        and not aid.startswith("not needed")
+        and "no aid" not in aid
+    )
+
+    base_bucket = normalize_opportunity_cost_bucket(opportunity)
+    charges_tuition = base_bucket == "paid" or any(
+        marker in cost_text for marker in _MONEY_FEE_MARKERS
+    )
+
+    def pays(value):
+        if not value or value.startswith(_MONEY_NO_PAY_PREFIXES):
+            return False
+        if any(word in value for word in ("tuition", "fee", "award", "prize")):
+            return False
+        return (
+            value.startswith("paid")
+            or bool(re.match(r"\$\s*\d", value))
+            or "stipend upon" in value
+            or "/hour" in value
+            or "hourly" in value
+        )
+
+    if not charges_tuition and (pays(paid_status) or pays(stipend)):
+        return "stipend", False
+
+    if any(marker in cost_text for marker in _MONEY_CONDITIONAL_MARKERS):
+        return "costs", True
+
+    if base_bucket == "free":
+        return "free", False
+
+    if charges_tuition:
+        return "costs", aid_available
+
+    return "unknown", False
+
+
+def opportunity_money_label(opportunity):
+    bucket, _ = opportunity_money_info(opportunity)
+    return OPPORTUNITY_MONEY_LABELS[bucket]
+
+
+def opportunity_money_chip_html(opportunity):
+    """Small colored label: Free, Pays a stipend, or Costs money."""
+
+    bucket, aid_available = opportunity_money_info(opportunity)
+    label = OPPORTUNITY_MONEY_LABELS[bucket]
+    aid_html = (
+        '<span class="sp-money-aid">Financial aid available</span>'
+        if bucket == "costs" and aid_available
+        else ""
+    )
+    return (
+        '<div class="sp-money-row">'
+        f'<span class="sp-money-chip sp-money-{bucket}">'
+        f"{html_module.escape(label)}</span>"
+        f"{aid_html}"
+        "</div>"
+    )
+
+
 def normalize_opportunity_format_buckets(format_value):
     """Return a set of {'virtual','in person','hybrid'}; empty means unknown."""
 
@@ -29559,11 +29766,15 @@ def opportunity_matches_cost_filter(opportunity, selected_cost):
     selected = str(selected_cost or "All").strip()
     if selected in {"", "All"}:
         return True
-    bucket = normalize_opportunity_cost_bucket(opportunity)
+    bucket, _ = opportunity_money_info(opportunity)
     if selected == "Free":
         return bucket == "free"
-    if selected == "Paid":
-        return bucket == "paid"
+    if selected == "Pays a stipend":
+        return bucket == "stipend"
+    if selected == "Free or pays a stipend":
+        return bucket in {"free", "stipend"}
+    if selected in {"Costs money", "Paid"}:
+        return bucket == "costs"
     return True
 
 
@@ -39863,14 +40074,21 @@ elif page == "Opportunities":
                         ),
                     )
 
+                    if (
+                        st.session_state.get("opportunity_filter_cost")
+                        not in OPPORTUNITY_COST_FILTER_OPTIONS
+                    ):
+                        st.session_state["opportunity_filter_cost"] = "All"
+
                     cost_filter = st.selectbox(
                         "Cost",
-                        ["All", "Free", "Paid"],
+                        OPPORTUNITY_COST_FILTER_OPTIONS,
                         key="opportunity_filter_cost",
                         help=(
-                            "Free matches catalog values such as Free, $0, or no cost. "
-                            "Paid matches listed tuition or fees. Unknown costs are excluded "
-                            "from Free and Paid."
+                            "Free: no cost to attend. Pays a stipend: you get paid "
+                            "to take part. Costs money: tuition or fees, though many "
+                            "of these offer financial aid. Programs that do not list "
+                            "a cost only show under All."
                         ),
                     )
 
@@ -44215,11 +44433,15 @@ html body .stApp [data-testid="stMain"]:has(.my-applications-page) [class*="st-k
             program_cycle = "Not listed"
             badge_label = "FUTURE CYCLE"
             badge_class = "sp-deadline-badge-future"
+            money_html = ""
 
             if not opportunity_match.empty:
 
                 opportunity_data = (
                     opportunity_match.iloc[0]
+                )
+                money_html = opportunity_money_chip_html(
+                    opportunity_data
                 )
 
                 organization_name = opportunity_text(
@@ -44280,7 +44502,8 @@ html body .stApp [data-testid="stMain"]:has(.my-applications-page) [class*="st-k
                         opportunity_deadline,
                         program_cycle,
                         badge_label,
-                        badge_class
+                        badge_class,
+                        money_html
                     )
                 )
 
