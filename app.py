@@ -16442,6 +16442,45 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
 
     /* ============================================================
+       COLLEGE_CARD_FIXES_V1
+       ============================================================ */
+
+    /* No lift or shadow on hover, for college suggestion cards only */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_match_card_"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_match_card_"]:hover,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-college-card,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-college-card:hover {
+        transform: none !important;
+        transition: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-college-card,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-college-card:hover {
+        box-shadow: none !important;
+    }
+
+    /* "Matching fields & full explanation" sits on its own row */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-card-more {
+        margin: 0.4rem 0 0 0 !important;
+        padding: 0.85rem 0 0 0 !important;
+        border: 0 !important;
+        border-top: 1px solid #D5E6E3 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-card-more > summary,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-card-more > summary *,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-card-more > summary::marker,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-card-more > summary::before {
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+        opacity: 1 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-college_match_card_"] .sp-card-more > summary {
+        font-weight: 700 !important;
+        cursor: pointer;
+    }
+
+    /* ============================================================
        PROFILE_PAGE_FIXES_V1
        ============================================================ */
 
