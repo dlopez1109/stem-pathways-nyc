@@ -17152,6 +17152,100 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     /* ============================================================
+       PROFILE_PRIVACY_DELETE_V1: clean cards instead of thick navy boxes
+       ============================================================ */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpander"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_delete_box [data-testid="stExpander"] {
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpander"] details,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_delete_box [data-testid="stExpander"] details {
+        border: 1px solid #D5E6E3 !important;
+        border-radius: 14px !important;
+        background: #FFFFFF !important;
+        box-shadow: none !important;
+        overflow: hidden;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpander"] summary,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_delete_box [data-testid="stExpander"] summary {
+        padding: 0.95rem 1.2rem !important;
+        border: 0 !important;
+        background: #FFFFFF !important;
+        transition: background-color 0.15s ease;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpander"] summary:hover,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpander"] details[open] > summary {
+        background: #F4FAF9 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpander"] details[open] > summary,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_delete_box [data-testid="stExpander"] details[open] > summary {
+        border-bottom: 1px solid #E4EEEC !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpander"] summary p,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_delete_box [data-testid="stExpander"] summary p {
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpander"] summary svg {
+        color: #0E7C6F !important;
+        fill: #0E7C6F !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpanderDetails"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_delete_box [data-testid="stExpanderDetails"] {
+        padding: 1rem 1.3rem 1.2rem !important;
+        background: #FFFFFF !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpanderDetails"] p,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpanderDetails"] li {
+        font-size: 0.95rem !important;
+        line-height: 1.6 !important;
+        color: #3B4A48 !important;
+        -webkit-text-fill-color: #3B4A48 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpanderDetails"] strong {
+        display: inline-block;
+        margin-top: 0.35rem;
+        font-size: 0.8rem !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpanderDetails"] ul {
+        margin: 0.3rem 0 0.6rem 0 !important;
+        padding-left: 1.2rem !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpanderDetails"] li {
+        margin: 0.25rem 0 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_privacy_box [data-testid="stExpanderDetails"] li::marker {
+        color: #0E7C6F;
+    }
+
+    /* Delete: same card, quiet red so it reads as a careful action */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_delete_box {
+        margin-top: 0.6rem !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_delete_box [data-testid="stExpander"] details {
+        border-color: #F1CFCB !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_delete_box [data-testid="stExpander"] summary:hover,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_delete_box [data-testid="stExpander"] details[open] > summary {
+        background: #FDF4F2 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_delete_box [data-testid="stExpander"] summary p,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .st-key-profile_delete_box [data-testid="stExpander"] summary svg {
+        color: #B42318 !important;
+        -webkit-text-fill-color: #B42318 !important;
+        fill: #B42318 !important;
+    }
+
+    /* ============================================================
        HIDE_MAIN_MENU_V1: hide Streamlit's three-dot menu
        ============================================================ */
     html body .stApp [data-testid="stMainMenu"],
@@ -49842,66 +49936,68 @@ html body .stApp [data-testid="stMain"] [class*="st-key-profile_regenerate_recom
 
     st.divider()
 
-    with st.expander("Your information and privacy"):
-        st.markdown(
-            """
-            **What is collected**
+    with st.container(key="profile_privacy_box"):
+        with st.expander("🔒  Your information and privacy"):
+            st.markdown(
+                """
+                **What is collected**
 
-            - Your Supabase account ID, email address, sign-in provider, and basic
-              session information needed to keep you securely signed in.
-            - The profile answers you provide, such as your name, age, grade,
-              borough, STEM interests, experience, goals, and preferences.
-            - Opportunities and colleges you save, application notes/statuses,
-              and feedback you choose to submit.
+                - Your Supabase account ID, email address, sign-in provider, and basic
+                  session information needed to keep you securely signed in.
+                - The profile answers you provide, such as your name, age, grade,
+                  borough, STEM interests, experience, goals, and preferences.
+                - Opportunities and colleges you save, application notes/statuses,
+                  and feedback you choose to submit.
 
-            **Why it is collected**
+                **Why it is collected**
 
-            This information keeps your work attached to your account and helps
-            personalize majors, careers, colleges, projects, and opportunities.
-            Administrator access is limited to operating and improving STEM
-            Pathways NYC. Passwords and Google credentials are not stored by this
-            app, and account ownership is based on your private Auth UUID—not your
-            email address.
+                This information keeps your work attached to your account and helps
+                personalize majors, careers, colleges, projects, and opportunities.
+                Administrator access is limited to operating and improving STEM
+                Pathways NYC. Passwords and Google credentials are not stored by this
+                app, and account ownership is based on your private Auth UUID—not your
+                email address.
 
-            Deleting your account permanently removes the Auth account and its
-            profile, saved opportunities, favorite colleges, feedback, approved
-            legacy identity links, and active login sessions. This cannot be undone.
-            """
-        )
+                Deleting your account permanently removes the Auth account and its
+                profile, saved opportunities, favorite colleges, feedback, approved
+                legacy identity links, and active login sessions. This cannot be undone.
+                """
+            )
 
-    with st.expander("Delete my account and saved data"):
-        st.warning(
-            "This permanently deletes your account and saved student data. "
-            "It cannot be undone."
-        )
-        delete_confirmation = st.text_input(
-            'Type DELETE to confirm',
-            key="delete_account_confirmation",
-            autocomplete="off",
-        )
-        delete_acknowledged = st.checkbox(
-            "I understand that my account and saved data will be permanently deleted.",
-            key="delete_account_acknowledged",
-        )
-        delete_ready = (
-            delete_confirmation.strip() == "DELETE"
-            and delete_acknowledged
-        )
-        if st.button(
-            "Permanently Delete My Account",
-            key="delete_student_account_button",
-            type="primary",
-            disabled=not delete_ready,
-        ):
-            with st.spinner("Deleting your account and saved data…"):
-                deleted = delete_current_student_account(user_sub)
-            if deleted:
-                finish_deleted_student_session()
-            else:
-                st.error(
-                    "Your account was not deleted. Please try again later or "
-                    "contact the site administrator."
-                )
+    with st.container(key="profile_delete_box"):
+        with st.expander("Delete my account and saved data"):
+            st.warning(
+                "This permanently deletes your account and saved student data. "
+                "It cannot be undone."
+            )
+            delete_confirmation = st.text_input(
+                'Type DELETE to confirm',
+                key="delete_account_confirmation",
+                autocomplete="off",
+            )
+            delete_acknowledged = st.checkbox(
+                "I understand that my account and saved data will be permanently deleted.",
+                key="delete_account_acknowledged",
+            )
+            delete_ready = (
+                delete_confirmation.strip() == "DELETE"
+                and delete_acknowledged
+            )
+            if st.button(
+                "Permanently Delete My Account",
+                key="delete_student_account_button",
+                type="primary",
+                disabled=not delete_ready,
+            ):
+                with st.spinner("Deleting your account and saved data…"):
+                    deleted = delete_current_student_account(user_sub)
+                if deleted:
+                    finish_deleted_student_session()
+                else:
+                    st.error(
+                        "Your account was not deleted. Please try again later or "
+                        "contact the site administrator."
+                    )
 
 
 else:
