@@ -17102,6 +17102,56 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     /* ============================================================
+       PROFILE_ACTIONS_ROW_V2: three equal buttons, aligned with the
+       profile cards above, never overlapping
+       ============================================================ */
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .st-key-profile_actions {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 1.25rem 0 0 0 !important;
+        padding: 0 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .st-key-profile_actions [data-testid="stHorizontalBlock"] {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+        width: 100% !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .st-key-profile_actions [data-testid="stHorizontalBlock"] > div,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .st-key-profile_actions [data-testid="stColumn"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .st-key-profile_actions [data-testid="stColumn"] > div,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .st-key-profile_actions [data-testid="stColumn"] [data-testid="stVerticalBlock"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .st-key-profile_actions [data-testid="stElementContainer"],
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .st-key-profile_actions [data-testid="stElementContainer"]:has(.stButton),
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .st-key-profile_actions .stButton,
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .st-key-profile_actions [data-testid="stButton"] {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        flex: 1 1 auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .st-key-profile_actions .stButton > button {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 52px !important;
+        min-height: 52px !important;
+        padding: 0 12px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    @media (max-width: 720px) {
+        html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-my-profile-page) .st-key-profile_actions [data-testid="stHorizontalBlock"] {
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 10px !important;
+        }
+    }
+
+    /* ============================================================
        HIDE_MAIN_MENU_V1: hide Streamlit's three-dot menu
        ============================================================ */
     html body .stApp [data-testid="stMainMenu"],
