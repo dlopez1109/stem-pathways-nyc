@@ -402,6 +402,13 @@ def log_memory_check(location):
 
 log_memory_check("app_startup")
 
+try:
+    from memory_tuning import release_free_memory
+
+    release_free_memory()
+except Exception:
+    pass
+
 
 @contextmanager
 def measure_slow_action(action):

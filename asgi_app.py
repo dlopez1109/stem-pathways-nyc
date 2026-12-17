@@ -22,6 +22,7 @@ from starlette.responses import RedirectResponse
 from starlette.routing import Route
 
 import auth_persist
+import memory_tuning  # noqa: F401 - caps memory pools before sessions start
 
 # app.py only redirects through /auth/* when this process actually mounted them.
 os.environ["SP_AUTH_COOKIE_ROUTES"] = "1"
