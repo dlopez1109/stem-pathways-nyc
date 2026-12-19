@@ -123,6 +123,12 @@ STRINGS = {
         "bn": "এই সংখ্যাগুলো এই সাইটের সুযোগ, কলেজ ও ক্যারিয়ারের বর্তমান তথ্য থেকে আসে এবং তালিকা বদলালে বদলায়।",
         "ht": "Chif sa yo soti nan done opòtinite, kolèj, ak karyè ki nan sit la kounye a, epi yo chanje lè lis yo chanje.",
     },
+    "A few of the programs you can find here": {
+        "es": "Algunos de los programas que puedes encontrar aquí",
+        "zh-CN": "你可以在这里找到的部分项目",
+        "bn": "এখানে তুমি যে প্রোগ্রামগুলো খুঁজে পাবে তার কয়েকটি",
+        "ht": "Kèk nan pwogram ou ka jwenn isit la",
+    },
     "Everything you need to explore STEM with confidence": {
         "es": "Todo lo que necesitas para explorar STEM con confianza",
         "zh-CN": "自信探索 STEM 所需的一切",

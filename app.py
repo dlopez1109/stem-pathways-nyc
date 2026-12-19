@@ -478,8 +478,81 @@ st.set_page_config(
 # BRAND STYLING (consolidated)
 # ============================================================
 
-st.markdown(
+import hashlib
+
+
+@lru_cache(maxsize=2)
+def _global_css_script(css_html):
+    """Minify the site stylesheet once and wrap it in a script that installs it.
+
+    The stylesheet is about 800 KB. Sending it with every click made each page
+    update slow, so it is now sent once per visit and kept in the page.
     """
+
+    css = re.sub(r"</?style[^>]*>", "", css_html)
+    css = re.sub(r"/\*[\s\S]*?\*/", "", css)
+    css = re.sub(r"\s+", " ", css).strip()
+    version = hashlib.sha1(css.encode("utf-8")).hexdigest()[:12]
+    payload = json.dumps(css).replace("</", "<\\/")
+    script = (
+        "<script>(function(){"
+        "var v='" + version + "';"
+        "var el=document.getElementById('sp-global-css');"
+        "if(el&&el.getAttribute('data-v')===v){return;}"
+        "if(!el){el=document.createElement('style');el.id='sp-global-css';"
+        "var root=document.getElementById('root');"
+        "if(root&&root.parentNode===document.body){document.body.insertBefore(el,root);}"
+        "else{document.head.appendChild(el);}}"
+        "el.setAttribute('data-v',v);"
+        "el.textContent=" + payload + ";"
+        "})();</script>"
+    )
+    return version, script
+
+
+LANDING_MARQUEE_PROGRAMS = (
+    "Simons Summer Research",
+    "Garcia Research Program",
+    "MIT THINK",
+    "Regeneron Science Talent Search",
+    "Columbia SHAPE",
+    "Cooper Union Summer STEM",
+    "MSK Summer Student Program",
+    "Rockefeller Summer Science",
+    "NYU GSTEM",
+    "Girls Who Code",
+    "Google Code Next",
+    "SEO Scholars",
+    "QuestBridge College Prep",
+    "NASA Internships",
+    "MITES",
+    "Research Science Institute",
+    "PROMYS",
+    "Science Olympiad",
+    "Thrive Scholars",
+    "LEDA Scholars",
+)
+
+
+def render_global_css(css_html):
+    """Send the full stylesheet on the first run of a visit, then a tiny stub.
+
+    The stub keeps the element in the same place so the page does not
+    re-render. As a safety net the full stylesheet is re-sent every 40 runs.
+    """
+
+    version, script = _global_css_script(css_html)
+    runs = int(st.session_state.get("_sp_global_css_runs", 0) or 0)
+    already_sent = st.session_state.get("_sp_global_css_version") == version
+    if already_sent and runs % 40 != 0:
+        st.html("<script>/* sp-global-css */</script>", unsafe_allow_javascript=True)
+    else:
+        st.html(script, unsafe_allow_javascript=True)
+        st.session_state["_sp_global_css_version"] = version
+    st.session_state["_sp_global_css_runs"] = runs + 1
+
+
+SP_GLOBAL_CSS = """
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
 
@@ -17787,10 +17860,148 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         html body .stApp [data-testid="stMain"] * { transition: none !important; }
     }
 
+
+    /* ============================================================
+       MODERN_UI_V2: motion and polish
+       ============================================================ */
+    @keyframes spFadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes spAurora {
+        0%   { transform: translate3d(0, 0, 0) scale(1); }
+        50%  { transform: translate3d(-6%, 4%, 0) scale(1.08); }
+        100% { transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes spShimmer { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+    @keyframes spMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes spPulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.20); } 50% { box-shadow: 0 0 0 8px rgba(20, 184, 166, 0.05); } }
+
+    html body .stApp [data-testid="stMain"] .sp-landing-hero { overflow: hidden !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-hero::after {
+        content: "" !important;
+        position: absolute !important;
+        top: -180px !important; right: -160px !important;
+        width: 620px !important; height: 620px !important;
+        border-radius: 50% !important;
+        background:
+            radial-gradient(circle at 30% 30%, rgba(45, 212, 191, 0.32), transparent 60%),
+            radial-gradient(circle at 70% 70%, rgba(14, 165, 183, 0.22), transparent 62%) !important;
+        filter: blur(40px) !important;
+        animation: spAurora 18s ease-in-out infinite !important;
+        pointer-events: none !important;
+        z-index: 0 !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-kicker::before { animation: spPulse 2.4s ease-in-out infinite !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-gradient-text {
+        background: linear-gradient(90deg, #0E7C6F, #14B8A6, #0EA5B7, #14B8A6, #0E7C6F) !important;
+        background-size: 200% 100% !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        animation: spShimmer 7s linear infinite !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-kicker,
+    html body .stApp [data-testid="stMain"] .sp-landing-hero-copy [data-testid="stHeadingWithActionElements"],
+    html body .stApp [data-testid="stMain"] .sp-landing-gradient-line,
+    html body .stApp [data-testid="stMain"] .sp-landing-desc,
+    html body .stApp [data-testid="stMain"] .sp-landing-cta-row,
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-item {
+        animation: spFadeUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-hero-copy [data-testid="stHeadingWithActionElements"] { animation-delay: 0.06s !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-gradient-line { animation-delay: 0.14s !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-desc { animation-delay: 0.2s !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-cta-row { animation-delay: 0.26s !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-item:nth-child(1) { animation-delay: 0.34s !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-item:nth-child(2) { animation-delay: 0.40s !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-item:nth-child(3) { animation-delay: 0.46s !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-item:nth-child(4) { animation-delay: 0.52s !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-item {
+        transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-item:hover {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 16px 36px rgba(14, 124, 111, 0.12) !important;
+    }
+
+    /* Scrolling strip of real programs */
+    html body .stApp [data-testid="stMain"] .sp-landing-marquee { margin: 44px auto 0 !important; max-width: 980px !important; text-align: center !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-marquee-label {
+        margin: 0 0 14px !important;
+        font-size: 0.74rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.12em !important;
+        text-transform: uppercase !important;
+        color: #7A8C88 !important;
+        -webkit-text-fill-color: #7A8C88 !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-marquee-window {
+        overflow: hidden !important;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) !important;
+        mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-marquee-track {
+        display: flex !important;
+        gap: 10px !important;
+        width: max-content !important;
+        padding: 4px 0 !important;
+        animation: spMarquee 60s linear infinite !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-marquee-window:hover .sp-landing-marquee-track { animation-play-state: paused !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-marquee-item {
+        flex: 0 0 auto !important;
+        padding: 9px 16px !important;
+        border-radius: 999px !important;
+        background: rgba(255, 255, 255, 0.85) !important;
+        border: 1px solid #E1ECE9 !important;
+        color: #24403B !important;
+        -webkit-text-fill-color: #24403B !important;
+        font-size: 0.88rem !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+        box-shadow: 0 2px 8px rgba(11, 31, 28, 0.04) !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-marquee-item::before {
+        content: "" !important;
+        display: inline-block !important;
+        width: 6px !important; height: 6px !important;
+        margin-right: 9px !important;
+        border-radius: 50% !important;
+        background: #14B8A6 !important;
+        vertical-align: 2px !important;
+    }
+
+    /* Feature cards: gradient border on hover */
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:hover {
+        border: 1px solid transparent !important;
+        background:
+            linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+            linear-gradient(135deg, #2DD4BF, #0E7C6F 60%, #0EA5B7) border-box !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature-icon { transition: transform 0.25s ease !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:hover .sp-landing-feature-icon { transform: rotate(-6deg) scale(1.06) !important; }
+
+    /* Thin teal scrollbars everywhere */
+    html { scrollbar-width: thin; scrollbar-color: rgba(14, 124, 111, 0.35) transparent; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: rgba(14, 124, 111, 0.30); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(14, 124, 111, 0.50); border: 3px solid transparent; background-clip: content-box; }
+
+    @media (prefers-reduced-motion: reduce) {
+        html body .stApp [data-testid="stMain"] .sp-landing-hero::after,
+        html body .stApp [data-testid="stMain"] .sp-landing-gradient-text,
+        html body .stApp [data-testid="stMain"] .sp-landing-kicker::before,
+        html body .stApp [data-testid="stMain"] .sp-landing-marquee-track,
+        html body .stApp [data-testid="stMain"] .sp-landing-kicker,
+        html body .stApp [data-testid="stMain"] .sp-landing-hero-copy [data-testid="stHeadingWithActionElements"],
+        html body .stApp [data-testid="stMain"] .sp-landing-gradient-line,
+        html body .stApp [data-testid="stMain"] .sp-landing-desc,
+        html body .stApp [data-testid="stMain"] .sp-landing-cta-row,
+        html body .stApp [data-testid="stMain"] .sp-landing-evidence-item { animation: none !important; }
+        html body .stApp [data-testid="stMain"] .sp-landing-marquee-window { overflow-x: auto !important; }
+    }
+
     </style>
-    """,
-    unsafe_allow_html=True
-)
+    """
+
+render_global_css(SP_GLOBAL_CSS)
 
 # Final accessibility layer. It is intentionally loaded after the legacy theme
 # rules so keyboard focus and button contrast cannot be accidentally removed by
@@ -37223,6 +37434,10 @@ if not app_user:
     landing_major_value = "100+"
 
     landing_opp_value_safe = html_module.escape(landing_opp_value)
+    landing_marquee_html = "".join(
+        f'<span class="sp-landing-marquee-item">{html_module.escape(name)}</span>'
+        for name in LANDING_MARQUEE_PROGRAMS
+    )
     landing_career_value_safe = html_module.escape(landing_career_value)
     landing_college_value_safe = html_module.escape(landing_college_value)
     landing_major_value_safe = html_module.escape(landing_major_value)
@@ -37294,6 +37509,12 @@ if not app_user:
                 </div>
               </div>
               <p class="sp-landing-evidence-note">{TH('Counts come from the live opportunity, college, and career data in this app and update as listings change.')}</p>
+              <div class="sp-landing-marquee" aria-label="{TH('A few of the programs you can find here')}">
+                <p class="sp-landing-marquee-label">{TH('A few of the programs you can find here')}</p>
+                <div class="sp-landing-marquee-window" translate="no">
+                  <div class="sp-landing-marquee-track" aria-hidden="true">{landing_marquee_html}{landing_marquee_html}</div>
+                </div>
+              </div>
             </div>
           </section>
 
