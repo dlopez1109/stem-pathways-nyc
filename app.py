@@ -19322,6 +19322,262 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-card { padding: 20px 18px !important; }
     }
 
+
+    /* ============================================================
+       CARDS_V2: cleaner program cards; LANDING_BENTO_V1
+       ============================================================ */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-best-match-card h3 {
+        font-size: 1.3rem !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.02em !important;
+        line-height: 1.25 !important;
+        margin: 10px 0 2px !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-best-match-card .sp-deadline-badge {
+        padding: 4px 11px !important;
+        font-size: 0.74rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.02em !important;
+        border-radius: 999px !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-why {
+        margin: 14px 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-rec-score-factors, .sp-rec-score-unverified) {
+        padding: 14px 16px !important;
+        border-radius: 16px !important;
+        background: #F6FBF9 !important;
+        border: 1px solid #DCEBE7 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-score-unverified { margin-top: 10px !important; background: #FFFBF2 !important; border-color: #F3E3BF !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-why-label {
+        margin: 0 0 8px !important;
+        font-size: 0.7rem !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.1em !important;
+        text-transform: uppercase !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-score-unverified .sp-rec-why-label { color: #9A6B12 !important; -webkit-text-fill-color: #9A6B12 !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-why-list {
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: grid !important;
+        gap: 6px !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-why-list li {
+        position: relative !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        margin: 0 !important;
+        padding: 0 0 0 26px !important;
+        font-size: 0.9rem !important;
+        line-height: 1.4 !important;
+        color: #24403B !important;
+        -webkit-text-fill-color: #24403B !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-why-list li::before {
+        content: "" !important;
+        position: absolute !important;
+        left: 0 !important;
+        top: 50% !important;
+        width: 18px !important;
+        height: 18px !important;
+        margin-top: -9px !important;
+        border-radius: 50% !important;
+        background: #D7F2EB !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-why-list li::after {
+        content: "" !important;
+        position: absolute !important;
+        left: 3px !important;
+        top: 50% !important;
+        width: 12px !important;
+        height: 12px !important;
+        margin-top: -6px !important;
+        background-color: #0E7C6F !important;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat !important;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-score-unverified .sp-rec-why-list li::before { background: #FBEBC8 !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-score-unverified .sp-rec-why-list li::after { background-color: #B7791F !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-factor-pts {
+        flex: 0 0 auto !important;
+        padding: 2px 9px !important;
+        border-radius: 999px !important;
+        font-size: 0.76rem !important;
+        font-weight: 800 !important;
+        font-variant-numeric: tabular-nums !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-factor-plus { background: #DDF5EF !important; color: #0A5F55 !important; -webkit-text-fill-color: #0A5F55 !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-factor-minus { background: #FDE8E4 !important; color: #A33A22 !important; -webkit-text-fill-color: #A33A22 !important; }
+
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        margin: 12px 0 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat {
+        position: relative !important;
+        padding: 12px 14px 12px 14px !important;
+        border-radius: 14px !important;
+        background: #FFFFFF !important;
+        border: 1px solid #E4EEEB !important;
+        box-shadow: none !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat-label {
+        display: flex !important;
+        align-items: center !important;
+        gap: 7px !important;
+        margin-bottom: 4px !important;
+        font-size: 0.7rem !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.09em !important;
+        text-transform: uppercase !important;
+        color: #6B7D79 !important;
+        -webkit-text-fill-color: #6B7D79 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat-label::before {
+        content: "" !important;
+        flex: 0 0 16px !important;
+        width: 16px !important;
+        height: 16px !important;
+        background-color: #0E7C6F !important;
+        -webkit-mask: var(--sp-fact-icon) center / 16px 16px no-repeat !important;
+        mask: var(--sp-fact-icon) center / 16px 16px no-repeat !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat:nth-child(1) { --sp-fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='8' r='4'/%3E%3Cpath d='M3 21c1-3.6 3.8-5.5 7-5.5 1.3 0 2.5.3 3.5.8'/%3E%3Cpath d='M15.5 18.5l2 2 4-4'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat:nth-child(2) { --sp-fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z'/%3E%3Cpath d='M7.5 7.5h.01'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat:nth-child(3) { --sp-fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M8 3v4M16 3v4M3 10h18'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat-value {
+        font-size: 0.9rem !important;
+        font-weight: 650 !important;
+        line-height: 1.4 !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-card-more > summary {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        list-style: none !important;
+        padding: 6px 12px !important;
+        border-radius: 999px !important;
+        background: #F0F7F5 !important;
+        border: 1px solid #DCEBE7 !important;
+        font-size: 0.84rem !important;
+        font-weight: 700 !important;
+        color: #0A5F55 !important;
+        -webkit-text-fill-color: #0A5F55 !important;
+        cursor: pointer !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-card-more > summary::-webkit-details-marker { display: none !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-card-more > summary::before {
+        content: "" !important;
+        width: 12px !important;
+        height: 12px !important;
+        background-color: #0A5F55 !important;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 12px 12px no-repeat !important;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 12px 12px no-repeat !important;
+        transition: transform 0.18s ease !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-card-more[open] > summary::before { transform: rotate(90deg) !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-deadline-fields .sp-deadline-pill {
+        padding: 3px 10px !important;
+        border-radius: 999px !important;
+        background: #F4F8F7 !important;
+        border: 1px solid #E1ECE9 !important;
+        font-size: 0.76rem !important;
+        font-weight: 600 !important;
+        color: #52645F !important;
+        -webkit-text-fill-color: #52645F !important;
+    }
+    @media (max-width: 720px) {
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary { grid-template-columns: 1fr !important; }
+    }
+
+    /* Landing: bento layout for the six feature cards */
+    html body .stApp [data-testid="stMain"] .sp-landing-features {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1),
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(6) { grid-column: span 2 !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1) {
+        position: relative !important;
+        overflow: hidden !important;
+        border: 0 !important;
+        background:
+            radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px) 0 0 / 18px 18px,
+            linear-gradient(135deg, #0E7C6F 0%, #14B8A6 100%) !important;
+        box-shadow: 0 18px 40px rgba(14, 124, 111, 0.28) !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1) .sp-landing-feature-icon {
+        background: #FFFFFF !important;
+        box-shadow: 0 10px 24px rgba(6, 48, 43, 0.25) !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1) .sp-landing-feature-icon svg { stroke: #0E7C6F !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1) h3,
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1) h3 span,
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1) p {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1) h3,
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1) h3 span { font-size: 1.45rem !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1) p { opacity: 0.92 !important; font-size: 1.02rem !important; max-width: 440px !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1):hover {
+        background:
+            radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px) 0 0 / 18px 18px,
+            linear-gradient(135deg, #0E7C6F 0%, #14B8A6 100%) !important;
+        border: 0 !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(6) {
+        background: linear-gradient(135deg, #ECF8F5 0%, #FFFFFF 70%) !important;
+    }
+    @media (max-width: 900px) {
+        html body .stApp [data-testid="stMain"] .sp-landing-features { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
+    @media (max-width: 560px) {
+        html body .stApp [data-testid="stMain"] .sp-landing-features { grid-template-columns: 1fr !important; }
+        html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1),
+        html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(6) { grid-column: auto !important; }
+    }
+
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1)::after,
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(6)::after {
+        content: "" !important;
+        position: absolute !important;
+        right: -18px !important;
+        bottom: -26px !important;
+        width: 190px !important;
+        height: 190px !important;
+        pointer-events: none !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(1)::after {
+        background-color: rgba(255, 255, 255, 0.16) !important;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat !important;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(6) { position: relative !important; overflow: hidden !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:nth-child(6)::after {
+        background-color: rgba(14, 124, 111, 0.08) !important;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='2.5'/%3E%3Cpath d='M9 3v2h6V3'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E") center / contain no-repeat !important;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='2.5'/%3E%3Cpath d='M9 3v2h6V3'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    }
+
     </style>
     """
 
@@ -27552,8 +27808,23 @@ def opportunity_recommendation_card_html(
 
     transparency_parts = []
     if factors:
+
+        def factor_item_html(item):
+            # "Grade 11 matches listed eligibility (+20)" -> text + points chip
+            found = re.match(r"^(.*?)\s*\(([+-]\s*\d+)\)\s*$", item)
+            if not found:
+                return f"<li>{html_module.escape(item)}</li>"
+            points = found.group(2).replace(" ", "")
+            tone = "sp-factor-minus" if points.startswith("-") else "sp-factor-plus"
+            return (
+                f'<li class="sp-factor">'
+                f'<span class="sp-factor-text">{html_module.escape(found.group(1))}</span>'
+                f'<span class="sp-factor-pts {tone}">{html_module.escape(points)}</span>'
+                "</li>"
+            )
+
         factor_items = "".join(
-            f"<li>{html_module.escape(item)}</li>"
+            factor_item_html(item)
             for item in factors
         )
         transparency_parts.append(
