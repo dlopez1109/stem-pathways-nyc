@@ -14,7 +14,7 @@ def require(fragment, message):
 
 require("selected = strong[:3] if strong else ranked[:3]", "results are not capped at three")
 require("for match_field, _match_score in top_matches[:3]:", "careers do not cover each displayed match")
-require("if len(match_careers) >= 2:", "career samples are not capped per major")
+require("if len(match_careers) >= 3:", "career samples are not capped per major")
 require("seen_careers = set()", "career cards are not deduplicated")
 
 if "strong[:5]" in SOURCE or "top_matches[3:5]" in SOURCE:

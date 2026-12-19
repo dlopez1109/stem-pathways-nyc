@@ -23454,6 +23454,178 @@ careers = load_local_csv_dataset(
 log_memory_check("after_data_catalogs")
 
 
+# Higher-paying careers added to each section of My STEM Pathway.
+CAREER_DATABASE_ADDITIONS = {'Medicine / Health Science': ['Surgeon',
+                               'Anesthesiologist',
+                               'Physician Assistant',
+                               'Nurse Practitioner',
+                               'Dentist'],
+ 'Medicine / Health': ['Surgeon',
+                       'Anesthesiologist',
+                       'Physician Assistant',
+                       'Nurse Practitioner',
+                       'Dentist'],
+ 'Medicine / Pre-Med': ['Surgeon',
+                        'Anesthesiologist',
+                        'Neurologist',
+                        'Physician Assistant',
+                        'Dentist'],
+ 'Health Science': ['Physician Assistant',
+                    'Nurse Practitioner',
+                    'Registered Nurse',
+                    'Hospital Administrator',
+                    'Doctor / Physician'],
+ 'Public Health': ['Hospital Administrator', 'Doctor / Physician', 'Nurse Practitioner'],
+ 'Neuroscience': ['Neurologist', 'Doctor / Physician', 'Research Lab Director'],
+ 'Cancer Research': ['Oncologist', 'Research Lab Director'],
+ 'Biology': ['Doctor / Physician', 'Dentist', 'Research Lab Director', 'Physician Assistant'],
+ 'Biomedical Science': ['Doctor / Physician', 'Research Lab Director', 'Physician Assistant'],
+ 'Biotechnology': ['Research Lab Director', 'Patent Attorney'],
+ 'Biochemistry': ['Research Lab Director', 'Patent Attorney', 'Dentist'],
+ 'Molecular Biology': ['Research Lab Director', 'Doctor / Physician'],
+ 'Genetics / Genomics': ['Research Lab Director', 'Oncologist'],
+ 'Pharmacy / Pharmaceutical Science': ['Research Lab Director'],
+ 'Bioinformatics / Computational Biology': ['Computer Research Scientist', 'Research Lab Director'],
+ 'Food Science': ['Research Lab Director'],
+ 'Engineering': ['Engineering Manager', 'Sales Engineer', 'Patent Attorney'],
+ 'General Engineering / Undecided Engineering': ['Engineering Manager', 'Sales Engineer'],
+ 'Mechanical Engineering': ['Engineering Manager', 'Sales Engineer'],
+ 'Electrical Engineering': ['Engineering Manager', 'Sales Engineer', 'Patent Attorney'],
+ 'Computer Engineering': ['Engineering Manager', 'Sales Engineer'],
+ 'Civil Engineering': ['Engineering Manager'],
+ 'Structural Engineering': ['Engineering Manager'],
+ 'Construction Engineering': ['Engineering Manager'],
+ 'Industrial Engineering': ['Engineering Manager', 'Operations Director', 'Logistics Director'],
+ 'Systems Engineering': ['Engineering Manager', 'Technology Director (IT / Engineering Manager)'],
+ 'Chemical Engineering': ['Petroleum Engineer', 'Engineering Manager', 'Patent Attorney'],
+ 'Environmental Engineering': ['Engineering Manager', 'Environmental Research Director'],
+ 'Aerospace Engineering': ['Airline Pilot', 'Air Traffic Controller', 'Engineering Manager'],
+ 'Space Science': ['Airline Pilot', 'Engineering Manager'],
+ 'Biomedical Engineering': ['Engineering Manager', 'Research Lab Director', 'Sales Engineer'],
+ 'Bioengineering': ['Engineering Manager', 'Research Lab Director'],
+ 'Materials Science / Engineering': ['Engineering Manager', 'Patent Attorney'],
+ 'Materials Science': ['Engineering Manager', 'Patent Attorney'],
+ 'Nuclear Engineering': ['Engineering Manager'],
+ 'Robotics': ['Engineering Manager', 'Computer Research Scientist'],
+ 'Mechatronics': ['Engineering Manager'],
+ 'Engineering Physics': ['Engineering Manager', 'Patent Attorney'],
+ 'Architectural Engineering': ['Engineering Manager', 'Architecture Firm Principal'],
+ 'Computer Science': ['Technology Director (IT / Engineering Manager)',
+                      'Computer Research Scientist'],
+ 'Software Engineering': ['Technology Director (IT / Engineering Manager)',
+                          'Computer Research Scientist'],
+ 'Web Development': ['Technology Director (IT / Engineering Manager)'],
+ 'Cybersecurity': ['Technology Director (IT / Engineering Manager)'],
+ 'Information Technology / Information Science': ['Technology Director (IT / Engineering Manager)'],
+ 'Information Systems': ['Technology Director (IT / Engineering Manager)'],
+ 'Management Information Systems': ['Technology Director (IT / Engineering Manager)'],
+ 'Artificial Intelligence': ['Computer Research Scientist',
+                             'Technology Director (IT / Engineering Manager)'],
+ 'Machine Learning': ['Computer Research Scientist',
+                      'Technology Director (IT / Engineering Manager)'],
+ 'Data Science': ['Computer Research Scientist', 'Technology Director (IT / Engineering Manager)'],
+ 'Game Development': ['Creative Director', 'Technology Director (IT / Engineering Manager)'],
+ 'Human-Computer Interaction': ['Creative Director', 'Marketing Director'],
+ 'Industrial Design': ['Creative Director'],
+ 'Mathematics': ['Computer Research Scientist', 'Actuary'],
+ 'Applied Mathematics': ['Computer Research Scientist', 'Actuary'],
+ 'Statistics': ['Actuary', 'Computer Research Scientist'],
+ 'Computational Science': ['Computer Research Scientist'],
+ 'Physics': ['Patent Attorney', 'Engineering Manager'],
+ 'Applied Physics': ['Patent Attorney', 'Engineering Manager'],
+ 'Chemistry': ['Patent Attorney', 'Research Lab Director'],
+ 'Environmental Science': ['Environmental Research Director'],
+ 'Climate Science': ['Environmental Research Director'],
+ 'Earth / Climate Science': ['Environmental Research Director', 'Petroleum Engineer'],
+ 'Earth Science / Geoscience': ['Environmental Research Director', 'Petroleum Engineer'],
+ 'Earth Science': ['Environmental Research Director', 'Petroleum Engineer'],
+ 'Geology': ['Petroleum Engineer', 'Environmental Research Director'],
+ 'Ecology': ['Environmental Research Director'],
+ 'Marine Science': ['Environmental Research Director'],
+ 'Oceanography': ['Environmental Research Director'],
+ 'Meteorology / Atmospheric Science': ['Environmental Research Director', 'Air Traffic Controller'],
+ 'Sustainability': ['Environmental Research Director'],
+ 'Environmental Studies / Sustainability': ['Environmental Research Director', 'Land Use Attorney'],
+ 'Agricultural Science': ['Environmental Research Director'],
+ 'Finance': ['Chief Financial Officer Track (Financial Manager)', 'Wealth Manager'],
+ 'Quantitative Finance': ['Chief Financial Officer Track (Financial Manager)'],
+ 'Financial Engineering': ['Chief Financial Officer Track (Financial Manager)'],
+ 'Quantitative Finance / Financial Engineering': ['Chief Financial Officer Track (Financial '
+                                                  'Manager)'],
+ 'FinTech': ['Chief Financial Officer Track (Financial Manager)',
+             'Technology Director (IT / Engineering Manager)'],
+ 'Accounting': ['Chief Financial Officer Track (Financial Manager)'],
+ 'Actuarial Science': ['Chief Financial Officer Track (Financial Manager)'],
+ 'Economics': ['Chief Financial Officer Track (Financial Manager)', 'Wealth Manager'],
+ 'Quantitative Economics': ['Chief Financial Officer Track (Financial Manager)'],
+ 'Business': ['Marketing Director',
+              'Chief Financial Officer Track (Financial Manager)',
+              'Operations Director'],
+ 'Business Analytics': ['Marketing Director', 'Technology Director (IT / Engineering Manager)'],
+ 'Entrepreneurship': ['Marketing Director', 'Operations Director'],
+ 'Operations Management': ['Operations Director', 'Logistics Director'],
+ 'Supply Chain Management': ['Logistics Director', 'Operations Director'],
+ 'Operations Research': ['Logistics Director', 'Actuary'],
+ 'Psychology / Cognitive Science': ['Industrial-Organizational Psychologist', 'Neurologist'],
+ 'Cognitive Science': ['Industrial-Organizational Psychologist'],
+ 'Architecture': ['Architecture Firm Principal'],
+ 'Urban Planning': ['Land Use Attorney', 'Architecture Firm Principal'],
+ 'Construction Management': ['Architecture Firm Principal', 'Engineering Manager'],
+ 'Nuclear Science': ['Engineering Manager'],
+ 'Astrophysics / Astronomy': ['Computer Research Scientist'],
+ 'Astronomy / Astrophysics': ['Computer Research Scientist'],
+ 'STEM / General Science': ['Research Lab Director', 'Technology Director (IT / Engineering Manager)', 'Engineering Manager'],
+ 'General / Interdisciplinary STEM': ['Research Lab Director', 'Technology Director (IT / Engineering Manager)', 'Engineering Manager'],
+ 'General STEM / Interdisciplinary': ['Research Lab Director', 'Technology Director (IT / Engineering Manager)', 'Engineering Manager'],
+ 'Undecided STEM': ['Research Lab Director', 'Technology Director (IT / Engineering Manager)', 'Engineering Manager']}
+
+
+def career_median_salary_lookup(careers_df):
+    """career name (lowercase) -> median salary, for ordering career lists."""
+
+    lookup = {}
+    try:
+        for name, value in zip(careers_df["career"], careers_df["median_salary"]):
+            try:
+                lookup[str(name).strip().casefold()] = float(value)
+            except (TypeError, ValueError):
+                continue
+    except Exception:
+        return {}
+    return lookup
+
+
+def expand_career_database(database, careers_df):
+    """Add higher-paying careers and list each section's careers best-paid first.
+
+    Only careers with full data in careers.csv are kept, so every card shows
+    a salary, education level, and job outlook.
+    """
+
+    salaries = career_median_salary_lookup(careers_df)
+    for section, info in database.items():
+        if not isinstance(info, dict):
+            continue
+        names = list(info.get("careers") or []) + list(
+            CAREER_DATABASE_ADDITIONS.get(section, [])
+        )
+        seen = set()
+        ordered = []
+        for name in names:
+            key = str(name).strip().casefold()
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            ordered.append(name)
+        if salaries:
+            known = [name for name in ordered if str(name).strip().casefold() in salaries]
+            if known:
+                ordered = known
+            ordered.sort(key=lambda name: -salaries.get(str(name).strip().casefold(), 0))
+        info["careers"] = ordered
+    return database
+
+
 def career_database_stat_counts(careers_df=None):
     """Count unique careers and primary majors from the careers DataFrame.
 
@@ -40093,6 +40265,8 @@ elif page == "My STEM Pathway":
         },
     }
 
+    career_database = expand_career_database(career_database, careers)
+
     # ========================================================
     # SCORING
     # Primary: 1–10 STEM interest ratings (~60%)
@@ -40916,7 +41090,7 @@ elif page == "My STEM Pathway":
         seen_careers = set()
 
         # Include a compact sample of careers for every displayed potential
-        # major (maximum 3 majors x 2 careers) rather than only the #1 result.
+        # major (maximum 3 majors x 3 careers) rather than only the #1 result.
         for match_field, _match_score in top_matches[:3]:
             match_info = (
                 career_database.get(match_field)
@@ -40935,7 +41109,7 @@ elif page == "My STEM Pathway":
                     continue
                 seen_careers.add(career_key)
                 match_careers.append(career_name)
-                if len(match_careers) >= 2:
+                if len(match_careers) >= 3:
                     break
 
             for career_name in match_careers:
