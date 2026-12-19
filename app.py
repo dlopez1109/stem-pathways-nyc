@@ -3,6 +3,8 @@ import secrets
 import time
 import html as html_module
 import base64
+import copy
+import functools
 import streamlit as st
 import pandas as pd
 import json
@@ -17998,6 +18000,8 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         html body .stApp [data-testid="stMain"] .sp-landing-marquee-window { overflow-x: auto !important; }
     }
 
+    html body .stApp [data-testid="stMain"] .sp-landing-hero-copy [data-testid="stHeadingWithActionElements"] { display: flex !important; justify-content: center !important; width: 100% !important; }
+    html body .stApp [data-testid="stMain"] h1.sp-landing-title { max-width: 880px !important; margin-left: auto !important; margin-right: auto !important; text-align: center !important; }
     </style>
     """
 
@@ -18733,8 +18737,92 @@ def init_supabase():
     return create_client(url, service_key)
 
 
+_SP_DATA_CACHE_KEY = "_sp_data_cache"
+
+
+def invalidate_session_data_cache():
+    """Forget this visitor's cached database reads (after any save or change)."""
+
+    try:
+        st.session_state[_SP_DATA_CACHE_KEY] = {}
+    except Exception:
+        pass
+
+
+def session_cached(ttl_seconds):
+    """Remember a database read for this visitor for a short time.
+
+    Each click used to repeat the same Supabase reads one after another,
+    which made every page update slow. Results are kept per visitor, copied
+    so callers cannot change the stored value, and cleared whenever the site
+    writes to the database.
+    """
+
+    def decorator(fn):
+        @functools.wraps(fn)
+        def wrapper(*args, **kwargs):
+            try:
+                cache = st.session_state.get(_SP_DATA_CACHE_KEY)
+                if not isinstance(cache, dict):
+                    cache = {}
+                    st.session_state[_SP_DATA_CACHE_KEY] = cache
+            except Exception:
+                return fn(*args, **kwargs)
+            key = (fn.__name__, repr(args), repr(sorted(kwargs.items())))
+            now = time.monotonic()
+            hit = cache.get(key)
+            if hit is not None and now - hit[0] < ttl_seconds:
+                return copy.deepcopy(hit[1])
+            value = fn(*args, **kwargs)
+            try:
+                cache[key] = (now, copy.deepcopy(value))
+            except Exception:
+                pass
+            return value
+
+        wrapper.uncached = fn
+        return wrapper
+
+    return decorator
+
+
+class _WriteTrackingTable:
+    """Wraps a Supabase table query and clears cached reads before writes."""
+
+    _WRITE_METHODS = frozenset({"insert", "update", "upsert", "delete"})
+
+    def __init__(self, query):
+        self._query = query
+
+    def __getattr__(self, name):
+        attr = getattr(self._query, name)
+        if name in self._WRITE_METHODS:
+            invalidate_session_data_cache()
+        return attr
+
+
+class _WriteTrackingClient:
+    """Supabase client wrapper; reads pass through, writes clear the cache."""
+
+    def __init__(self, client):
+        self._client = client
+
+    def table(self, name):
+        return _WriteTrackingTable(self._client.table(name))
+
+    def rpc(self, *args, **kwargs):
+        invalidate_session_data_cache()
+        return self._client.rpc(*args, **kwargs)
+
+    def __getattr__(self, name):
+        return getattr(self._client, name)
+
+
+_raw_supabase = None
+
 try:
-    supabase = init_supabase()
+    _raw_supabase = init_supabase()
+    supabase = _WriteTrackingClient(_raw_supabase)
     supabase_connected = True
 
 except Exception:
@@ -18748,7 +18836,7 @@ except Exception:
 # Auth persistence uses the same service-role client for auth_sessions rows.
 try:
     auth_persist.set_service_client_factory(
-        lambda: supabase if supabase_connected else None
+        lambda: _raw_supabase if supabase_connected else None
     )
 except Exception:
     pass
@@ -36104,6 +36192,15 @@ def is_admin_user(email):
         str(email).strip().lower()
         in admin_emails
     )
+
+
+# Remember these reads per visitor (see session_cached). Applied here, after
+# all of them are defined, so every caller uses the cached versions.
+load_approved_identity_link_subs = session_cached(600)(load_approved_identity_link_subs)
+load_profile = session_cached(120)(load_profile)
+load_saved_opportunities = session_cached(120)(load_saved_opportunities)
+load_favorite_colleges = session_cached(120)(load_favorite_colleges)
+load_user_feedback = session_cached(120)(load_user_feedback)
 
 
 @st.cache_data(show_spinner=False, ttl=300, max_entries=2)
