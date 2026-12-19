@@ -603,6 +603,59 @@ def landing_marquee_rows_html(catalog_df):
     return "".join(rows_html)
 
 
+def load_student_stories():
+    """Real stories from data/student_stories.json (empty list if missing)."""
+
+    try:
+        with open(APP_DIR / "data" / "student_stories.json", encoding="utf-8") as handle:
+            data = json.load(handle)
+    except Exception:
+        return []
+    stories = []
+    for item in data.get("stories", []) if isinstance(data, dict) else []:
+        if isinstance(item, dict) and item.get("name") and item.get("quote"):
+            stories.append(item)
+    return stories
+
+
+def landing_stories_html(stories):
+    if not stories:
+        return ""
+    cards = []
+    for item in stories:
+        name = html_module.escape(str(item.get("name") or ""))
+        role = html_module.escape(str(item.get("role") or ""))
+        quote = html_module.escape(str(item.get("quote") or ""))
+        detail = html_module.escape(str(item.get("detail") or ""))
+        initials = html_module.escape(
+            "".join(part[:1].upper() for part in str(item.get("name") or "").split()[:2])
+        )
+        founder = " sp-story-founder" if item.get("founder") else ""
+        cards.append(
+            f'<figure class="sp-story{founder}">'
+            '<div class="sp-story-mark" aria-hidden="true">&ldquo;</div>'
+            f"<blockquote>{quote}</blockquote>"
+            + (f'<p class="sp-story-detail">{detail}</p>' if detail else "")
+            + '<figcaption>'
+            f'<span class="sp-story-avatar" aria-hidden="true">{initials}</span>'
+            f'<span><span class="sp-story-name">{name}</span>'
+            f'<span class="sp-story-role">{role}</span></span>'
+            "</figcaption>"
+            "</figure>"
+        )
+    return (
+        '<section class="sp-landing-stories" aria-label="Stories">'
+        f'<p class="sp-landing-stories-kicker">{html_module.escape(T("Built by a student, for students"))}</p>'
+        f'<h2 class="sp-landing-stories-title">{html_module.escape(T("Why STEM Pathways NYC exists"))}</h2>'
+        f'<div class="sp-story-grid">{"".join(cards)}</div>'
+        '<p class="sp-landing-stories-cta">'
+        f'{html_module.escape(T("Did a program you found here? Share your story:"))} '
+        '<a href="mailto:danlopez0911@gmail.com?subject=My%20STEM%20Pathways%20story">danlopez0911@gmail.com</a>'
+        "</p>"
+        "</section>"
+    )
+
+
 def render_global_css(css_html):
     """Send the full stylesheet on the first run of a visit, then a tiny stub.
 
@@ -18998,6 +19051,241 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-earned .sp-badge-medal { animation: none !important; }
     }
 
+
+    /* ============================================================
+       EARNINGS_EXPLORER_V1, STORIES_V1
+       ============================================================ */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-card {
+        margin-top: 6px !important;
+        padding: 26px 28px !important;
+        border-radius: 22px !important;
+        background:
+            radial-gradient(520px 200px at 100% 0%, rgba(45, 212, 191, 0.14), transparent 70%),
+            #FFFFFF !important;
+        border: 1px solid #E1ECE9 !important;
+        box-shadow: 0 1px 2px rgba(11, 31, 28, 0.04), 0 14px 34px rgba(11, 31, 28, 0.05) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-major {
+        font-size: clamp(1.5rem, 2.6vw, 2rem) !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.03em !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+        margin-bottom: 16px !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-steps {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        margin-bottom: 22px !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-step {
+        position: relative !important;
+        padding: 14px 16px !important;
+        border-radius: 16px !important;
+        background: #F4FAF8 !important;
+        border: 1px solid #DCEBE7 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-step:nth-child(2) { background: #E8F7F3 !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-step:nth-child(3) {
+        background: linear-gradient(135deg, #14B8A6, #0E7C6F) !important;
+        border-color: transparent !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-step-value {
+        font-size: 1.45rem !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.03em !important;
+        color: #0B4F47 !important;
+        -webkit-text-fill-color: #0B4F47 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-step-label {
+        margin-top: 2px !important;
+        font-size: 0.72rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+        color: #52645F !important;
+        -webkit-text-fill-color: #52645F !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-step:nth-child(3) .sp-earn-step-value,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-step:nth-child(3) .sp-earn-step-label {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-sub {
+        margin: 0 0 10px !important;
+        font-size: 0.74rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.1em !important;
+        text-transform: uppercase !important;
+        color: #6B7D79 !important;
+        -webkit-text-fill-color: #6B7D79 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-careers { display: grid !important; gap: 12px !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-career-top {
+        display: flex !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        align-items: baseline !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-career-name {
+        font-weight: 700 !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-career-pay {
+        font-weight: 800 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+        white-space: nowrap !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-bar {
+        height: 10px !important;
+        margin: 6px 0 4px !important;
+        border-radius: 999px !important;
+        background: #EAF2F0 !important;
+        overflow: hidden !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-bar span {
+        display: block !important;
+        height: 100% !important;
+        border-radius: 999px !important;
+        background: linear-gradient(90deg, #5EEAD4, #14B8A6 50%, #0E7C6F) !important;
+        transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-career-edu {
+        font-size: 0.78rem !important;
+        color: #6B7D79 !important;
+        -webkit-text-fill-color: #6B7D79 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-note {
+        margin-top: 18px !important;
+        font-size: 0.76rem !important;
+        color: #7A8C88 !important;
+        -webkit-text-fill-color: #7A8C88 !important;
+    }
+    @media (max-width: 640px) {
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-steps { grid-template-columns: 1fr !important; }
+    }
+
+    /* Stories on the landing page */
+    html body .stApp [data-testid="stMain"] .sp-landing-stories {
+        max-width: 980px !important;
+        margin: 64px auto 40px !important;
+        text-align: center !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-stories-kicker {
+        margin: 0 0 8px !important;
+        font-size: 0.76rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.12em !important;
+        text-transform: uppercase !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-stories-title {
+        margin: 0 0 26px !important;
+        padding: 0 !important;
+        font-size: clamp(1.7rem, 3.2vw, 2.3rem) !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.035em !important;
+        line-height: 1.15 !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-story-grid {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+        gap: 16px !important;
+        text-align: left !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-story {
+        position: relative !important;
+        margin: 0 !important;
+        padding: 30px 32px 26px !important;
+        border-radius: 24px !important;
+        background: #FFFFFF !important;
+        border: 1px solid #E1ECE9 !important;
+        box-shadow: 0 1px 2px rgba(11, 31, 28, 0.04), 0 14px 34px rgba(11, 31, 28, 0.06) !important;
+        overflow: hidden !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-story-founder {
+        background:
+            radial-gradient(520px 220px at 100% 0%, rgba(45, 212, 191, 0.16), transparent 70%),
+            #FFFFFF !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-story-mark {
+        position: absolute !important;
+        top: -18px !important;
+        right: 22px !important;
+        font-size: 9rem !important;
+        font-weight: 800 !important;
+        line-height: 1 !important;
+        color: rgba(20, 184, 166, 0.16) !important;
+        -webkit-text-fill-color: rgba(20, 184, 166, 0.16) !important;
+        pointer-events: none !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-story blockquote {
+        position: relative !important;
+        margin: 0 0 12px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        font-size: clamp(1.1rem, 1.8vw, 1.3rem) !important;
+        font-weight: 650 !important;
+        line-height: 1.5 !important;
+        letter-spacing: -0.01em !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-story-detail {
+        margin: 0 0 18px !important;
+        font-size: 0.98rem !important;
+        line-height: 1.6 !important;
+        color: #52645F !important;
+        -webkit-text-fill-color: #52645F !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-story figcaption {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-story-avatar {
+        width: 42px !important;
+        height: 42px !important;
+        flex: 0 0 42px !important;
+        display: grid !important;
+        place-items: center !important;
+        border-radius: 13px !important;
+        background: linear-gradient(135deg, #5EEAD4, #0E7C6F) !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        font-weight: 800 !important;
+        font-size: 0.9rem !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-story-name {
+        display: block !important;
+        font-weight: 750 !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-story-role {
+        display: block !important;
+        font-size: 0.84rem !important;
+        color: #6B7D79 !important;
+        -webkit-text-fill-color: #6B7D79 !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-stories-cta {
+        margin: 18px 0 0 !important;
+        font-size: 0.9rem !important;
+        color: #52645F !important;
+        -webkit-text-fill-color: #52645F !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-stories-cta a {
+        font-weight: 700 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+    }
+
     </style>
     """
 
@@ -19667,6 +19955,48 @@ def render_dashboard_badges(profile, saved_apps, favorites):
             + '%"></span></div>'
             '<div class="sp-badge-grid">' + "".join(tiles) + "</div>"
         )
+
+
+CONFETTI_SCRIPT = (
+    "<script>(function(){"
+    "if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){return;}"
+    "var layer=document.createElement('div');"
+    "layer.setAttribute('aria-hidden','true');"
+    "layer.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:999999;overflow:hidden';"
+    "document.body.appendChild(layer);"
+    "var colors=['#14B8A6','#0E7C6F','#5EEAD4','#F59E0B','#3B82F6','#EC4899','#FACC15'];"
+    "var n=0;"
+    "while(n!==110){"
+    "var p=document.createElement('i');"
+    "var size=6+Math.random()*7;"
+    "p.style.cssText='position:absolute;top:-24px;left:'+(Math.random()*100)+'vw;width:'+size+'px;height:'+(size*0.45)+'px;background:'+colors[n%colors.length]+';border-radius:2px';"
+    "layer.appendChild(p);"
+    "if(p.animate){p.animate([{transform:'translate3d(0,0,0) rotate(0deg)'},"
+    "{transform:'translate3d('+((Math.random()*2-1)*140)+'px,108vh,0) rotate('+((Math.random()*2-1)*760)+'deg)'}],"
+    "{duration:2300+Math.random()*1500,delay:Math.random()*450,easing:'cubic-bezier(.2,.6,.4,1)',fill:'forwards'});}"
+    "n+=1;}"
+    "setTimeout(function(){layer.remove();},4800);"
+    "})();</script>"
+)
+
+
+def celebrate_application_win(status):
+    """Confetti plus a message when a student marks Applied or Accepted."""
+
+    message = {
+        "Applied": "Application sent! Great work. 🎉",
+        "Accepted": "You got accepted! Congratulations! 🎉",
+    }.get(str(status or ""))
+    if not message:
+        return
+    try:
+        st.html(CONFETTI_SCRIPT, unsafe_allow_javascript=True)
+    except Exception:
+        pass
+    try:
+        st.toast(T(message), icon="🎉")
+    except Exception:
+        pass
 
 def render_start_here_checklist(profile, saved_apps, favorites):
     """Dashboard card that tells a new student exactly what to do next."""
@@ -30923,6 +31253,116 @@ def recommended_major_direction_html(
     )
 
 
+
+def _earn_money(value):
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if number != number or number <= 0:
+        return None
+    return number
+
+
+def earnings_explorer_majors(careers_df):
+    """Majors with at least 3 careers, ordered from lower to higher typical pay."""
+
+    groups = {}
+    try:
+        records = careers_df.to_dict("records")
+    except Exception:
+        return []
+    for row in records:
+        major = str(row.get("recommended_major") or "").strip()
+        pay = _earn_money(row.get("median_salary"))
+        if major and pay:
+            groups.setdefault(major, []).append(row)
+    ranked = []
+    for major, rows in groups.items():
+        if len(rows) >= 3:
+            pays = sorted(_earn_money(r.get("median_salary")) for r in rows)
+            ranked.append((pays[len(pays) // 2], major, rows))
+    ranked.sort(key=lambda item: (item[0], item[1]))
+    return ranked
+
+
+def render_earnings_explorer(careers_df, preferred_major=None):
+    """'What could I earn?' section: a slider through majors with pay bars."""
+
+    ranked = earnings_explorer_majors(careers_df)
+    if not ranked:
+        return
+    majors = [major for _, major, _ in ranked]
+    rows_by_major = {major: rows for _, major, rows in ranked}
+    default = majors[len(majors) // 2]
+    if preferred_major and preferred_major in rows_by_major:
+        default = preferred_major
+
+    with st.container(key="earn_explorer"):
+        st.header(T("What could I earn?"))
+        st.markdown(
+            '<div class="sp-section-subtitle">'
+            + html_module.escape(
+                T("Drag the slider through majors to see the careers they lead to and what those jobs pay.")
+            )
+            + "</div>",
+            unsafe_allow_html=True,
+        )
+        if st.session_state.get("earn_major") not in rows_by_major:
+            st.session_state["earn_major"] = default
+        major = st.select_slider(
+            T("Drag to explore majors"),
+            options=majors,
+            key="earn_major",
+        )
+        rows = sorted(
+            rows_by_major.get(major, []),
+            key=lambda r: -(_earn_money(r.get("median_salary")) or 0),
+        )
+
+        def middle(column):
+            values = sorted(v for v in (_earn_money(r.get(column)) for r in rows) if v)
+            return values[len(values) // 2] if values else None
+
+        steps = [
+            (T("Typical starting pay"), middle("early_career_salary")),
+            (T("Mid-career pay"), middle("median_salary")),
+            (T("Experienced pay"), middle("experienced_salary")),
+        ]
+        steps_html = "".join(
+            '<div class="sp-earn-step">'
+            f'<div class="sp-earn-step-value">{html_module.escape(format_salary(value))}</div>'
+            f'<div class="sp-earn-step-label">{html_module.escape(label)}</div>'
+            "</div>"
+            for label, value in steps
+            if value
+        )
+        top = max((_earn_money(r.get("median_salary")) or 0) for r in rows) or 1
+        scale = max(top, 120000)
+        careers_html = ""
+        for row in rows[:6]:
+            pay = _earn_money(row.get("median_salary")) or 0
+            width = max(6, int(100 * pay / scale))
+            careers_html += (
+                '<div class="sp-earn-career">'
+                '<div class="sp-earn-career-top">'
+                f'<span class="sp-earn-career-name">{html_module.escape(str(row.get("career") or ""))}</span>'
+                f'<span class="sp-earn-career-pay">{html_module.escape(format_salary(pay))}</span>'
+                "</div>"
+                f'<div class="sp-earn-bar"><span style="width:{width}%"></span></div>'
+                f'<div class="sp-earn-career-edu">{html_module.escape(str(row.get("education") or ""))}</div>'
+                "</div>"
+            )
+        st.html(
+            '<div class="sp-earn-card">'
+            f'<div class="sp-earn-major">{html_module.escape(major)}</div>'
+            f'<div class="sp-earn-steps">{steps_html}</div>'
+            f'<div class="sp-earn-sub">{html_module.escape(T("Careers this major leads to"))}</div>'
+            f'<div class="sp-earn-careers">{careers_html}</div>'
+            f'<div class="sp-earn-note">{html_module.escape(T("Salary data from the U.S. Bureau of Labor Statistics. Real pay depends on the job, city, and experience."))}</div>'
+            "</div>"
+        )
+
 def career_explore_card_html(
     career_name,
     recommended_major="",
@@ -39265,6 +39705,13 @@ if not app_user:
         unsafe_allow_html=True
     )
 
+    try:
+        landing_stories_markup = landing_stories_html(load_student_stories())
+    except Exception:
+        landing_stories_markup = ""
+    if landing_stories_markup:
+        st.html(landing_stories_markup)
+
     with st.container(
         key="landing_welcome"
     ):
@@ -43547,6 +43994,15 @@ elif page == "My STEM Pathway":
             "Salary benchmarks represent wage distributions, not "
             "guaranteed salaries after a specific number of years."
         )
+
+    st.divider()
+    earn_preferred_major = None
+    try:
+        earn_results = st.session_state.get("career_results") or []
+        earn_preferred_major = earn_results[0][0] if earn_results else None
+    except Exception:
+        earn_preferred_major = None
+    render_earnings_explorer(careers, earn_preferred_major)
 
 
 # ============================================================
@@ -48116,6 +48572,12 @@ html body .stApp [data-testid="stMain"]:has(.my-applications-page) [class*="st-k
                     icon="✅"
                 )
 
+            celebrate_status = st.session_state.pop(
+                "application_celebrate", None
+            )
+            if celebrate_status:
+                celebrate_application_win(celebrate_status)
+
             with st.container(
                 key=f"application_card_{saved_item['id']}"
             ):
@@ -48194,6 +48656,10 @@ html body .stApp [data-testid="stMain"]:has(.my-applications-page) [class*="st-k
                             use_container_width=True
                         ):
 
+                            previous_status = str(
+                                saved_item.get("status") or "Saved"
+                            ).strip()
+
                             if update_saved_opportunity(
                                 user_sub,
                                 saved_item["id"],
@@ -48204,6 +48670,14 @@ html body .stApp [data-testid="stMain"]:has(.my-applications-page) [class*="st-k
                                 st.session_state[
                                     "application_tracker_toast"
                                 ] = True
+
+                                if (
+                                    selected_status in {"Applied", "Accepted"}
+                                    and selected_status != previous_status
+                                ):
+                                    st.session_state[
+                                        "application_celebrate"
+                                    ] = selected_status
 
                                 st.rerun()
 
