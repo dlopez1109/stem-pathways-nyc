@@ -18353,6 +18353,293 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         -webkit-text-fill-color: rgba(255, 255, 255, 0.48) !important;
     }
 
+
+    /* ============================================================
+       MODERN_UI_V4: icons, progress rings, live dots, motion
+       ============================================================ */
+    @property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+    @keyframes spRingFill { from { --p: 0; } }
+    @keyframes spLiveDot {
+        0%   { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
+        70%  { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+    @keyframes spRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes spBarShine { from { background-position: 200% 0; } to { background-position: 0% 0; } }
+    @keyframes spGlowDrift {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        50%      { transform: translate3d(-30px, 18px, 0) scale(1.12); }
+    }
+
+    /* Page headers: icon badge + drifting glow */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-ph-has-icon {
+        display: flex !important;
+        align-items: center !important;
+        gap: 22px !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-ph-copy { position: relative !important; z-index: 1 !important; min-width: 0 !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-ph-icon {
+        position: relative !important;
+        z-index: 1 !important;
+        flex: 0 0 auto !important;
+        width: 62px !important;
+        height: 62px !important;
+        display: grid !important;
+        place-items: center !important;
+        border-radius: 18px !important;
+        background: linear-gradient(135deg, #2DD4BF 0%, #0E7C6F 100%) !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 14px 30px rgba(14, 124, 111, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-ph-icon svg {
+        width: 28px !important;
+        height: 28px !important;
+        stroke: #FFFFFF !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-page-header, .sp-gpa-hero, .sp-resources-hero, .sp-hero)::after {
+        content: "" !important;
+        display: block !important;
+        position: absolute !important;
+        top: -120px !important;
+        right: -80px !important;
+        width: 340px !important;
+        height: 340px !important;
+        border-radius: 50% !important;
+        background: radial-gradient(circle, rgba(45, 212, 191, 0.22), transparent 65%) !important;
+        filter: blur(10px) !important;
+        animation: spGlowDrift 14s ease-in-out infinite !important;
+        pointer-events: none !important;
+        z-index: 0 !important;
+    }
+
+    /* Dashboard hero with progress ring */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero.sp-app-hero {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 28px !important;
+        padding: 34px 38px !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero-copy { position: relative !important; z-index: 1 !important; min-width: 0 !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero.sp-app-hero h1 {
+        font-size: clamp(2rem, 3.6vw, 2.8rem) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero-ring {
+        position: relative !important;
+        z-index: 1 !important;
+        flex: 0 0 auto !important;
+        width: 138px !important;
+        height: 138px !important;
+        border-radius: 50% !important;
+        display: grid !important;
+        place-items: center !important;
+        background: conic-gradient(from -90deg, #14B8A6 0%, #0E7C6F calc(var(--p) * 1%), #E3EFEC 0) !important;
+        box-shadow: 0 16px 36px rgba(14, 124, 111, 0.18) !important;
+        animation: spRingFill 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero-ring-inner {
+        width: 112px !important;
+        height: 112px !important;
+        border-radius: 50% !important;
+        background: #FFFFFF !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero-ring-value {
+        font-size: 1.75rem !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.03em !important;
+        line-height: 1 !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero-ring-label {
+        margin-top: 6px !important;
+        max-width: 88px !important;
+        font-size: 0.62rem !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.1em !important;
+        text-transform: uppercase !important;
+        color: #6B7D79 !important;
+        -webkit-text-fill-color: #6B7D79 !important;
+    }
+
+    /* Match score ring on opportunity cards */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-ring {
+        --ring: #14B8A6;
+        width: 86px !important;
+        height: 86px !important;
+        margin: 8px 0 10px auto !important;
+        border-radius: 50% !important;
+        display: grid !important;
+        place-items: center !important;
+        background: conic-gradient(from -90deg, var(--ring) calc(var(--p) * 1%), #E3EFEC 0) !important;
+        animation: spRingFill 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-match-ineligible .sp-rec-ring { --ring: #E0784F; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-match-confirm .sp-rec-ring { --ring: #0EA5B7; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-ring .sp-rec-match-value {
+        width: 68px !important;
+        height: 68px !important;
+        margin: 0 !important;
+        border-radius: 50% !important;
+        background: #FFFFFF !important;
+        display: grid !important;
+        place-items: center !important;
+        font-size: 1.12rem !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.02em !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+    }
+
+    /* Live dot on "Open" badges */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-deadline-badge-open {
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-deadline-badge-open::before {
+        content: "" !important;
+        display: inline-block !important;
+        flex: 0 0 auto !important;
+        width: 7px !important;
+        height: 7px !important;
+        margin-right: 7px !important;
+        border-radius: 50% !important;
+        background: #16A34A !important;
+        animation: spLiveDot 1.8s ease-out infinite !important;
+    }
+
+    /* Sidebar: brand mark and profile card */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-sidebar-brand-name::before {
+        content: "" !important;
+        display: inline-block !important;
+        width: 10px !important;
+        height: 10px !important;
+        margin-right: 10px !important;
+        border-radius: 3px !important;
+        background: linear-gradient(135deg, #5EEAD4, #14B8A6) !important;
+        box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.16) !important;
+        vertical-align: 1px !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-side-user {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        margin: 6px 0 4px !important;
+        padding: 12px !important;
+        border-radius: 16px !important;
+        background: rgba(255, 255, 255, 0.06) !important;
+        border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-side-avatar {
+        flex: 0 0 auto !important;
+        width: 44px !important;
+        height: 44px !important;
+        display: grid !important;
+        place-items: center !important;
+        border-radius: 14px !important;
+        background: linear-gradient(135deg, #5EEAD4, #0EA5B7) !important;
+        color: #06302B !important;
+        -webkit-text-fill-color: #06302B !important;
+        font-size: 0.95rem !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.02em !important;
+        box-shadow: 0 8px 18px rgba(45, 212, 191, 0.30) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-side-user-text { min-width: 0 !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-side-user-name {
+        font-size: 1rem !important;
+        font-weight: 750 !important;
+        line-height: 1.25 !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-side-user .sp-sidebar-meta {
+        margin: 2px 0 0 !important;
+        font-size: 0.72rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+        color: #5EEAD4 !important;
+        -webkit-text-fill-color: #5EEAD4 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-side-user-email {
+        display: block !important;
+        margin-top: 2px !important;
+        font-size: 0.76rem !important;
+        color: rgba(255, 255, 255, 0.62) !important;
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.62) !important;
+        text-decoration: none !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }
+
+    /* Countdown tile on the dashboard deadline card */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-dash-deadline-countdown,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-dash-deadline-count {
+        background: linear-gradient(135deg, #14B8A6, #0E7C6F) !important;
+        border: 0 !important;
+        border-radius: 16px !important;
+        box-shadow: 0 12px 26px rgba(14, 124, 111, 0.28) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-deadline-countdown, .sp-dash-deadline-count) * {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+
+    /* Progress bars: teal gradient with a moving shine */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-start-bar-fill, .sp-college-match-bar-fill, .sp-stem-dir-bar-fill) {
+        background: linear-gradient(90deg, #0E7C6F, #14B8A6 40%, #7FEADB 50%, #14B8A6 60%, #0E7C6F) !important;
+        background-size: 200% 100% !important;
+        border-radius: 999px !important;
+        animation: spBarShine 3.2s linear infinite !important;
+    }
+
+    /* Primary buttons in the page: soft teal gradient */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .stButton button[kind="primary"],
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] [data-testid="stFormSubmitButton"] button[kind="primaryFormSubmit"] {
+        background: linear-gradient(180deg, #DDF5EF, #C6EDE3) !important;
+        border: 1px solid rgba(14, 124, 111, 0.30) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px rgba(14, 124, 111, 0.16) !important;
+    }
+
+    /* Tiles lift on hover */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-metric, .sp-calendar-stat, .sp-app-snapshot-stat, .sp-profile-metric) {
+        transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-metric, .sp-calendar-stat, .sp-app-snapshot-stat, .sp-profile-metric):hover {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 14px 30px rgba(14, 124, 111, 0.12) !important;
+    }
+
+    /* Content rises in when a page opens */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-page-header, .sp-gpa-hero, .sp-resources-hero, .sp-hero, .sp-dash-metric, .sp-calendar-stat, .sp-app-snapshot-stat, .sp-profile-metric, .sp-dash-card, .sp-deadline-card, .sp-fav-college, .sp-career-explore-card, .sp-major-direction-card, .sp-proj-rec-card, .sp-project-example-card, .sp-resource-card-inner, .sp-college-card) {
+        animation: spRise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-metric, .sp-calendar-stat, .sp-app-snapshot-stat, .sp-profile-metric):nth-child(2) { animation-delay: 0.06s !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-metric, .sp-calendar-stat, .sp-app-snapshot-stat, .sp-profile-metric):nth-child(3) { animation-delay: 0.12s !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-metric, .sp-calendar-stat, .sp-app-snapshot-stat, .sp-profile-metric):nth-child(4) { animation-delay: 0.18s !important; }
+
+    @media (max-width: 720px) {
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero.sp-app-hero { flex-direction: column !important; align-items: flex-start !important; }
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-ph-icon { width: 48px !important; height: 48px !important; border-radius: 14px !important; }
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-ph-has-icon { gap: 14px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] *,
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] *::before,
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] *::after { animation: none !important; }
+    }
+
     </style>
     """
 
@@ -18741,6 +19028,38 @@ html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-desc
 )
 
 
+# Line icons shown in each page header (24x24, stroke uses currentColor).
+PAGE_HEADER_ICONS = {
+    "Dashboard": '<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',
+    "My STEM Pathway": '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    "Opportunities": '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+    "Deadline Calendar": '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3v3H8z"/>',
+    "College Suggestions": '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/>',
+    "My Favorite Colleges": '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
+    "My Applications": '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 3v2h6V3"/><path d="M9 12l2 2 4-4"/>',
+    "Projects": '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2h5c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/>',
+    "Resources": '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+    "GPA Calculator": '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8v3H8z"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/>',
+    "Feedback": '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',
+    "My Profile": '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.3-4 4.4-6 8-6s6.7 2 8 6"/>',
+    "Admin Dashboard": '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+}
+
+
+def page_header_icon_html(page_name):
+    """Rounded teal badge with the line icon for a page (empty if none)."""
+
+    paths = PAGE_HEADER_ICONS.get(str(page_name or ""))
+    if not paths:
+        return ""
+    return (
+        '<div class="sp-ph-icon" aria-hidden="true">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+        f'stroke-linecap="round" stroke-linejoin="round">{paths}</svg>'
+        "</div>"
+    )
+
+
 def render_page_header(
     title,
     subtitle="",
@@ -18770,11 +19089,17 @@ def render_page_header(
             f'<p>{subtitle_safe}</p>'
         )
 
+    icon_html = page_header_icon_html(
+        st.session_state.get("current_page")
+    )
     header_html = (
-        f'<div class="sp-page-header">'
+        f'<div class="sp-page-header{" sp-ph-has-icon" if icon_html else ""}">'
+        f'{icon_html}'
+        '<div class="sp-ph-copy">'
         f'{kicker_html}'
         f'<h1>{title_safe}</h1>'
         f'{subtitle_html}'
+        '</div>'
         f'</div>'
     )
 
@@ -26241,8 +26566,14 @@ def opportunity_recommendation_card_html(
         f'<div class="sp-rec-match {score_class}" role="status" '
         f'aria-label="Match score">'
         '<div class="sp-rec-match-label">Match score</div>'
-        f'<div class="sp-rec-match-value">{score_value_safe}</div>'
-        f'<p class="sp-rec-match-note">{explanation_safe}</p>'
+        + (
+            f'<div class="sp-rec-ring" style="--p:{score_int}">'
+            f'<div class="sp-rec-match-value">{score_value_safe}</div>'
+            "</div>"
+            if match_score is not None and score_int is not None
+            else f'<div class="sp-rec-match-value">{score_value_safe}</div>'
+        )
+        +         f'<p class="sp-rec-match-note">{explanation_safe}</p>'
         f'<div class="sp-rec-match-eligibility">'
         f'<span class="sp-rec-match-eligibility-label">Eligibility</span> '
         f'{eligibility_safe}'
@@ -39038,19 +39369,30 @@ with st.sidebar:
         unsafe_allow_html=True
     )
 
-    st.subheader(full_name)
-
+    sidebar_initials = "".join(
+        part[:1].upper() for part in str(full_name or "").split()[:2]
+    ) or "S"
+    sidebar_email_html = ""
+    if user_email:
+        sidebar_email_safe = html_module.escape(str(user_email))
+        sidebar_email_html = (
+            f'<a class="sp-side-user-email" href="mailto:{sidebar_email_safe}">'
+            f"{sidebar_email_safe}</a>"
+        )
     st.markdown(
+        '<div class="sp-side-user">'
+        f'<div class="sp-side-avatar" aria-hidden="true">{html_module.escape(sidebar_initials)}</div>'
+        '<div class="sp-side-user-text">'
+        f'<div class="sp-side-user-name">{html_module.escape(str(full_name))}</div>'
         '<div class="sp-sidebar-meta">'
         f"{html_module.escape(T('Grade'))} {html_module.escape(str(profile['grade']))}"
         "  •  "
         f"{html_module.escape(str(profile['borough']))}"
+        '</div>'
+        f"{sidebar_email_html}"
+        '</div>'
         '</div>',
         unsafe_allow_html=True
-    )
-
-    st.markdown(
-        f"[{user_email}](mailto:{user_email})"
     )
 
     render_language_picker("sidebar_language", compact=True)
@@ -39453,14 +39795,46 @@ if page == "Dashboard":
     # HERO
     # --------------------------------------------------------
 
+    try:
+        dashboard_hour = datetime.now(ZoneInfo("America/New_York")).hour
+    except Exception:
+        dashboard_hour = 12
+    if dashboard_hour < 12:
+        dashboard_greeting = T("Good morning, {name}", name=profile["first_name"])
+    elif dashboard_hour < 18:
+        dashboard_greeting = T("Good afternoon, {name}", name=profile["first_name"])
+    else:
+        dashboard_greeting = T("Good evening, {name}", name=profile["first_name"])
+    try:
+        dashboard_steps = start_here_steps(
+            profile, dashboard_saved_apps, dashboard_favorites
+        )
+        dashboard_progress_pct = int(
+            round(
+                100
+                * sum(1 for step in dashboard_steps if step.get("done"))
+                / max(1, len(dashboard_steps))
+            )
+        )
+    except Exception:
+        dashboard_progress_pct = 0
+
     st.markdown(
         f"""
         <div class="sp-hero sp-app-hero">
+            <div class="sp-hero-copy">
             <div class="sp-kicker">{html_module.escape(T("Your personalized STEM workspace"))}</div>
-            <h1>{html_module.escape(T("Welcome back, {name}", name=profile['first_name']))} 👋</h1>
+            <h1>{html_module.escape(dashboard_greeting)} 👋</h1>
             <p>
                 {html_module.escape(T("Explore careers, discover colleges and opportunities, build projects, and keep your STEM journey organized in one place."))}
             </p>
+            </div>
+            <div class="sp-hero-ring" style="--p:{dashboard_progress_pct}" role="img" aria-label="{html_module.escape(T("Journey progress"))}: {dashboard_progress_pct}%">
+                <div class="sp-hero-ring-inner">
+                    <span class="sp-hero-ring-value">{dashboard_progress_pct}%</span>
+                    <span class="sp-hero-ring-label">{html_module.escape(T("Journey progress"))}</span>
+                </div>
+            </div>
         </div>
         """,
         unsafe_allow_html=True
@@ -48704,11 +49078,14 @@ elif page == "Resources":
     with st.container(key="resources_page"):
 
         st.html(
-            '<div class="sp-resources-hero">'
+            '<div class="sp-resources-hero sp-ph-has-icon">'
+            + page_header_icon_html("Resources")
+            + '<div class="sp-ph-copy">'
             '<div class="sp-resources-kicker">Learning Resources</div>'
             "<h1>Build Your STEM Foundation</h1>"
             "<p>Develop the skills you need for STEM projects, "
             "research experiences, and future careers.</p>"
+            "</div>"
             "</div>"
         )
 
@@ -48848,11 +49225,14 @@ elif page == "GPA Calculator":
     with st.container(key="gpa_page"):
 
         st.html(
-            '<div class="sp-gpa-hero">'
+            '<div class="sp-gpa-hero sp-ph-has-icon">'
+            + page_header_icon_html("GPA Calculator")
+            + '<div class="sp-ph-copy">'
             '<div class="sp-gpa-kicker">Planning Tools</div>'
             "<h1>GPA Calculator & Converter</h1>"
             "<p>Estimate your unweighted and weighted GPA, then convert "
             "between a 4.0 scale and a 100-point average.</p>"
+            "</div>"
             "</div>"
         )
 

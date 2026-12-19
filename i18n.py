@@ -129,6 +129,30 @@ STRINGS = {
         "bn": "এখানে তুমি যে প্রোগ্রামগুলো খুঁজে পাবে তার কয়েকটি",
         "ht": "Kèk nan pwogram ou ka jwenn isit la",
     },
+    "Good morning, {name}": {
+        "es": "Buenos días, {name}",
+        "zh-CN": "早上好，{name}",
+        "bn": "সুপ্রভাত, {name}",
+        "ht": "Bonjou, {name}",
+    },
+    "Good afternoon, {name}": {
+        "es": "Buenas tardes, {name}",
+        "zh-CN": "下午好，{name}",
+        "bn": "শুভ অপরাহ্ন, {name}",
+        "ht": "Bon apremidi, {name}",
+    },
+    "Good evening, {name}": {
+        "es": "Buenas noches, {name}",
+        "zh-CN": "晚上好，{name}",
+        "bn": "শুভ সন্ধ্যা, {name}",
+        "ht": "Bonswa, {name}",
+    },
+    "Journey progress": {
+        "es": "Tu progreso",
+        "zh-CN": "旅程进度",
+        "bn": "তোমার অগ্রগতি",
+        "ht": "Pwogrè ou",
+    },
     "Everything you need to explore STEM with confidence": {
         "es": "Todo lo que necesitas para explorar STEM con confianza",
         "zh-CN": "自信探索 STEM 所需的一切",
