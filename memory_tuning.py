@@ -47,17 +47,27 @@ def limit_malloc_arenas(max_arenas: int = 2) -> bool:
         return False
 
 
-def release_free_memory(min_interval_seconds: float = 30.0) -> bool:
-    """Collect garbage and give freed memory back, at most once per interval."""
+_release_count = 0
 
-    global _last_release
+
+def release_free_memory(min_interval_seconds: float = 90.0) -> bool:
+    """Give freed memory back to the system, at most once per interval.
+
+    A full garbage collection pauses every visitor for a moment, so it runs
+    only every fifth time (about every 7 minutes); the other times use the
+    much faster young-generation collection.
+    """
+
+    global _last_release, _release_count
     now = time.monotonic()
     with _lock:
         if now - _last_release < min_interval_seconds:
             return False
         _last_release = now
+        _release_count += 1
+        full = _release_count % 5 == 0
     try:
-        gc.collect()
+        gc.collect(2 if full else 1)
         if _LIBC is not None:
             _LIBC.malloc_trim(0)
     except Exception:

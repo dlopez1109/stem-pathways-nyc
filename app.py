@@ -18840,6 +18840,49 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         padding: 10px 20px !important;
     }
 
+
+    /* ============================================================
+       PERFORMANCE_V1: no nonstop repaints (smooth on Chromebooks)
+       Effects that ran forever are now still; one-time entrance
+       animations, the program strip, and hover effects remain.
+       ============================================================ */
+    html body .stApp [data-testid="stMain"] .sp-landing-hero::after {
+        animation: none !important;
+        filter: none !important;
+        background: radial-gradient(closest-side, rgba(45, 212, 191, 0.20), rgba(45, 212, 191, 0.08) 55%, rgba(45, 212, 191, 0) 100%) !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-kicker::before { animation: none !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-gradient-text {
+        animation: none !important;
+        background: linear-gradient(90deg, #0E7C6F, #14B8A6 60%, #0EA5B7) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-nav,
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-item,
+    html body .stApp [data-testid="stMain"] .sp-landing-hero .sp-landing-nav {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-hero .sp-landing-nav { background: rgba(255, 255, 255, 0.94) !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-item { background: #FFFFFF !important; }
+    html body .stApp [data-testid="stMain"] [class*="sp-"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    html body .stApp [data-testid="stMain"] .sp-mq-card { box-shadow: 0 2px 10px rgba(11, 31, 28, 0.06) !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-page-header, .sp-gpa-hero, .sp-resources-hero, .sp-hero)::after {
+        animation: none !important;
+        filter: none !important;
+        background: radial-gradient(closest-side, rgba(45, 212, 191, 0.20), rgba(45, 212, 191, 0) 100%) !important;
+    }
+    @keyframes spDotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-deadline-badge-open::before {
+        animation: spDotBlink 2.4s ease-in-out infinite !important;
+        box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18) !important;
+        will-change: opacity !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-start-bar-fill, .sp-college-match-bar-fill, .sp-stem-dir-bar-fill) {
+        animation: spBarShine 1.6s ease-out 1 both !important;
+    }
+
     </style>
     """
 
