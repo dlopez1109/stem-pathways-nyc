@@ -17419,6 +17419,374 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         }
     }
 
+    /* ============================================================
+       MODERN_UI_V1: clean and airy landing page
+       ============================================================ */
+    html body .stApp:has(.sp-landing-hero),
+    html body .stApp:has(.sp-landing-hero) [data-testid="stAppViewContainer"],
+    html body .stApp:has(.sp-landing-hero) [data-testid="stMain"] {
+        background:
+            radial-gradient(900px 520px at 88% -8%, rgba(45, 212, 191, 0.20), transparent 62%),
+            radial-gradient(700px 480px at -10% 18%, rgba(14, 124, 111, 0.10), transparent 60%),
+            #FBFDFC !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-hero {
+        position: relative !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-hero::before {
+        content: "" !important;
+        position: absolute !important;
+        inset: 0 !important;
+        background-image: radial-gradient(rgba(14, 124, 111, 0.16) 1px, transparent 1px) !important;
+        background-size: 22px 22px !important;
+        -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%) !important;
+        mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%) !important;
+        pointer-events: none !important;
+        z-index: 0 !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-hero-inner { position: relative !important; z-index: 1 !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-hero [data-testid="stHeaderActionElements"],
+    html body .stApp [data-testid="stMain"] .sp-landing-body [data-testid="stHeaderActionElements"] { display: none !important; }
+
+    /* Nav as a floating glass bar */
+    html body .stApp [data-testid="stMain"] .sp-landing-nav {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 10px 12px 10px 20px !important;
+        margin: 0 0 56px !important;
+        background: rgba(255, 255, 255, 0.72) !important;
+        -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+        backdrop-filter: blur(14px) saturate(160%) !important;
+        border: 1px solid rgba(14, 124, 111, 0.12) !important;
+        border-radius: 999px !important;
+        box-shadow: 0 8px 30px rgba(11, 31, 28, 0.06) !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-brand-name {
+        font-size: 0.95rem !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.04em !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-brand-name::before {
+        content: "" !important;
+        display: inline-block !important;
+        width: 10px !important; height: 10px !important;
+        margin-right: 10px !important;
+        border-radius: 3px !important;
+        background: linear-gradient(135deg, #2DD4BF, #0E7C6F) !important;
+        box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.18) !important;
+        vertical-align: 1px !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-nav-link {
+        padding: 9px 16px !important;
+        border-radius: 999px !important;
+        color: #24403B !important;
+        -webkit-text-fill-color: #24403B !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        transition: background 0.2s ease !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-nav-link:hover { background: rgba(14, 124, 111, 0.08) !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-nav-cta {
+        padding: 10px 18px !important;
+        border-radius: 999px !important;
+        border: 1px solid rgba(14, 124, 111, 0.25) !important;
+        background: linear-gradient(180deg, #E6F7F3, #D3F0E9) !important;
+        color: #0A3F38 !important;
+        -webkit-text-fill-color: #0A3F38 !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 4px 14px rgba(14, 124, 111, 0.14) !important;
+    }
+
+    /* Hero copy */
+    html body .stApp [data-testid="stMain"] .sp-landing-hero-copy {
+        max-width: 760px !important;
+        margin: 0 auto !important;
+        text-align: center !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-kicker {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        padding: 7px 14px !important;
+        margin: 0 0 22px !important;
+        border-radius: 999px !important;
+        background: rgba(255, 255, 255, 0.8) !important;
+        border: 1px solid rgba(14, 124, 111, 0.18) !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+        font-size: 0.78rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.08em !important;
+        box-shadow: 0 4px 14px rgba(14, 124, 111, 0.08) !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-kicker::before {
+        content: "" !important;
+        width: 7px !important; height: 7px !important;
+        border-radius: 50% !important;
+        background: #14B8A6 !important;
+        box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.2) !important;
+    }
+    html body .stApp [data-testid="stMain"] h1.sp-landing-title,
+    html body .stApp [data-testid="stMain"] h1.sp-landing-title span[data-heading-text] {
+        font-size: clamp(2.6rem, 6vw, 4.6rem) !important;
+        line-height: 1.02 !important;
+        letter-spacing: -0.045em !important;
+        font-weight: 800 !important;
+        margin: 0 0 18px !important;
+        padding: 0 !important;
+        background: linear-gradient(180deg, #0B1F1C 30%, #1F5A52 100%) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        color: transparent !important;
+        -webkit-text-fill-color: transparent !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-gradient-line {
+        font-size: 1.25rem !important;
+        font-weight: 600 !important;
+        color: #24403B !important;
+        -webkit-text-fill-color: #24403B !important;
+        margin: 0 0 12px !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-gradient-text {
+        background: linear-gradient(90deg, #0E7C6F, #14B8A6 60%, #0EA5B7) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        color: transparent !important;
+        -webkit-text-fill-color: transparent !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-desc {
+        max-width: 620px !important;
+        margin: 0 auto 30px !important;
+        font-size: 1.06rem !important;
+        line-height: 1.65 !important;
+        color: #4B5F5B !important;
+        -webkit-text-fill-color: #4B5F5B !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-cta-row {
+        display: flex !important;
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        gap: 12px !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-btn-primary,
+    html body .stApp [data-testid="stMain"] .sp-landing-btn-secondary {
+        display: inline-flex !important;
+        align-items: center !important;
+        padding: 14px 24px !important;
+        border-radius: 14px !important;
+        font-weight: 700 !important;
+        font-size: 1rem !important;
+        text-decoration: none !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-btn-primary {
+        background: linear-gradient(180deg, #DDF5EF, #C6EDE3) !important;
+        border: 1px solid rgba(14, 124, 111, 0.30) !important;
+        color: #073A33 !important;
+        -webkit-text-fill-color: #073A33 !important;
+        box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 10px 28px rgba(14, 124, 111, 0.20) !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-btn-primary::after {
+        content: "→" !important;
+        margin-left: 10px !important;
+        transition: transform 0.18s ease !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-btn-primary:hover::after { transform: translateX(3px) !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-btn-secondary {
+        background: rgba(255, 255, 255, 0.85) !important;
+        border: 1px solid #DCE7E4 !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+        box-shadow: 0 4px 14px rgba(11, 31, 28, 0.05) !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-btn-primary:hover,
+    html body .stApp [data-testid="stMain"] .sp-landing-btn-secondary:hover { transform: translateY(-2px) !important; }
+
+    /* Stats as four floating cards */
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+        max-width: 900px !important;
+        margin: 56px auto 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-item {
+        padding: 22px 12px !important;
+        text-align: center !important;
+        background: rgba(255, 255, 255, 0.78) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        backdrop-filter: blur(10px) !important;
+        border: 1px solid rgba(14, 124, 111, 0.12) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 10px 30px rgba(11, 31, 28, 0.06) !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-item::before,
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-item::after { display: none !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-value {
+        font-size: 2.1rem !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.03em !important;
+        background: linear-gradient(180deg, #0E7C6F, #14B8A6) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        color: transparent !important;
+        -webkit-text-fill-color: transparent !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-label {
+        margin-top: 4px !important;
+        font-size: 0.74rem !important;
+        letter-spacing: 0.1em !important;
+        color: #5B6F6B !important;
+        -webkit-text-fill-color: #5B6F6B !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-evidence-note {
+        margin-top: 16px !important;
+        text-align: center !important;
+        font-size: 0.82rem !important;
+        font-weight: 500 !important;
+        color: #7A8C88 !important;
+        -webkit-text-fill-color: #7A8C88 !important;
+    }
+
+    /* Feature cards */
+    html body .stApp [data-testid="stMain"] .sp-landing-body { background: transparent !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-section-intro { text-align: center !important; max-width: 680px !important; margin: 0 auto 36px !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-section-intro h2,
+    html body .stApp [data-testid="stMain"] .sp-landing-section-intro h2 span {
+        font-size: clamp(1.8rem, 3.4vw, 2.5rem) !important;
+        letter-spacing: -0.035em !important;
+        line-height: 1.1 !important;
+        font-weight: 800 !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-section-intro p { color: #4B5F5B !important; -webkit-text-fill-color: #4B5F5B !important; font-size: 1.02rem !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-features { gap: 16px !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature {
+        padding: 26px !important;
+        background: #FFFFFF !important;
+        border: 1px solid #E4EEEB !important;
+        border-radius: 20px !important;
+        box-shadow: 0 1px 2px rgba(11, 31, 28, 0.04) !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature:hover {
+        transform: translateY(-4px) !important;
+        border-color: rgba(14, 124, 111, 0.28) !important;
+        box-shadow: 0 18px 40px rgba(14, 124, 111, 0.12) !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature-icon {
+        width: 44px !important; height: 44px !important;
+        display: grid !important; place-items: center !important;
+        border-radius: 12px !important;
+        background: linear-gradient(135deg, #2DD4BF, #0E7C6F) !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 8px 20px rgba(14, 124, 111, 0.25) !important;
+        margin-bottom: 18px !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature-icon svg { width: 22px !important; height: 22px !important; stroke: #FFFFFF !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature h3,
+    html body .stApp [data-testid="stMain"] .sp-landing-feature h3 span {
+        font-size: 1.12rem !important;
+        letter-spacing: -0.015em !important;
+        font-weight: 750 !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+        padding: 0 !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-landing-feature p { color: #52645F !important; -webkit-text-fill-color: #52645F !important; line-height: 1.6 !important; }
+
+    @media (max-width: 720px) {
+        html body .stApp [data-testid="stMain"] .sp-landing-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        html body .stApp [data-testid="stMain"] .sp-landing-nav { border-radius: 18px !important; margin-bottom: 36px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html body .stApp [data-testid="stMain"] .sp-landing-feature,
+        html body .stApp [data-testid="stMain"] .sp-landing-btn-primary,
+        html body .stApp [data-testid="stMain"] .sp-landing-btn-secondary { transition: none !important; }
+    }
+
+    /* MODERN_UI_V1 (signed-in pages): softer, rounder, more spacious */
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] {
+        background:
+            radial-gradient(1100px 420px at 100% -6%, rgba(45, 212, 191, 0.10), transparent 60%),
+            #FAFCFB !important;
+    }
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] h1,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] h2,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] h3 {
+        letter-spacing: -0.025em !important;
+    }
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stHeaderActionElements"] { display: none !important; }
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .stButton > button,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stLinkButton"] a,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stFormSubmitButton"] > button,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stDownloadButton"] > button {
+        border-radius: 12px !important;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease !important;
+    }
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .stButton > button:hover,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stLinkButton"] a:hover,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stFormSubmitButton"] > button:hover {
+        transform: translateY(-1px) !important;
+        box-shadow: 0 8px 20px rgba(14, 124, 111, 0.14) !important;
+    }
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stTextInputRootElement"],
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stTextArea"] textarea,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stNumberInputContainer"],
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stSelectbox"] [role="group"],
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMultiSelect"] [role="group"] {
+        border-radius: 12px !important;
+    }
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stExpander"] details {
+        border-radius: 16px !important;
+    }
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-card,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-deadline-card,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-deadline-card,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-career-explore-card,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-major-direction-card,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-resource-card-inner,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-project-example-card,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-proj-rec-card,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-profile-summary-card,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-stem-dir-card,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-start-card {
+        border-radius: 20px !important;
+        border-color: #E4EEEB !important;
+        box-shadow: 0 1px 2px rgba(11, 31, 28, 0.04), 0 8px 24px rgba(11, 31, 28, 0.04) !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+    }
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-dash-card:hover,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-career-explore-card:hover,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-resource-card-inner:hover,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-project-example-card:hover,
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] .sp-proj-rec-card:hover {
+        transform: translateY(-3px) !important;
+        border-color: rgba(14, 124, 111, 0.26) !important;
+        box-shadow: 0 16px 36px rgba(14, 124, 111, 0.10) !important;
+    }
+    html body .stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [data-testid="stMetric"] {
+        border-radius: 18px !important;
+    }
+    html body .stApp ::selection { background: rgba(45, 212, 191, 0.28); }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        html body .stApp [data-testid="stMain"] * { transition: none !important; }
+    }
+
     </style>
     """,
     unsafe_allow_html=True
