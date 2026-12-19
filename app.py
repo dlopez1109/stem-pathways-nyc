@@ -630,9 +630,6 @@ def landing_stories_html(stories):
         role = html_module.escape(str(item.get("role") or ""))
         quote = html_module.escape(str(item.get("quote") or ""))
         detail = html_module.escape(str(item.get("detail") or ""))
-        initials = html_module.escape(
-            "".join(part[:1].upper() for part in str(item.get("name") or "").split()[:2])
-        )
         founder = " sp-story-founder" if item.get("founder") else ""
         cards.append(
             f'<figure class="sp-story{founder}">'
@@ -640,7 +637,6 @@ def landing_stories_html(stories):
             f"<blockquote>{quote}</blockquote>"
             + (f'<p class="sp-story-detail">{detail}</p>' if detail else "")
             + '<figcaption>'
-            f'<span class="sp-story-avatar" aria-hidden="true">{initials}</span>'
             f'<span><span class="sp-story-name">{name}</span>'
             f'<span class="sp-story-role">{role}</span></span>'
             "</figcaption>"
