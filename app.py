@@ -512,28 +512,93 @@ def _global_css_script(css_html):
     return version, script
 
 
-LANDING_MARQUEE_PROGRAMS = (
-    "Simons Summer Research",
-    "Garcia Research Program",
-    "MIT THINK",
-    "Regeneron Science Talent Search",
-    "Columbia SHAPE",
-    "Cooper Union Summer STEM",
-    "MSK Summer Student Program",
-    "Rockefeller Summer Science",
-    "NYU GSTEM",
-    "Girls Who Code",
-    "Google Code Next",
-    "SEO Scholars",
-    "QuestBridge College Prep",
-    "NASA Internships",
-    "MITES",
-    "Research Science Institute",
-    "PROMYS",
-    "Science Olympiad",
-    "Thrive Scholars",
-    "LEDA Scholars",
+# Real programs shown in the moving rows on the landing page (two rows).
+LANDING_MARQUEE_ROWS = (
+    (
+        "Simons Summer Research Program",
+        "Garcia Summer Research Program",
+        "MIT THINK Scholars Program",
+        "Regeneron Science Talent Search",
+        "Columbia SHAPE",
+        "Cooper Union Summer STEM",
+        "MSK Summer Student Program",
+        "Rockefeller Summer Science Research Program",
+        "NYU GSTEM Summer Research Program",
+        "NIH Summer Internship Program (High School)",
+        "Research Science Institute (RSI) at MIT",
+        "AMNH Science Research Mentoring Program (SRMP)",
+    ),
+    (
+        "Girls Who Code Summer Programs",
+        "Google Code Next — New York City",
+        "SEO Scholars (New York City)",
+        "QuestBridge College Prep Scholars Program",
+        "NASA OSTEM Internships",
+        "MITES Summer",
+        "PROMYS",
+        "Science Olympiad",
+        "Thrive Scholars",
+        "LEDA Scholars Program",
+        "Mount Sinai High School Nursing Pathway Program",
+        "Wharton Global High School Investment Competition",
+    ),
 )
+
+
+def landing_marquee_card_html(opportunity):
+    """One program card for the moving rows on the landing page."""
+
+    name = html_module.escape(str(opportunity.get("name") or "").strip())
+    org = html_module.escape(str(opportunity.get("organization") or "").strip())
+    kind = str(opportunity.get("opportunity_type") or "").strip()
+    if kind.lower() in {"", "nan", "none"}:
+        kind = "Program"
+    try:
+        bucket, _aid = opportunity_money_info(opportunity)
+    except Exception:
+        bucket = "unknown"
+    money_html = ""
+    if bucket in {"free", "stipend", "costs"}:
+        money_html = (
+            f'<span class="sp-mq-money sp-mq-money-{bucket}">'
+            f"{html_module.escape(T(OPPORTUNITY_MONEY_LABELS[bucket]))}</span>"
+        )
+    return (
+        '<div class="sp-mq-card">'
+        f'<span class="sp-mq-kind">{html_module.escape(kind)}</span>'
+        f'<span class="sp-mq-name">{name}</span>'
+        f'<span class="sp-mq-org">{org}</span>'
+        f"{money_html}"
+        "</div>"
+    )
+
+
+def landing_marquee_rows_html(catalog_df):
+    """Build both moving rows from the live catalog; skip any missing program."""
+
+    rows_html = []
+    try:
+        by_name = {
+            str(row.get("name") or "").strip(): row
+            for row in catalog_df.to_dict("records")
+        }
+    except Exception:
+        by_name = {}
+    for index, names in enumerate(LANDING_MARQUEE_ROWS):
+        cards = "".join(
+            landing_marquee_card_html(by_name[name])
+            for name in names
+            if name in by_name
+        )
+        if not cards:
+            continue
+        direction = "sp-mq-reverse" if index % 2 else ""
+        rows_html.append(
+            f'<div class="sp-landing-marquee-window">'
+            f'<div class="sp-landing-marquee-track {direction}">{cards}{cards}</div>'
+            "</div>"
+        )
+    return "".join(rows_html)
 
 
 def render_global_css(css_html):
@@ -17924,51 +17989,105 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     /* Scrolling strip of real programs */
-    html body .stApp [data-testid="stMain"] .sp-landing-marquee { margin: 44px auto 0 !important; max-width: 980px !important; text-align: center !important; }
+    html body .stApp [data-testid="stMain"] .sp-landing-marquee {
+        width: 100vw !important;
+        max-width: none !important;
+        margin: 56px 0 0 calc(50% - 50vw) !important;
+        text-align: center !important;
+    }
     html body .stApp [data-testid="stMain"] .sp-landing-marquee-label {
-        margin: 0 0 14px !important;
-        font-size: 0.74rem !important;
+        margin: 0 0 18px !important;
+        font-size: 0.78rem !important;
         font-weight: 700 !important;
         letter-spacing: 0.12em !important;
         text-transform: uppercase !important;
         color: #7A8C88 !important;
         -webkit-text-fill-color: #7A8C88 !important;
     }
+    html body .stApp [data-testid="stMain"] .sp-landing-marquee-rows { display: grid !important; gap: 14px !important; }
     html body .stApp [data-testid="stMain"] .sp-landing-marquee-window {
         overflow: hidden !important;
-        -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) !important;
-        mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) !important;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent) !important;
+        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent) !important;
     }
     html body .stApp [data-testid="stMain"] .sp-landing-marquee-track {
         display: flex !important;
-        gap: 10px !important;
         width: max-content !important;
-        padding: 4px 0 !important;
-        animation: spMarquee 60s linear infinite !important;
+        padding: 8px 0 14px !important;
+        animation: spMarquee 70s linear infinite !important;
+        will-change: transform !important;
     }
-    html body .stApp [data-testid="stMain"] .sp-landing-marquee-window:hover .sp-landing-marquee-track { animation-play-state: paused !important; }
-    html body .stApp [data-testid="stMain"] .sp-landing-marquee-item {
+    html body .stApp [data-testid="stMain"] .sp-landing-marquee-track.sp-mq-reverse {
+        animation-direction: reverse !important;
+        animation-duration: 80s !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-mq-card {
         flex: 0 0 auto !important;
-        padding: 9px 16px !important;
-        border-radius: 999px !important;
-        background: rgba(255, 255, 255, 0.85) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 6px !important;
+        width: 250px !important;
+        min-height: 150px !important;
+        margin-right: 14px !important;
+        padding: 18px 18px 16px !important;
+        box-sizing: border-box !important;
+        text-align: left !important;
+        background: #FFFFFF !important;
         border: 1px solid #E1ECE9 !important;
-        color: #24403B !important;
-        -webkit-text-fill-color: #24403B !important;
-        font-size: 0.88rem !important;
-        font-weight: 600 !important;
-        white-space: nowrap !important;
-        box-shadow: 0 2px 8px rgba(11, 31, 28, 0.04) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 1px 2px rgba(11, 31, 28, 0.04), 0 10px 26px rgba(11, 31, 28, 0.06) !important;
     }
-    html body .stApp [data-testid="stMain"] .sp-landing-marquee-item::before {
+    html body .stApp [data-testid="stMain"] .sp-mq-kind {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        font-size: 0.7rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-mq-kind::before {
         content: "" !important;
-        display: inline-block !important;
         width: 6px !important; height: 6px !important;
-        margin-right: 9px !important;
         border-radius: 50% !important;
         background: #14B8A6 !important;
-        vertical-align: 2px !important;
     }
+    html body .stApp [data-testid="stMain"] .sp-mq-name {
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+        font-size: 1rem !important;
+        font-weight: 750 !important;
+        line-height: 1.3 !important;
+        letter-spacing: -0.01em !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+        white-space: normal !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-mq-org {
+        display: block !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        font-size: 0.82rem !important;
+        color: #6B7D79 !important;
+        -webkit-text-fill-color: #6B7D79 !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-mq-money {
+        margin-top: auto !important;
+        padding: 4px 10px !important;
+        border-radius: 999px !important;
+        font-size: 0.74rem !important;
+        font-weight: 700 !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-mq-money-free { background: #E3F6EE !important; color: #13684A !important; -webkit-text-fill-color: #13684A !important; }
+    html body .stApp [data-testid="stMain"] .sp-mq-money-stipend { background: #E2F1FB !important; color: #155A8A !important; -webkit-text-fill-color: #155A8A !important; }
+    html body .stApp [data-testid="stMain"] .sp-mq-money-costs { background: #FFF2E2 !important; color: #8A4B0F !important; -webkit-text-fill-color: #8A4B0F !important; }
 
     /* Feature cards: gradient border on hover */
     html body .stApp [data-testid="stMain"] .sp-landing-feature:hover {
@@ -17997,7 +18116,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         html body .stApp [data-testid="stMain"] .sp-landing-desc,
         html body .stApp [data-testid="stMain"] .sp-landing-cta-row,
         html body .stApp [data-testid="stMain"] .sp-landing-evidence-item { animation: none !important; }
-        html body .stApp [data-testid="stMain"] .sp-landing-marquee-window { overflow-x: auto !important; }
+        html body .stApp [data-testid="stMain"] .sp-landing-marquee-window { overflow-x: auto !important; -webkit-mask-image: none !important; mask-image: none !important; }
     }
 
     html body .stApp [data-testid="stMain"] .sp-landing-hero-copy [data-testid="stHeadingWithActionElements"] { display: flex !important; justify-content: center !important; width: 100% !important; }
@@ -37531,10 +37650,10 @@ if not app_user:
     landing_major_value = "100+"
 
     landing_opp_value_safe = html_module.escape(landing_opp_value)
-    landing_marquee_html = "".join(
-        f'<span class="sp-landing-marquee-item">{html_module.escape(name)}</span>'
-        for name in LANDING_MARQUEE_PROGRAMS
-    )
+    try:
+        landing_marquee_html = landing_marquee_rows_html(opportunities)
+    except Exception:
+        landing_marquee_html = ""
     landing_career_value_safe = html_module.escape(landing_career_value)
     landing_college_value_safe = html_module.escape(landing_college_value)
     landing_major_value_safe = html_module.escape(landing_major_value)
@@ -37608,9 +37727,7 @@ if not app_user:
               <p class="sp-landing-evidence-note">{TH('Counts come from the live opportunity, college, and career data in this app and update as listings change.')}</p>
               <div class="sp-landing-marquee" aria-label="{TH('A few of the programs you can find here')}">
                 <p class="sp-landing-marquee-label">{TH('A few of the programs you can find here')}</p>
-                <div class="sp-landing-marquee-window" translate="no">
-                  <div class="sp-landing-marquee-track" aria-hidden="true">{landing_marquee_html}{landing_marquee_html}</div>
-                </div>
+                <div class="sp-landing-marquee-rows" translate="no" aria-hidden="true">{landing_marquee_html}</div>
               </div>
             </div>
           </section>
