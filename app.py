@@ -18883,6 +18883,121 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         animation: spBarShine 1.6s ease-out 1 both !important;
     }
 
+
+    /* ============================================================
+       BADGES_V1: achievement badges on the Dashboard
+       ============================================================ */
+    @keyframes spBadgePop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-meter {
+        height: 8px !important;
+        margin: 4px 0 18px !important;
+        border-radius: 999px !important;
+        background: #E6EFEC !important;
+        overflow: hidden !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-meter span {
+        display: block !important;
+        height: 100% !important;
+        border-radius: 999px !important;
+        background: linear-gradient(90deg, #0E7C6F, #14B8A6, #5EEAD4) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-grid {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+        gap: 14px !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 6px !important;
+        padding: 18px 12px 16px !important;
+        border-radius: 18px !important;
+        background: #FFFFFF !important;
+        border: 1px solid #E4EEEB !important;
+        box-shadow: 0 1px 2px rgba(11, 31, 28, 0.04) !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-earned {
+        background: linear-gradient(180deg, #F1FBF8 0%, #FFFFFF 60%) !important;
+        border-color: rgba(14, 124, 111, 0.22) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-earned:hover {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 14px 30px rgba(14, 124, 111, 0.14) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-medal {
+        width: 60px !important;
+        height: 60px !important;
+        margin-bottom: 4px !important;
+        display: grid !important;
+        place-items: center !important;
+        border-radius: 50% !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-medal svg { width: 28px !important; height: 28px !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-earned .sp-badge-medal {
+        background: linear-gradient(135deg, #5EEAD4 0%, #14B8A6 45%, #0E7C6F 100%) !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 6px rgba(20, 184, 166, 0.35), 0 10px 22px rgba(14, 124, 111, 0.30) !important;
+        animation: spBadgePop 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-earned .sp-badge-medal svg { stroke: #FFFFFF !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-locked .sp-badge-medal {
+        background: #F1F5F4 !important;
+        border: 2px dashed #CFDDD9 !important;
+        color: #9AAEA9 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-locked .sp-badge-medal svg { stroke: #9AAEA9 !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-name {
+        font-size: 0.92rem !important;
+        font-weight: 750 !important;
+        line-height: 1.25 !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-locked .sp-badge-name {
+        color: #52645F !important;
+        -webkit-text-fill-color: #52645F !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-how {
+        font-size: 0.76rem !important;
+        line-height: 1.35 !important;
+        color: #6B7D79 !important;
+        -webkit-text-fill-color: #6B7D79 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-earned .sp-badge-how {
+        padding: 2px 10px !important;
+        border-radius: 999px !important;
+        background: #DDF5EF !important;
+        font-weight: 700 !important;
+        color: #0A5F55 !important;
+        -webkit-text-fill-color: #0A5F55 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-progress {
+        width: 80% !important;
+        height: 5px !important;
+        margin-top: 4px !important;
+        border-radius: 999px !important;
+        background: #E6EFEC !important;
+        overflow: hidden !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-progress span {
+        display: block !important;
+        height: 100% !important;
+        background: #14B8A6 !important;
+        border-radius: 999px !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-count {
+        font-size: 0.7rem !important;
+        font-weight: 700 !important;
+        color: #6B7D79 !important;
+        -webkit-text-fill-color: #6B7D79 !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-earned .sp-badge-medal { animation: none !important; }
+    }
+
     </style>
     """
 
@@ -19427,6 +19542,131 @@ def start_here_steps(profile, saved_apps, favorites):
         },
     ]
 
+
+
+# ------------------------------------------------------------------
+# Achievement badges (Dashboard). Built from data the site already has.
+# ------------------------------------------------------------------
+BADGE_ICONS = {
+    "profile": '<circle cx="10" cy="8" r="4"/><path d="M3 21c1-3.6 3.8-5.5 7-5.5 1.3 0 2.5.3 3.5.8"/><path d="M15.5 18.5l2 2 4-4"/>',
+    "quiz": '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    "first_save": '<path d="M6 3h12v18l-6-4-6 4z"/>',
+    "collector": '<path d="M8 3h11v15l-5.5-3.5L8 18z"/><path d="M5 6v15l5.5-3.5"/>',
+    "first_college": '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',
+    "college_list": '<path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-5h6v5"/><path d="M9 12h.01M15 12h.01"/>',
+    "planner": '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 3v2h6V3"/><path d="M9 11h6M9 15h4"/>',
+    "submitted": '<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
+    "go_getter": '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    "accepted": '<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+}
+
+APPLIED_STATUSES = {"Applied", "Accepted", "Waitlisted", "Not Selected"}
+
+
+def dashboard_badges(profile, saved_apps, favorites):
+    """The 10 badges, each with an earned flag and progress where it helps."""
+
+    saved_apps = saved_apps or []
+    favorites = favorites or []
+    try:
+        steps = {step["id"]: step for step in start_here_steps(profile, saved_apps, favorites)}
+    except Exception:
+        steps = {}
+    statuses = [str(item.get("status") or "Saved").strip() for item in saved_apps]
+    programs = len(saved_apps)
+    colleges = len(favorites)
+    planned = sum(1 for status in statuses if status != "Saved")
+    applied = sum(1 for status in statuses if status in APPLIED_STATUSES)
+    accepted = sum(1 for status in statuses if status == "Accepted")
+
+    def badge(badge_id, name, how, count, target):
+        return {
+            "id": badge_id,
+            "name": name,
+            "how": how,
+            "count": min(count, target),
+            "target": target,
+            "earned": count >= target,
+        }
+
+    return [
+        badge("profile", "Profile Ready", "Finish your profile", int(bool(steps.get("profile", {}).get("done"))), 1),
+        badge("quiz", "Pathway Finder", "Take the major quiz", int(bool(steps.get("quiz", {}).get("done"))), 1),
+        badge("first_save", "First Find", "Save your first program", programs, 1),
+        badge("collector", "Program Collector", "Save 5 programs", programs, 5),
+        badge("first_college", "College Curious", "Save your first college", colleges, 1),
+        badge("college_list", "College List Builder", "Save 5 colleges", colleges, 5),
+        badge("planner", "Planner", "Start planning an application", planned, 1),
+        badge("submitted", "Application Sent", "Mark a program as Applied", applied, 1),
+        badge("go_getter", "Go-Getter", "Apply to 3 programs", applied, 3),
+        badge("accepted", "Accepted!", "Get accepted to a program", accepted, 1),
+    ]
+
+
+def render_dashboard_badges(profile, saved_apps, favorites):
+    """Badge grid for the Dashboard, plus a toast for badges earned this visit."""
+
+    badges = dashboard_badges(profile, saved_apps, favorites)
+    earned_ids = {item["id"] for item in badges if item["earned"]}
+
+    previous = st.session_state.get("_sp_earned_badges")
+    if isinstance(previous, (set, frozenset, list, tuple)):
+        for item in badges:
+            if item["earned"] and item["id"] not in previous:
+                try:
+                    st.toast(T("Badge earned: {name}", name=T(item["name"])), icon="🏅")
+                except Exception:
+                    pass
+    st.session_state["_sp_earned_badges"] = set(earned_ids)
+
+    tiles = []
+    for item in badges:
+        state = "earned" if item["earned"] else "locked"
+        icon = BADGE_ICONS.get(item["id"], "")
+        progress = ""
+        if not item["earned"] and item["target"] > 1:
+            pct = int(100 * item["count"] / item["target"])
+            progress = (
+                '<div class="sp-badge-progress" aria-hidden="true">'
+                f'<span style="width:{pct}%"></span></div>'
+                f'<div class="sp-badge-count">{item["count"]} / {item["target"]}</div>'
+            )
+        status_text = T("Earned") if item["earned"] else T(item["how"])
+        tiles.append(
+            f'<article class="sp-badge sp-badge-{state}">'
+            '<div class="sp-badge-medal" aria-hidden="true">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round">{icon}</svg>'
+            "</div>"
+            f'<div class="sp-badge-name">{html_module.escape(T(item["name"]))}</div>'
+            f'<div class="sp-badge-how">{html_module.escape(status_text)}</div>'
+            f"{progress}"
+            "</article>"
+        )
+
+    earned_count = len(earned_ids)
+    with st.container(key="dash_badges"):
+        st.header(T("Your badges"))
+        st.markdown(
+            '<div class="sp-section-subtitle">'
+            + html_module.escape(
+                T("{earned} of {total} earned", earned=earned_count, total=len(badges))
+            )
+            + " · "
+            + html_module.escape(T("Earn badges as you explore, save, and apply."))
+            + "</div>",
+            unsafe_allow_html=True,
+        )
+        st.html(
+            '<div class="sp-badge-meter" role="img" aria-label="'
+            + html_module.escape(
+                T("{earned} of {total} earned", earned=earned_count, total=len(badges))
+            )
+            + '"><span style="width:'
+            + str(int(100 * earned_count / max(1, len(badges))))
+            + '%"></span></div>'
+            '<div class="sp-badge-grid">' + "".join(tiles) + "</div>"
+        )
 
 def render_start_here_checklist(profile, saved_apps, favorites):
     """Dashboard card that tells a new student exactly what to do next."""
@@ -40696,6 +40936,18 @@ if page == "Dashboard":
             "will appear here automatically.</p>"
             "</div>"
         )
+
+    st.divider()
+
+    # --------------------------------------------------------
+    # ACHIEVEMENT BADGES
+    # --------------------------------------------------------
+
+    render_dashboard_badges(
+        profile,
+        dashboard_saved_apps,
+        dashboard_favorites,
+    )
 
     st.divider()
 
