@@ -31993,7 +31993,26 @@ STEM_FIELD_PARENTS = {
 
 
 
+_STEM_FIELD_OPTIONS_CACHE = []
+_STEM_KNOWN_MAP_CACHE = {}
+
+
 def all_stem_field_options():
+    """Every STEM field name (built once per page run, returned as a copy)."""
+
+    if not _STEM_FIELD_OPTIONS_CACHE:
+        _STEM_FIELD_OPTIONS_CACHE.extend(_build_all_stem_field_options())
+    return list(_STEM_FIELD_OPTIONS_CACHE)
+
+
+def _stem_known_map():
+    if not _STEM_KNOWN_MAP_CACHE:
+        for item in all_stem_field_options():
+            _STEM_KNOWN_MAP_CACHE[item.lower()] = item
+    return _STEM_KNOWN_MAP_CACHE
+
+
+def _build_all_stem_field_options():
 
     options = []
 
@@ -32018,10 +32037,7 @@ def canonicalize_stem_field(value):
 
     text = STEM_FIELD_DISPLAY_MAP.get(text, text)
 
-    known_map = {
-        item.lower(): item
-        for item in all_stem_field_options()
-    }
+    known_map = _stem_known_map()
 
     if text.lower() in known_map:
         mapped = known_map[text.lower()]
@@ -33795,6 +33811,47 @@ def research_areas_from_fields(fields_value):
 
     return areas
 
+
+
+# Per-page-run memory for pure text helpers. The Opportunities page used to
+# repeat the same subject lookups thousands of times per click.
+def _memoize_text_helper(fn, copy_result=None, persistent=False):
+    cache = {}
+    if persistent:
+        try:
+            import perf_cache
+
+            cache = perf_cache.get_cache(fn.__name__)
+        except Exception:
+            cache = {}
+
+    @functools.wraps(fn)
+    def wrapper(value):
+        if isinstance(value, (list, tuple, set, frozenset)):
+            key = ("seq", tuple(str(item) for item in value))
+        else:
+            key = (type(value).__name__, str(value))
+        if key in cache:
+            result = cache[key]
+        else:
+            result = fn(value)
+            cache[key] = result
+        return copy_result(result) if copy_result else result
+
+    wrapper.uncached = fn
+    return wrapper
+
+
+def _copy_set(value):
+    return set(value) if value is not None else value
+
+
+# These depend only on their input and fixed lists in this file, so their
+# answers are kept across clicks (see perf_cache.py).
+canonicalize_stem_field = _memoize_text_helper(canonicalize_stem_field, persistent=True)
+research_areas_from_fields = _memoize_text_helper(research_areas_from_fields, _copy_set, persistent=True)
+expand_stem_fields = _memoize_text_helper(expand_stem_fields, _copy_set, persistent=True)
+opportunity_field_match_set = _memoize_text_helper(opportunity_field_match_set, _copy_set, persistent=True)
 
 def collect_grouped_stem_fields(
     saved_values,
@@ -38508,6 +38565,9 @@ def parse_confirmed_deadline(value):
 
     return None
 
+
+
+parse_confirmed_deadline = _memoize_text_helper(parse_confirmed_deadline)
 
 def google_calendar_deadline_url(
     opportunity_name,
