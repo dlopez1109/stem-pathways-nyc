@@ -25991,9 +25991,9 @@ CAREER_DATABASE_ADDITIONS = {'Medicine / Health Science': ['Surgeon',
  'Ecology': ['Environmental Research Director'],
  'Marine Science': ['Environmental Research Director'],
  'Oceanography': ['Environmental Research Director'],
- 'Meteorology / Atmospheric Science': ['Environmental Research Director', 'Air Traffic Controller'],
+ 'Meteorology / Atmospheric Science': ['Environmental Research Director'],
  'Sustainability': ['Environmental Research Director'],
- 'Environmental Studies / Sustainability': ['Environmental Research Director', 'Land Use Attorney'],
+ 'Environmental Studies / Sustainability': ['Environmental Research Director'],
  'Agricultural Science': ['Environmental Research Director'],
  'Finance': ['Chief Financial Officer Track (Financial Manager)', 'Wealth Manager'],
  'Quantitative Finance': ['Chief Financial Officer Track (Financial Manager)'],
@@ -26017,7 +26017,7 @@ CAREER_DATABASE_ADDITIONS = {'Medicine / Health Science': ['Surgeon',
  'Psychology / Cognitive Science': ['Industrial-Organizational Psychologist', 'Neurologist'],
  'Cognitive Science': ['Industrial-Organizational Psychologist'],
  'Architecture': ['Architecture Firm Principal'],
- 'Urban Planning': ['Land Use Attorney', 'Architecture Firm Principal'],
+ 'Urban Planning': ['Architecture Firm Principal'],
  'Construction Management': ['Architecture Firm Principal', 'Engineering Manager'],
  'Nuclear Science': ['Engineering Manager'],
  'Astrophysics / Astronomy': ['Computer Research Scientist'],
@@ -26242,6 +26242,24 @@ def career_median_salary_lookup(careers_df):
     return lookup
 
 
+BROAD_LADDER_CAREERS = {
+    "engineering manager",
+    "research lab director",
+    "technology director (it / engineering manager)",
+    "environmental research director",
+    "patent attorney",
+    "chief financial officer track (financial manager)",
+    "sales engineer",
+    "operations director",
+    "logistics director",
+    "architecture firm principal",
+    "creative director",
+    "marketing director",
+    "airline pilot",
+    "air traffic controller",
+}
+
+
 def expand_career_database(database, careers_df):
     """Add higher-paying careers and list each section's careers best-paid first.
 
@@ -26250,6 +26268,12 @@ def expand_career_database(database, careers_df):
     """
 
     salaries = career_median_salary_lookup(careers_df)
+    home_field = {}
+    try:
+        for _, row in careers_df[["career", "field"]].dropna().iterrows():
+            home_field[str(row["career"]).strip().casefold()] = str(row["field"]).strip().casefold()
+    except Exception:
+        home_field = {}
     for section, info in database.items():
         if not isinstance(info, dict):
             continue
@@ -26268,7 +26292,15 @@ def expand_career_database(database, careers_df):
             known = [name for name in ordered if str(name).strip().casefold() in salaries]
             if known:
                 ordered = known
-            ordered.sort(key=lambda name: -salaries.get(str(name).strip().casefold(), 0))
+            # Jobs specific to this field come first (best-paid first), then
+            # senior or cross-field roles like Engineering Manager, so every
+            # field's top three cards are real jobs in that field.
+            section_key = str(section).strip().casefold()
+            ordered.sort(key=lambda name: (
+                str(name).strip().casefold() in BROAD_LADDER_CAREERS,
+                home_field.get(str(name).strip().casefold()) != section_key,
+                -salaries.get(str(name).strip().casefold(), 0),
+            ))
         info["careers"] = ordered
         original = list(info.get("majors") or [])
         additions = list(MAJOR_LIST_ADDITIONS.get(section, []))
@@ -32347,6 +32379,17 @@ STEM_FIELD_ALIASES = {
 
 
 RELATED_STEM_FIELDS = {
+    "Information Systems": ["Information Technology / Information Science", "Computer Science", "Data Science", "Business"],
+    "Management Information Systems": ["Information Systems", "Information Technology / Information Science", "Computer Science", "Business"],
+    "Molecular Biology": ["Biology", "Biochemistry", "Genetics / Genomics", "Biomedical Science"],
+    "Meteorology / Atmospheric Science": ["Climate Science", "Earth Science", "Environmental Science", "Physics"],
+    "Oceanography": ["Marine Science", "Earth Science", "Environmental Science", "Ecology"],
+    "Agricultural Science": ["Environmental Science", "Ecology", "Biology", "Sustainability"],
+    "Food Science": ["Chemistry", "Biology", "Public Health"],
+    "Supply Chain Management": ["Business", "Operations Research", "Industrial Engineering", "Business Analytics"],
+    "Operations Management": ["Business", "Operations Research", "Industrial Engineering", "Business Analytics"],
+    "Construction Management": ["Civil Engineering", "Architecture", "Construction Engineering", "Business"],
+    "Industrial Design": ["Mechanical Engineering", "Architecture", "Engineering", "Human-Computer Interaction"],
     "Engineering": [
         "General Engineering / Undecided Engineering",
     ] + ENGINEERING_MAJORS + [
