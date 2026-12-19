@@ -470,7 +470,7 @@ for _proxy_key in (
 
 st.set_page_config(
     page_title="STEM Pathways NYC",
-    page_icon="🕹",
+    page_icon=(str(SITE_FAVICON_PATH) if SITE_FAVICON_PATH.exists() else "🧭"),
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -19284,6 +19284,42 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         font-weight: 700 !important;
         color: #0E7C6F !important;
         -webkit-text-fill-color: #0E7C6F !important;
+    }
+
+
+    /* ============================================================
+       MOBILE_V1: phone layout fixes (under 640px wide)
+       ============================================================ */
+    @media (max-width: 640px) {
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-ph-has-icon {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 12px !important;
+        }
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-page-header, .sp-gpa-hero, .sp-resources-hero, .sp-hero) {
+            padding: 22px 20px !important;
+            border-radius: 20px !important;
+        }
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero.sp-app-hero { padding: 24px 20px !important; }
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero-ring { width: 112px !important; height: 112px !important; }
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero-ring-inner { width: 90px !important; height: 90px !important; }
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero-ring-value { font-size: 1.4rem !important; }
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-metric-grid, .sp-app-snapshot-grid, .sp-profile-metric-grid) {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+        }
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-metric, .sp-app-snapshot-stat, .sp-profile-metric) {
+            margin: 0 !important;
+            padding: 14px !important;
+            min-width: 0 !important;
+        }
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-metric-value, .sp-app-snapshot-value, .sp-profile-metric-value) {
+            font-size: 1.35rem !important;
+            overflow-wrap: anywhere !important;
+        }
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-card { padding: 20px 18px !important; }
     }
 
     </style>

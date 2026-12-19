@@ -19,9 +19,11 @@ from urllib.parse import urlencode
 import streamlit as st
 from starlette.requests import Request
 from starlette.responses import RedirectResponse
+from starlette.middleware import Middleware
 from starlette.routing import Route
 
 import auth_persist
+import seo
 import memory_tuning  # noqa: F401 - caps memory pools before sessions start
 
 # app.py only redirects through /auth/* when this process actually mounted them.
@@ -112,17 +114,29 @@ async def clear_session(request: Request):
     return response
 
 
-app = st.App(
-    SCRIPT_PATH,
-    routes=[
-        Route("/auth/persist-session", persist_session, methods=["GET"]),
-        Route("/auth/clear-session", clear_session, methods=["GET"]),
-        *[
-            Route(path, stable_page, methods=["GET"], name=f"page-{slug}")
-            for slug, path in PAGE_PATHS.items()
-        ],
+APP_ROUTES = [
+    Route("/auth/persist-session", persist_session, methods=["GET"]),
+    Route("/auth/clear-session", clear_session, methods=["GET"]),
+    # Search engines and link previews (see seo.py).
+    Route("/og-image.png", seo.og_image, methods=["GET", "HEAD"]),
+    Route("/sp-icon.png", seo.site_icon, methods=["GET", "HEAD"]),
+    Route("/robots.txt", seo.robots_txt, methods=["GET", "HEAD"]),
+    Route("/sitemap.xml", seo.sitemap_xml, methods=["GET", "HEAD"]),
+    *[
+        Route(path, stable_page, methods=["GET"], name=f"page-{slug}")
+        for slug, path in PAGE_PATHS.items()
     ],
-)
+]
+
+try:
+    app = st.App(
+        SCRIPT_PATH,
+        routes=APP_ROUTES,
+        middleware=[Middleware(seo.SeoHeadMiddleware)],
+    )
+except TypeError:
+    # Older Streamlit without the middleware option: keep the site running.
+    app = st.App(SCRIPT_PATH, routes=APP_ROUTES)
 
 if __name__ == "__main__":
     app.run()
