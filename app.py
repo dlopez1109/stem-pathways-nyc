@@ -18642,6 +18642,146 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] *::after { animation: none !important; }
     }
 
+
+    /* ============================================================
+       MODERN_UI_V5: sidebar with icons, tighter rhythm, glass cards
+       ============================================================ */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] {
+        background:
+            radial-gradient(420px 280px at 0% 0%, rgba(45, 212, 191, 0.16), transparent 70%),
+            radial-gradient(360px 300px at 100% 100%, rgba(14, 165, 183, 0.10), transparent 70%),
+            linear-gradient(180deg, #11403B 0%, #0B2B28 100%) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] [data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {
+        gap: 3px !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] [data-testid="stElementContainer"]:has(> hr),
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] [data-testid="stElementContainer"]:has(hr) {
+        display: none !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-sidebar-brand {
+        margin-bottom: 14px !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-sidebar-accent {
+        height: 2px !important;
+        border: 0 !important;
+        background: linear-gradient(90deg, transparent, #2DD4BF, transparent) !important;
+        opacity: 0.8 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-side-user { margin-bottom: 10px !important; }
+
+    /* Section labels act as the separators now */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-nav-section {
+        margin: 18px 0 6px 12px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        font-size: 0.66rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.16em !important;
+        color: rgba(255, 255, 255, 0.42) !important;
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.42) !important;
+    }
+
+    /* Menu items */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .stButton button {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 11px !important;
+        width: 100% !important;
+        min-height: 40px !important;
+        padding: 0 12px !important;
+        text-align: left !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .stButton button [data-testid="stIconMaterial"] {
+        flex: 0 0 auto !important;
+        font-size: 20px !important;
+        color: rgba(255, 255, 255, 0.55) !important;
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.55) !important;
+        transition: transform 0.18s ease, color 0.18s ease !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .stButton button [data-testid="stMarkdownContainer"] p {
+        margin: 0 !important;
+        font-size: 0.92rem !important;
+        line-height: 1.2 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .stButton button[kind="secondary"]:hover [data-testid="stIconMaterial"] {
+        color: #5EEAD4 !important;
+        -webkit-text-fill-color: #5EEAD4 !important;
+        transform: translateX(2px) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .stButton button[kind="primary"] [data-testid="stIconMaterial"] {
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+    }
+
+    /* Sign out: quiet until hovered */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_sign_out button * {
+        color: rgba(255, 255, 255, 0.6) !important;
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.6) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_sign_out button:hover {
+        background: rgba(248, 113, 113, 0.14) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_sign_out button:hover * {
+        color: #FCA5A5 !important;
+        -webkit-text-fill-color: #FCA5A5 !important;
+    }
+
+    /* Contact card and footer line */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-contact-card {
+        margin-top: 22px !important;
+        padding: 14px 16px !important;
+        border-radius: 16px !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.09) !important;
+        box-shadow: none !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-contact-title {
+        font-size: 0.86rem !important;
+        font-weight: 750 !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-contact-text {
+        margin: 4px 0 8px !important;
+        font-size: 0.78rem !important;
+        line-height: 1.45 !important;
+        color: rgba(255, 255, 255, 0.62) !important;
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.62) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-contact-email {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        font-size: 0.8rem !important;
+        font-weight: 650 !important;
+        color: #5EEAD4 !important;
+        -webkit-text-fill-color: #5EEAD4 !important;
+        text-decoration: none !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-contact-email::after {
+        content: "→" !important;
+        transition: transform 0.18s ease !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-contact-email:hover::after { transform: translateX(3px) !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+        margin-top: 10px !important;
+        text-align: center !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+        font-size: 0.66rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.18em !important;
+        text-transform: uppercase !important;
+        color: rgba(255, 255, 255, 0.36) !important;
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.36) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+    }
+
     </style>
     """
 
@@ -19256,6 +19396,24 @@ def render_start_here_checklist(profile, saved_apps, favorites):
             st.rerun()
 
 
+# Material icons for the sidebar menu (bundled with Streamlit, no download).
+SIDEBAR_NAV_ICONS = {
+    "Dashboard": ":material/space_dashboard:",
+    "My STEM Pathway": ":material/explore:",
+    "Opportunities": ":material/travel_explore:",
+    "Deadline Calendar": ":material/calendar_month:",
+    "College Suggestions": ":material/school:",
+    "Projects": ":material/lightbulb:",
+    "Resources": ":material/menu_book:",
+    "My Applications": ":material/assignment_turned_in:",
+    "My Favorite Colleges": ":material/star:",
+    "GPA Calculator": ":material/calculate:",
+    "Feedback": ":material/chat_bubble:",
+    "My Profile": ":material/person:",
+    "Admin Dashboard": ":material/admin_panel_settings:",
+}
+
+
 def sidebar_nav_button(
     label,
     page_name,
@@ -19269,7 +19427,7 @@ def sidebar_nav_button(
     if st.button(
         label,
         use_container_width=True,
-        icon=None,
+        icon=SIDEBAR_NAV_ICONS.get(page_name),
         type=(
             "primary"
             if is_active
@@ -39454,7 +39612,7 @@ with st.sidebar:
     if st.button(
         T("Sign Out"),
         key="nav_v3_sign_out",
-        icon=None,
+        icon=":material/logout:",
         use_container_width=True
     ):
 
