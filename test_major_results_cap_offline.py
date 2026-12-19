@@ -12,7 +12,9 @@ def require(fragment, message):
         raise AssertionError(message)
 
 
-require("selected = strong[:3] if strong else ranked[:3]", "results are not capped at three")
+require("selected = selected[:3]", "results are not capped at three")
+require("if len(selected) >= 3:", "results are not capped at three")
+require("major_family_key(item[0])", "near-duplicate majors are not skipped")
 require("for match_field, _match_score in top_matches[:3]:", "careers do not cover each displayed match")
 require("if len(match_careers) >= 3:", "career samples are not capped per major")
 require("seen_careers = set()", "career cards are not deduplicated")

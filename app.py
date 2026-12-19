@@ -18816,6 +18816,30 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_admin_dashboard { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E"); }
     html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_sign_out { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3'/%3E%3Cpath d='M10 17l-5-5 5-5'/%3E%3Cpath d='M5 12h11'/%3E%3C/svg%3E"); }
 
+
+    /* ============================================================
+       LANDING_NAV_V2: full-width rectangular top bar
+       ============================================================ */
+    html body .stApp:has(.sp-landing-hero) [data-testid="stMain"] .sp-landing-hero .sp-landing-nav {
+        width: 100vw !important;
+        max-width: none !important;
+        margin: -8px 0 56px calc(50% - 50vw) !important;
+        padding: 14px max(28px, calc(50vw - 560px)) !important;
+        border-radius: 0 !important;
+        border: 0 !important;
+        border-top: 1px solid rgba(14, 124, 111, 0.10) !important;
+        border-bottom: 1px solid rgba(14, 124, 111, 0.14) !important;
+        background: rgba(255, 255, 255, 0.82) !important;
+        box-shadow: 0 6px 24px rgba(11, 31, 28, 0.05) !important;
+    }
+    html body .stApp:has(.sp-landing-hero) [data-testid="stMain"] .sp-landing-hero .sp-landing-nav-link,
+    html body .stApp:has(.sp-landing-hero) [data-testid="stMain"] .sp-landing-hero .sp-landing-nav-cta {
+        border-radius: 10px !important;
+    }
+    html body .stApp:has(.sp-landing-hero) [data-testid="stMain"] .sp-landing-hero .sp-landing-nav-cta {
+        padding: 10px 20px !important;
+    }
+
     </style>
     """
 
@@ -25099,6 +25123,205 @@ CAREER_DATABASE_ADDITIONS = {'Medicine / Health Science': ['Surgeon',
  'Undecided STEM': ['Research Lab Director', 'Technology Director (IT / Engineering Manager)', 'Engineering Manager']}
 
 
+# ------------------------------------------------------------------
+# Majors: more interesting options, near-duplicate grouping, and
+# ordering by how well each major fits a student's ratings.
+# ------------------------------------------------------------------
+MAJOR_LIST_ADDITIONS = {
+    "Health Science": ["Pre-Med", "Nursing", "Neuroscience", "Biomedical Engineering", "Global Health", "Health Informatics"],
+    "Medicine / Health Science": ["Pre-Med", "Neuroscience", "Nursing", "Biomedical Engineering", "Global Health"],
+    "Medicine / Health": ["Pre-Med", "Neuroscience", "Nursing", "Biomedical Engineering", "Global Health"],
+    "Medicine / Pre-Med": ["Neuroscience", "Biochemistry", "Biomedical Engineering", "Nursing"],
+    "Public Health": ["Global Health", "Health Informatics", "Nursing", "Health Policy"],
+    "Biomedical Science": ["Neuroscience", "Pre-Med", "Biomedical Engineering", "Genetics"],
+    "Biology": ["Neuroscience", "Genetics", "Bioinformatics", "Marine Biology", "Pre-Med"],
+    "Biotechnology": ["Genetics", "Bioinformatics", "Biomedical Engineering"],
+    "Neuroscience": ["Cognitive Science", "Pre-Med", "Biomedical Engineering"],
+    "Cancer Research": ["Genetics", "Bioinformatics", "Pre-Med"],
+    "Genetics / Genomics": ["Bioinformatics", "Biotechnology", "Pre-Med"],
+    "Engineering": ["Mechanical Engineering", "Electrical Engineering", "Computer Engineering", "Aerospace Engineering", "Robotics Engineering", "Biomedical Engineering"],
+    "General Engineering / Undecided Engineering": ["Mechanical Engineering", "Electrical Engineering", "Computer Engineering", "Robotics Engineering", "Biomedical Engineering"],
+    "Mechanical Engineering": ["Robotics Engineering", "Biomedical Engineering", "Energy Engineering"],
+    "Electrical Engineering": ["Computer Engineering", "Robotics Engineering", "Energy Engineering"],
+    "Computer Engineering": ["Robotics Engineering", "Computer Science", "Cybersecurity"],
+    "Civil Engineering": ["Architectural Engineering", "Urban Planning"],
+    "Chemical Engineering": ["Energy Engineering", "Biomedical Engineering", "Pharmaceutical Sciences"],
+    "Aerospace Engineering": ["Astrophysics", "Robotics Engineering"],
+    "Computer Science": ["Artificial Intelligence", "Computer Engineering", "Human-Computer Interaction", "Game Design", "Data Science"],
+    "Software Engineering": ["Artificial Intelligence", "Game Design", "Cybersecurity"],
+    "Artificial Intelligence": ["Machine Learning", "Robotics Engineering", "Cognitive Science"],
+    "Machine Learning": ["Data Science", "Robotics Engineering", "Cognitive Science"],
+    "Data Science": ["Artificial Intelligence", "Bioinformatics", "Business Analytics", "Health Informatics"],
+    "Physics": ["Astrophysics", "Aerospace Engineering", "Electrical Engineering", "Nuclear Engineering"],
+    "Applied Physics": ["Electrical Engineering", "Nuclear Engineering"],
+    "Chemistry": ["Biochemistry", "Pharmaceutical Sciences", "Materials Science / Engineering", "Forensic Science"],
+    "Mathematics": ["Computer Science", "Financial Mathematics", "Operations Research", "Data Science", "Economics"],
+    "Applied Mathematics": ["Financial Mathematics", "Operations Research", "Data Science"],
+    "Statistics": ["Actuarial Science", "Biostatistics", "Economics"],
+    "Business": ["Finance", "Business Analytics", "Entrepreneurship", "Marketing", "Information Systems"],
+    "Entrepreneurship": ["Marketing", "Business Analytics", "Computer Science"],
+    "Finance": ["Financial Engineering", "Accounting", "FinTech", "Data Science"],
+    "Economics": ["Finance", "Data Science", "Public Policy"],
+    "Environmental Science": ["Climate Science", "Marine Science", "Energy Engineering", "Ecology"],
+    "Earth / Climate Science": ["Energy Engineering", "Oceanography"],
+    "Information Systems": ["Business Analytics", "Cybersecurity"],
+}
+
+# Interest areas (the 1-10 ratings) each major draws on.
+MAJOR_INTEREST_TAGS = {
+    "Biomedical Engineering": ("engineering", "health", "life"),
+    "Bioengineering": ("engineering", "life", "health"),
+    "Neuroscience": ("life", "health"),
+    "Nursing": ("health",),
+    "Pre-Med": ("health", "life"),
+    "Global Health": ("health",),
+    "Health Policy": ("health", "business"),
+    "Health Informatics": ("health", "computing", "data_ai"),
+    "Public Health": ("health",),
+    "Epidemiology": ("health", "math", "data_ai"),
+    "Pharmacy": ("health", "physical"),
+    "Pharmaceutical Sciences": ("health", "physical", "life"),
+    "Biology": ("life",),
+    "Genetics": ("life", "health"),
+    "Bioinformatics": ("life", "computing", "data_ai"),
+    "Computational Biology": ("life", "computing", "math"),
+    "Biostatistics": ("math", "health", "data_ai"),
+    "Biochemistry": ("life", "physical"),
+    "Molecular Biology": ("life",),
+    "Marine Biology": ("life",),
+    "Biotechnology": ("life", "engineering", "health"),
+    "Mechanical Engineering": ("engineering", "physical"),
+    "Electrical Engineering": ("engineering", "physical", "computing"),
+    "Computer Engineering": ("engineering", "computing"),
+    "Electrical and Computer Engineering": ("engineering", "computing"),
+    "Aerospace Engineering": ("engineering", "physical"),
+    "Robotics Engineering": ("engineering", "computing", "data_ai"),
+    "Mechatronics": ("engineering", "computing"),
+    "Civil Engineering": ("engineering",),
+    "Architectural Engineering": ("engineering",),
+    "Environmental Engineering": ("engineering", "physical"),
+    "Energy Engineering": ("engineering", "physical"),
+    "Chemical Engineering": ("engineering", "physical"),
+    "Materials Science / Engineering": ("engineering", "physical"),
+    "Industrial Engineering": ("engineering", "business", "math"),
+    "Systems Engineering": ("engineering", "computing"),
+    "Nuclear Engineering": ("engineering", "physical"),
+    "Engineering Physics": ("engineering", "physical", "math"),
+    "Computer Science": ("computing", "math"),
+    "Software Engineering": ("computing",),
+    "Cybersecurity": ("computing",),
+    "Artificial Intelligence": ("computing", "data_ai", "math"),
+    "Machine Learning": ("data_ai", "computing", "math"),
+    "Data Science": ("data_ai", "math", "computing"),
+    "Statistics": ("math", "data_ai"),
+    "Human-Computer Interaction": ("computing", "business"),
+    "Game Design": ("computing",),
+    "Game Development": ("computing",),
+    "Cognitive Science": ("computing", "health", "life"),
+    "Physics": ("physical", "math"),
+    "Applied Physics": ("physical", "engineering"),
+    "Astrophysics": ("physical", "math"),
+    "Astronomy": ("physical",),
+    "Chemistry": ("physical",),
+    "Forensic Science": ("physical", "life"),
+    "Mathematics": ("math",),
+    "Applied Mathematics": ("math", "engineering"),
+    "Actuarial Science": ("math", "finance"),
+    "Operations Research": ("math", "business", "engineering"),
+    "Financial Mathematics": ("math", "finance"),
+    "Financial Engineering": ("finance", "math", "engineering"),
+    "Quantitative Finance": ("finance", "math"),
+    "FinTech": ("finance", "computing"),
+    "Finance": ("finance", "business"),
+    "Economics": ("finance", "math"),
+    "Public Policy": ("finance", "business"),
+    "Accounting": ("finance", "business"),
+    "Business Analytics": ("business", "data_ai"),
+    "Business Administration": ("business",),
+    "Entrepreneurship": ("business",),
+    "Marketing": ("business",),
+    "Information Systems": ("business", "computing"),
+    "Management Information Systems": ("business", "computing"),
+    "Supply Chain Management": ("business", "engineering"),
+    "Climate Science": ("physical", "data_ai"),
+    "Environmental Science": ("physical", "life"),
+    "Marine Science": ("life", "physical"),
+    "Ecology": ("life",),
+    "Oceanography": ("physical", "life"),
+}
+
+# Broad or catch-all names; shown, but after more specific majors.
+GENERIC_MAJOR_NAMES = {
+    "general engineering", "engineering", "undecided engineering", "health science",
+    "business administration", "business", "management", "general stem",
+    "general science", "liberal arts and sciences", "undeclared stem", "exploratory stem",
+}
+
+# Directions that are near-duplicates of each other; show at most one.
+MAJOR_FAMILIES = (
+    {"Health Science", "Medicine / Health Science", "Medicine / Health", "Medicine / Pre-Med"},
+    {"Biomedical Engineering", "Bioengineering"},
+    {"Artificial Intelligence", "Machine Learning"},
+    {"Computer Science", "Software Engineering", "Web Development"},
+    {"Information Technology / Information Science", "Information Systems", "Management Information Systems"},
+    {"Financial Engineering", "Quantitative Finance", "Quantitative Finance / Financial Engineering"},
+    {"Economics", "Quantitative Economics"},
+    {"Astronomy / Astrophysics", "Astrophysics / Astronomy", "Space Science"},
+    {"Earth / Climate Science", "Earth Science / Geoscience", "Earth Science", "Geology"},
+    {"Climate Science", "Meteorology / Atmospheric Science"},
+    {"Materials Science / Engineering", "Materials Science"},
+    {"Physics", "Applied Physics", "Engineering Physics"},
+    {"Mechatronics", "Robotics"},
+    {"Civil Engineering", "Structural Engineering", "Construction Engineering"},
+    {"Psychology / Cognitive Science", "Cognitive Science"},
+    {"Environmental Science", "Environmental Studies / Sustainability", "Sustainability"},
+    {"Operations Management", "Supply Chain Management"},
+    {"Biomedical Science", "Biology", "Molecular Biology"},
+    {"General / Interdisciplinary STEM", "General STEM / Interdisciplinary", "STEM / General Science", "Undecided STEM"},
+    {"Engineering", "General Engineering / Undecided Engineering"},
+)
+
+
+def major_family_key(field):
+    """Same key for near-duplicate directions (e.g. AI and Machine Learning)."""
+
+    name = str(field or "").strip()
+    for index, family in enumerate(MAJOR_FAMILIES):
+        if name in family:
+            return f"family-{index}"
+    return name.casefold()
+
+
+def personalize_major_list(majors, interest_ratings=None, limit=5):
+    """Order a direction's majors so the best fit for this student comes first.
+
+    Majors that draw on several of the student's highly rated areas move up
+    (for example Biomedical Engineering for a student who loves engineering
+    and health). Catch-all names move down. Returns at most `limit` names.
+    """
+
+    ratings = interest_ratings or {}
+    unique = []
+    seen = set()
+    for major in majors or []:
+        name = str(major or "").strip()
+        if name and name.casefold() not in seen:
+            seen.add(name.casefold())
+            unique.append(name)
+
+    def fit(item):
+        index, name = item
+        tags = MAJOR_INTEREST_TAGS.get(name, ())
+        values = sorted((int(ratings.get(tag, 0) or 0) for tag in tags), reverse=True)
+        best = values[0] if values else 0
+        extra = sum(value for value in values[1:] if value >= 6)
+        generic = name.casefold() in GENERIC_MAJOR_NAMES
+        return -(best * 2.0 + extra * 1.5 - index * 0.6 - (8 if generic else 0))
+
+    ordered = [name for _, name in sorted(enumerate(unique), key=fit)]
+    return ordered[: max(1, int(limit))]
+
+
 def career_median_salary_lookup(careers_df):
     """career name (lowercase) -> median salary, for ordering career lists."""
 
@@ -25142,6 +25365,15 @@ def expand_career_database(database, careers_df):
                 ordered = known
             ordered.sort(key=lambda name: -salaries.get(str(name).strip().casefold(), 0))
         info["careers"] = ordered
+        original = list(info.get("majors") or [])
+        additions = list(MAJOR_LIST_ADDITIONS.get(section, []))
+        majors = []
+        # Keep the direction's own name first, then the more interesting
+        # additions, then the rest of the original list.
+        for name in original[:1] + additions + original[1:]:
+            if name and name.casefold() not in {m.casefold() for m in majors}:
+                majors.append(name)
+        info["majors"] = majors
     return database
 
 
@@ -33055,6 +33287,168 @@ def compute_opportunity_fit_score(opportunity, profile, potential_majors=None):
         "eligibility": eligibility,
         "match_score_explanation": MATCH_SCORE_EXPLANATION,
     }
+
+
+# Well-known programs with strong outcomes for students (ranked higher in
+# Best matches when they fit the student).
+STANDOUT_OPPORTUNITY_NAMES = frozenset({
+    "Simons Summer Research Program",
+    "Garcia Summer Research Program",
+    "Rockefeller Summer Science Research Program",
+    "MSK Summer Student Program",
+    "MITES Summer",
+    "Research Science Institute (RSI) at MIT",
+    "MIT THINK Scholars Program",
+    "Regeneron Science Talent Search",
+    "Cooper Union Summer STEM",
+    "Columbia SHAPE",
+    "NYU ARISE",
+    "NYU GSTEM Summer Research Program",
+    "AMNH Science Research Mentoring Program (SRMP)",
+    "Princeton AI4ALL",
+    "Google Code Next — New York City",
+    "Girls Who Code Summer Programs",
+    "SEO Scholars (New York City)",
+    "QuestBridge College Prep Scholars Program",
+    "LEDA Scholars Program",
+    "Thrive Scholars",
+    "Coca-Cola Scholars Program",
+    "Jack Kent Cooke Foundation College Scholarship",
+    "MIT Beaver Works Summer Institute",
+    "Summer Science Program",
+    "PROMYS",
+    "Ross Mathematics Program",
+    "Anson L. Clark Scholars Program",
+    "NASA OSTEM Internships",
+    "NIH Summer Internship Program (High School)",
+    "Mount Sinai High School Nursing Pathway Program",
+    "Cold Spring Harbor Laboratory Partners for the Future",
+    "Jackson Laboratory Summer Student Program",
+    "Brookhaven National Laboratory High School Research Program (HSRP)",
+    "Regeneron International Science and Engineering Fair (ISEF)",
+    "MIT PRIMES-USA",
+    "Stanford Institutes of Medicine Summer Research Program (SIMR)",
+    "Boston University RISE",
+    "Carnegie Mellon SAMS",
+    "Yale Young Global Scholars — Innovations in Science & Technology",
+    "Columbia Engineering the Next Generation (ENG)",
+    "MSK Science Enrichment Program (SEP)",
+    "Columbia Science Honors Program",
+    "Einstein–Montefiore Summer High School Research Program",
+    "NewYork-Presbyterian Summer STEM Program (Surgery, Trauma & Emergency Medicine)",
+    "MSK Healthcare Youth Accelerator Apprenticeship",
+    "All Star Code Summer Intensive",
+    "Opportunity Network Fellows Program",
+    "High School Fed Challenge",
+    "Conrad Challenge",
+    "MathWorks Math Modeling Challenge",
+    "U.S. Physics Olympiad (F=ma / USAPhO)",
+})
+
+SELECTIVITY_STAR_POINTS = {5: 18, 4: 12, 3: 6, 2: 0, 1: -8}
+
+
+def opportunity_quality_points(opportunity, profile=None):
+    """Extra ranking points for selective, well-known, affordable programs.
+
+    Used only to order Best matches; it never changes the match score shown
+    to students or anyone's eligibility.
+    """
+
+    points = 0
+    try:
+        stars = int(float(opportunity.get("selectivity_stars")))
+    except (TypeError, ValueError):
+        stars = 3
+    points += SELECTIVITY_STAR_POINTS.get(stars, 6)
+    if str(opportunity.get("name") or "").strip() in STANDOUT_OPPORTUNITY_NAMES:
+        points += 8
+    try:
+        bucket, aid_available = opportunity_money_info(opportunity)
+    except Exception:
+        bucket, aid_available = "unknown", False
+    needs_support = bool((profile or {}).get("financial_support"))
+    if bucket in {"free", "stipend"}:
+        points += 7 if needs_support else 4
+    elif bucket == "costs" and not aid_available:
+        points -= 6 if needs_support else 3
+    return points
+
+
+GENERAL_OPPORTUNITY_FIELD_TOKENS = frozenset({
+    "any major", "all fields", "general high school", "college preparation",
+    "college access", "leadership", "career exploration",
+})
+
+
+def opportunity_focus_points(opportunity, profile=None, potential_majors=None):
+    """How central the student's interests are to a program (ranking only).
+
+    Programs often list many subjects, so a loose match says little. A match
+    in the program's first three subjects counts most; a program that does
+    not include the student's interests at all moves down. College-access
+    programs open to every major stay in the middle.
+    """
+
+    interests = list((profile or {}).get("interests") or []) + list(potential_majors or [])
+    try:
+        wanted = {str(item).casefold() for item in expand_stem_fields(interests)}
+    except Exception:
+        wanted = {str(item).casefold() for item in interests}
+    wanted.discard("")
+    tokens = [
+        token.strip()
+        for token in str(opportunity.get("fields") or "").split(";")
+        if token.strip()
+    ]
+    if not tokens or not wanted:
+        return 0
+
+    def token_hits(token):
+        names = {token.casefold()}
+        try:
+            names.add(str(canonicalize_stem_field(token) or "").casefold())
+            names.update(
+                str(area).casefold() for area in research_areas_from_fields(token)
+            )
+        except Exception:
+            pass
+        names.discard("")
+        return bool(names & wanted)
+
+    if any(token_hits(token) for token in tokens[:3]):
+        return 22
+    if any(token.casefold() in GENERAL_OPPORTUNITY_FIELD_TOKENS for token in tokens[:3]):
+        return 8
+    if any(token_hits(token) for token in tokens[3:]):
+        return 4
+    return -22
+
+
+def pick_varied_best_matches(ranked_matches, limit=8, per_type=3):
+    """Keep the strongest matches while mixing program types and organizers."""
+
+    picked = []
+    type_counts = {}
+    organizers = set()
+    leftovers = []
+    for scored, opportunity in ranked_matches:
+        kind = str(opportunity.get("opportunity_type") or "Other").strip() or "Other"
+        organizer = str(opportunity.get("organization") or "").strip().casefold()
+        if type_counts.get(kind, 0) >= per_type or (organizer and organizer in organizers):
+            leftovers.append((scored, opportunity))
+            continue
+        picked.append((scored, opportunity))
+        type_counts[kind] = type_counts.get(kind, 0) + 1
+        if organizer:
+            organizers.add(organizer)
+        if len(picked) >= limit:
+            return picked
+    for item in leftovers:
+        if len(picked) >= limit:
+            break
+        picked.append(item)
+    return picked
 
 
 def score_best_match_opportunity(opportunity, profile, potential_majors=None):
@@ -42511,15 +42905,22 @@ elif page == "My STEM Pathway":
             # focused: show no more than three potential directions. Mixed
             # answers can therefore surface several valid paths without an
             # overwhelming five-card result set.
-            selected = strong[:3] if strong else ranked[:3]
-            if len(selected) < 3:
-                selected_fields = {field for field, _ in selected}
-                selected.extend(
-                    item
-                    for item in ranked
-                    if item[0] not in selected_fields and item[1] > 0
-                )
-                selected = selected[:3]
+            # Skip near-duplicate directions (for example AI and Machine
+            # Learning) so the three results show real variety.
+            selected = []
+            used_families = set()
+            for pool in ((strong or ranked), ranked):
+                for item in pool:
+                    if len(selected) >= 3:
+                        break
+                    if item[1] <= 0 and selected:
+                        continue
+                    family = major_family_key(item[0])
+                    if family in used_families:
+                        continue
+                    used_families.add(family)
+                    selected.append(item)
+            selected = selected[:3]
 
             st.session_state.career_results = selected
             st.session_state.career_match_reasons = {
@@ -42589,7 +42990,16 @@ elif page == "My STEM Pathway":
                 title,
                 percentage,
                 explanation,
-                majors=major_info.get("majors"),
+                majors=personalize_major_list(
+                    [
+                        name
+                        for name in (major_info.get("majors") or [])
+                        if name == field
+                        or name not in {other for other, _ in top_matches[:3]}
+                    ],
+                    interest_ratings,
+                    limit=5,
+                ),
             )
             if badge_label:
                 rank_html = (
@@ -42646,7 +43056,11 @@ elif page == "My STEM Pathway":
 
         top_field_name = top_matches[0][0]
         recommended_major_name = (
-            (top_info.get("majors") or [top_field_name])[0]
+            personalize_major_list(
+                top_info.get("majors") or [top_field_name],
+                interest_ratings,
+                limit=1,
+            )[0]
             if isinstance(top_info, dict)
             else top_field_name
         )
@@ -43601,19 +44015,29 @@ elif page == "Opportunities":
 
                 best_matches.append((scored, candidate))
 
-            best_matches.sort(
-                key=lambda item: (
-                    0 if item[0]["eligibility_status"] == "eligible" else 1,
-                    OPPORTUNITY_STATUS_SORT_RANK.get(
-                        opportunity_window_status(item[1]),
-                        1,
-                    ),
-                    0 if item[0].get("fit_score") is not None else 1,
-                    -int(item[0]["rank_score"]),
-                    str(item[1].get("name") or ""),
+            status_points = {"OPEN NOW": 6, "UPCOMING": 3, "CLOSED": -40}
+
+            def best_match_rank(item):
+                scored, candidate = item
+                fit = scored.get("fit_score")
+                base = int(fit) if fit is not None else int(scored.get("rank_score") or 0) // 2
+                total = (
+                    base
+                    + opportunity_quality_points(candidate, profile)
+                    + opportunity_focus_points(candidate, profile, potential_majors)
+                    + status_points.get(opportunity_window_status(candidate), 0)
                 )
-            )
-            best_matches = best_matches[:6]
+                # Confirmed eligibility is a bonus, not a hard first rule, so a
+                # well-matched program with one unlisted detail is not buried
+                # under unrelated ones. Hard conflicts were already removed.
+                if scored["eligibility_status"] == "eligible":
+                    total += 10
+                return (-total, str(candidate.get("name") or ""))
+
+            best_matches.sort(key=best_match_rank)
+            # Selective, well-known programs that fit rank first, mixed across
+            # program types so students see research, competitions, and more.
+            best_matches = pick_varied_best_matches(best_matches, limit=8)
 
             if not best_matches:
                 if best_hidden_saved > 0:
