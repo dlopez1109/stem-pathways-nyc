@@ -6920,11 +6920,11 @@ st.markdown(
         max-width: 100%;
         margin: 0.75rem auto 0;
         padding: 0.85rem 1rem 0.9rem 0.95rem;
-        background: rgba(255,255,255,0.08);
-        border: 1px solid rgba(148, 185, 208, 0.28);
-        border-left: 3px solid #2DD4BF;
+        background: #F2FBF9;
+        border: 1px solid #CDEBE5;
+        border-left: 4px solid #0E7C6F;
         border-radius: 13px;
-        box-shadow: 0 4px 14px rgba(0, 12, 28, 0.16);
+        box-shadow: 0 2px 8px rgba(14, 124, 111, 0.08);
         box-sizing: border-box;
         text-align: left;
     }
@@ -6964,8 +6964,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [data-testid="stMarkdownContainer"] .sp-signup-confirm .sp-signup-confirm-title,
     .sp-signup-confirm-title {
         margin: 0 0 0.28rem !important;
-        color: #F4FBFF !important;
-        -webkit-text-fill-color: #F4FBFF !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
         font-size: 1.02rem !important;
         font-weight: 800 !important;
         line-height: 1.25 !important;
@@ -6987,8 +6987,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [data-testid="stMarkdownContainer"] .sp-signup-confirm .sp-signup-confirm-text,
     .sp-signup-confirm-text {
         margin: 0 !important;
-        color: #C9E0EE !important;
-        -webkit-text-fill-color: #C9E0EE !important;
+        color: #1F2937 !important;
+        -webkit-text-fill-color: #1F2937 !important;
         font-size: 0.9rem !important;
         font-weight: 500 !important;
         line-height: 1.45 !important;
@@ -7010,8 +7010,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [data-testid="stMarkdownContainer"] .sp-signup-confirm .sp-signup-confirm-secondary,
     .sp-signup-confirm-secondary {
         margin: 0.45rem 0 0 !important;
-        color: #B7D4E6 !important;
-        -webkit-text-fill-color: #B7D4E6 !important;
+        color: #374151 !important;
+        -webkit-text-fill-color: #374151 !important;
         font-size: 0.8rem !important;
         font-weight: 500 !important;
         line-height: 1.4 !important;
@@ -7032,8 +7032,8 @@ st.markdown(
     html body .stApp [data-testid="stMain"] [data-testid="stMarkdownContainer"] .sp-signup-confirm a,
     .sp-signup-confirm a,
     .sp-signup-confirm a:link {
-        color: #5EE7F2 !important;
-        -webkit-text-fill-color: #5EE7F2 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         font-weight: 650 !important;
         text-decoration: underline !important;
         text-underline-offset: 0.14em !important;
@@ -7042,8 +7042,8 @@ st.markdown(
 
     html body .stApp [data-testid="stMain"] .sp-signup-confirm a:visited,
     .sp-signup-confirm a:visited {
-        color: #9BE8F2 !important;
-        -webkit-text-fill-color: #9BE8F2 !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
         text-decoration: underline !important;
     }
 
@@ -7051,16 +7051,16 @@ st.markdown(
     html body .stApp [data-testid="stMain"] .sp-signup-confirm a:focus,
     .sp-signup-confirm a:hover,
     .sp-signup-confirm a:focus {
-        color: #B8F4FA !important;
-        -webkit-text-fill-color: #B8F4FA !important;
+        color: #0A5F55 !important;
+        -webkit-text-fill-color: #0A5F55 !important;
         text-decoration: underline !important;
         outline: none;
     }
 
     html body .stApp [data-testid="stMain"] .sp-signup-confirm a:active,
     .sp-signup-confirm a:active {
-        color: #7FE0EC !important;
-        -webkit-text-fill-color: #7FE0EC !important;
+        color: #0A5F55 !important;
+        -webkit-text-fill-color: #0A5F55 !important;
     }
 
     .sp-auth-error {
