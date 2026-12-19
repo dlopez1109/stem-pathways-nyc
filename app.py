@@ -495,7 +495,9 @@ def _global_css_script(css_html):
     css = re.sub(r"/\*[\s\S]*?\*/", "", css)
     css = re.sub(r"\s+", " ", css).strip()
     version = hashlib.sha1(css.encode("utf-8")).hexdigest()[:12]
-    payload = json.dumps(css).replace("</", "<\\/")
+    # Escape every "<" so the page's HTML cleaner never mistakes CSS text
+    # such as syntax: "<number>" for a tag and drops the whole script.
+    payload = json.dumps(css).replace("<", "\\u003c")
     script = (
         "<script>(function(){"
         "var v='" + version + "';"
