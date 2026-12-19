@@ -18782,6 +18782,40 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
     }
 
+
+    /* ============================================================
+       SIDEBAR_ICONS_V1: drawn icons (no icon font needed)
+       ============================================================ */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] [class*="st-key-nav_v3_"] button::before {
+        content: "" !important;
+        display: block !important;
+        flex: 0 0 20px !important;
+        width: 20px !important;
+        height: 20px !important;
+        margin: 0 !important;
+        background-color: rgba(255, 255, 255, 0.55) !important;
+        -webkit-mask: var(--sp-nav-icon) center / 20px 20px no-repeat !important;
+        mask: var(--sp-nav-icon) center / 20px 20px no-repeat !important;
+        transition: transform 0.18s ease, background-color 0.18s ease !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] [class*="st-key-nav_v3_"] button[kind="secondary"]:hover::before { background-color: #5EEAD4 !important; transform: translateX(2px) !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] [class*="st-key-nav_v3_"] button[kind="primary"]::before { background-color: #0E7C6F !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_sign_out button:hover::before { background-color: #FCA5A5 !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_dashboard { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='9' rx='2'/%3E%3Crect x='14' y='3' width='7' height='5' rx='2'/%3E%3Crect x='14' y='12' width='7' height='9' rx='2'/%3E%3Crect x='3' y='16' width='7' height='5' rx='2'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_stem_pathway { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M15.5 8.5l-2 5-5 2 2-5z'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_opportunities { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_deadline_calendar { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M8 3v4M16 3v4M3 10h18'/%3E%3Cpath d='M8 14h3v3H8z'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_college_suggestions { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9l10-5 10 5-10 5z'/%3E%3Cpath d='M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5'/%3E%3Cpath d='M22 9v6'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_projects { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4'/%3E%3Cpath d='M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2h5c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_resources { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z'/%3E%3Cpath d='M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_applications { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='2.5'/%3E%3Cpath d='M9 3v2h6V3'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_favorite_colleges { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_gpa_calculator { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='2.5' width='14' height='19' rx='2.5'/%3E%3Cpath d='M8 6.5h8v3H8z'/%3E%3Cpath d='M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_feedback { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z'/%3E%3Cpath d='M8.5 11h.01M12 11h.01M15.5 11h.01'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_my_profile { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.3-4 4.4-6 8-6s6.7 2 8 6'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_admin_dashboard { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E"); }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_sign_out { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3'/%3E%3Cpath d='M10 17l-5-5 5-5'/%3E%3Cpath d='M5 12h11'/%3E%3C/svg%3E"); }
+
     </style>
     """
 
@@ -19396,24 +19430,6 @@ def render_start_here_checklist(profile, saved_apps, favorites):
             st.rerun()
 
 
-# Material icons for the sidebar menu (bundled with Streamlit, no download).
-SIDEBAR_NAV_ICONS = {
-    "Dashboard": ":material/space_dashboard:",
-    "My STEM Pathway": ":material/explore:",
-    "Opportunities": ":material/travel_explore:",
-    "Deadline Calendar": ":material/calendar_month:",
-    "College Suggestions": ":material/school:",
-    "Projects": ":material/lightbulb:",
-    "Resources": ":material/menu_book:",
-    "My Applications": ":material/assignment_turned_in:",
-    "My Favorite Colleges": ":material/star:",
-    "GPA Calculator": ":material/calculate:",
-    "Feedback": ":material/chat_bubble:",
-    "My Profile": ":material/person:",
-    "Admin Dashboard": ":material/admin_panel_settings:",
-}
-
-
 def sidebar_nav_button(
     label,
     page_name,
@@ -19427,7 +19443,7 @@ def sidebar_nav_button(
     if st.button(
         label,
         use_container_width=True,
-        icon=SIDEBAR_NAV_ICONS.get(page_name),
+        icon=None,
         type=(
             "primary"
             if is_active
@@ -39612,7 +39628,7 @@ with st.sidebar:
     if st.button(
         T("Sign Out"),
         key="nav_v3_sign_out",
-        icon=":material/logout:",
+        icon=None,
         use_container_width=True
     ):
 
