@@ -16,7 +16,8 @@ require("selected = selected[:3]", "results are not capped at three")
 require("if len(selected) >= 3:", "results are not capped at three")
 require("major_family_key(item[0])", "near-duplicate majors are not skipped")
 require("for match_field, _match_score in top_matches[:3]:", "careers do not cover each displayed match")
-require("if len(match_careers) >= 3:", "career samples are not capped per major")
+require("pick_tiered_careers(", "careers are not picked across education levels")
+require("count=6,", "each major does not show six careers")
 require("seen_careers = set()", "career cards are not deduplicated")
 
 if "strong[:5]" in SOURCE or "top_matches[3:5]" in SOURCE:

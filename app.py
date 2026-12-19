@@ -19578,6 +19578,41 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='2.5'/%3E%3Cpath d='M9 3v2h6V3'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E") center / contain no-repeat !important;
     }
 
+    /* CAREER_TIERS_V1: careers grouped per major, education level badges */
+    html body .stApp [data-testid="stMain"] .sp-career-group { margin: 0 0 30px !important; }
+    html body .stApp [data-testid="stMain"] .sp-career-group-head {
+        display: flex !important; flex-wrap: wrap !important; align-items: baseline !important;
+        justify-content: space-between !important; gap: 6px 14px !important;
+        margin: 6px 0 12px !important; padding-bottom: 8px !important;
+        border-bottom: 1px solid #DCE8E5 !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-career-group-title {
+        margin: 0 !important; padding: 0 !important; font-size: 1.3rem !important;
+        font-weight: 800 !important; letter-spacing: -0.02em !important; color: #0E3B43 !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-career-group-sub {
+        font-size: 0.82rem !important; font-weight: 700 !important; color: #5B6B70 !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-career-tier {
+        display: inline-block !important; align-self: flex-start !important;
+        font-size: 0.72rem !important; font-weight: 800 !important; letter-spacing: 0.06em !important;
+        text-transform: uppercase !important; padding: 4px 10px !important;
+        border-radius: 999px !important; margin-bottom: 8px !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-career-tier-0 { background: #EDE9FE !important; color: #5B21B6 !important; }
+    html body .stApp [data-testid="stMain"] .sp-career-tier-1 { background: #DBEAFE !important; color: #1D4ED8 !important; }
+    html body .stApp [data-testid="stMain"] .sp-career-tier-2 { background: #DCFCE7 !important; color: #15803D !important; }
+    html body .stApp [data-testid="stMain"] .sp-career-group .sp-career-explore-grid {
+        display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-career-group .sp-career-explore-highlight-grid { grid-template-columns: 1fr !important; }
+    @media (max-width: 1180px) {
+        html body .stApp [data-testid="stMain"] .sp-career-group .sp-career-explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
+    @media (max-width: 760px) {
+        html body .stApp [data-testid="stMain"] .sp-career-group .sp-career-explore-grid { grid-template-columns: 1fr !important; }
+    }
+
     </style>
     """
 
@@ -25903,6 +25938,475 @@ log_memory_check("after_data_catalogs")
 
 
 # Higher-paying careers added to each section of My STEM Pathway.
+# Doctorate and master's-level careers for every major. They are mixed
+# into each major's list so students see jobs at every education level,
+# from doctoral or professional degrees down to bachelor's-only roles.
+CAREER_TIER_PATHS = {'Electrical Engineering': ['Engineering Professor',
+                            'Patent Attorney',
+                            'Applied Physicist',
+                            'Semiconductor Device Physicist',
+                            'Computer Research Scientist'],
+ 'Computer Engineering': ['Engineering Professor',
+                          'Patent Attorney',
+                          'AI Research Scientist',
+                          'Computer Research Scientist',
+                          'Deep Learning Engineer'],
+ 'Mechanical Engineering': ['Engineering Professor',
+                            'Patent Attorney',
+                            'Applied Physicist',
+                            'Materials Research Scientist'],
+ 'Civil Engineering': ['Engineering Professor',
+                       'Patent Attorney',
+                       'Forensic Structural Engineer',
+                       'Earthquake Engineering Specialist',
+                       'Urban Planner'],
+ 'Biomedical Engineering': ['Engineering Professor',
+                            'Patent Attorney',
+                            'Medical Scientist',
+                            'Tissue Engineering Researcher',
+                            'Cellular Bioengineer'],
+ 'Chemical Engineering': ['Engineering Professor',
+                          'Patent Attorney',
+                          'Chemistry Professor',
+                          'Materials Research Scientist',
+                          'Battery Materials Scientist',
+                          'Pharmaceutical Scientist'],
+ 'Aerospace Engineering': ['Engineering Professor',
+                           'Patent Attorney',
+                           'Physicist',
+                           'Applied Physicist',
+                           'Planetary Science Researcher'],
+ 'Environmental Engineering': ['Engineering Professor',
+                               'Patent Attorney',
+                               'Environmental Science Professor',
+                               'Climate Scientist',
+                               'Hydrogeologist'],
+ 'Industrial Engineering': ['Engineering Professor',
+                            'Patent Attorney',
+                            'Mathematics Professor',
+                            'Statistician',
+                            'Operations Research Scientist'],
+ 'Robotics': ['Engineering Professor',
+              'Patent Attorney',
+              'AI Research Scientist',
+              'Computer Research Scientist',
+              'Deep Learning Engineer'],
+ 'Mechatronics': ['Engineering Professor',
+                  'Patent Attorney',
+                  'AI Research Scientist',
+                  'Applied Physicist',
+                  'Computer Research Scientist'],
+ 'Materials Science / Engineering': ['Engineering Professor',
+                                     'Patent Attorney',
+                                     'Physicist',
+                                     'Materials Research Scientist',
+                                     'Nanomaterials Scientist',
+                                     'Battery Materials Scientist'],
+ 'Nuclear Engineering': ['Engineering Professor',
+                         'Patent Attorney',
+                         'Physicist',
+                         'Nuclear Science Researcher',
+                         'Nuclear Materials Analyst'],
+ 'Systems Engineering': ['Engineering Professor',
+                         'Patent Attorney',
+                         'AI Research Scientist',
+                         'Computer Research Scientist',
+                         'Statistician'],
+ 'Engineering Physics': ['Engineering Professor',
+                         'Patent Attorney',
+                         'Physicist',
+                         'Applied Physicist',
+                         'Quantum Technology Researcher'],
+ 'Bioengineering': ['Engineering Professor',
+                    'Patent Attorney',
+                    'Medical Scientist',
+                    'Tissue Engineering Researcher',
+                    'Cellular Bioengineer'],
+ 'General Engineering / Undecided Engineering': ['Engineering Professor',
+                                                 'Patent Attorney',
+                                                 'Physicist',
+                                                 'Applied Physicist',
+                                                 'Materials Research Scientist'],
+ 'Engineering': ['Engineering Professor',
+                 'Patent Attorney',
+                 'Physicist',
+                 'Applied Physicist',
+                 'Materials Research Scientist'],
+ 'Computer Science': ['Computer Science Professor',
+                      'AI Research Scientist',
+                      'Computer Research Scientist',
+                      'Deep Learning Engineer',
+                      'AI Safety Analyst'],
+ 'Software Engineering': ['Computer Science Professor',
+                          'AI Research Scientist',
+                          'Computer Research Scientist',
+                          'Deep Learning Engineer'],
+ 'Artificial Intelligence': ['Computer Science Professor',
+                             'AI Research Scientist',
+                             'Computer Research Scientist',
+                             'Deep Learning Engineer',
+                             'Machine Learning Researcher',
+                             'AI Safety Analyst'],
+ 'Machine Learning': ['Computer Science Professor',
+                      'AI Research Scientist',
+                      'Computer Research Scientist',
+                      'Deep Learning Engineer',
+                      'Machine Learning Researcher',
+                      'Applied Machine Learning Scientist'],
+ 'Cybersecurity': ['Computer Science Professor',
+                   'AI Research Scientist',
+                   'Cryptography Analyst',
+                   'Computer Research Scientist'],
+ 'Data Science': ['Computer Science Professor',
+                  'AI Research Scientist',
+                  'Computer Research Scientist',
+                  'Deep Learning Engineer',
+                  'Statistician',
+                  'Applied Machine Learning Scientist'],
+ 'Information Technology / Information Science': ['Computer Science Professor',
+                                                  'AI Research Scientist',
+                                                  'Computer Research Scientist',
+                                                  'Statistician'],
+ 'Information Systems': ['Business Professor',
+                         'Computer Science Professor',
+                         'Computer Research Scientist',
+                         'Statistician'],
+ 'Management Information Systems': ['Business Professor',
+                                    'Computer Science Professor',
+                                    'Computer Research Scientist',
+                                    'Statistician'],
+ 'Game Development': ['Computer Science Professor',
+                      'AI Research Scientist',
+                      'Computer Research Scientist',
+                      'Deep Learning Engineer'],
+ 'Human-Computer Interaction': ['Computer Science Professor',
+                                'Cognitive Psychologist',
+                                'Human Factors Specialist',
+                                'Cognitive Science Researcher'],
+ 'Web Development': ['Computer Science Professor',
+                     'AI Research Scientist',
+                     'Computer Research Scientist',
+                     'Deep Learning Engineer'],
+ 'Computational Science': ['Computer Science Professor',
+                           'AI Research Scientist',
+                           'Computer Research Scientist',
+                           'Deep Learning Engineer',
+                           'Computational Physicist',
+                           'Simulation Scientist'],
+ 'Biology': ['Doctor / Physician',
+             'Dentist',
+             'Veterinarian',
+             'Biology Professor',
+             'Biochemist',
+             'Medical Scientist',
+             'Physician Assistant',
+             'Molecular Biologist',
+             'Genetic Counselor', 'Clinical Research Coordinator', 'Biomedical Research Associate', 'Registered Nurse'],
+ 'Molecular Biology': ['Medical Scientist',
+                       'Biochemist',
+                       'Biology Professor',
+                       'Molecular Biologist',
+                       'Cell Biologist',
+                       'Genomics Research Scientist', 'Clinical Research Coordinator', 'Biomedical Research Associate', 'Biotech Product Development Associate'],
+ 'Biomedical Science': ['Doctor / Physician',
+                        'Medical Scientist',
+                        'Physical Therapist',
+                        'Physician Assistant',
+                        'Translational Research Scientist'],
+ 'Neuroscience': ['Neurologist',
+                  'Neuroscientist',
+                  'Clinical Psychologist',
+                  'Behavioral Neuroscience Researcher',
+                  'Cognitive Science Researcher', 'Data Scientist', 'Clinical Research Coordinator', 'Biomedical Research Associate'],
+ 'Medicine / Pre-Med': ['Surgeon',
+                        'Anesthesiologist',
+                        'Nurse Anesthetist',
+                        'Dentist',
+                        'Physician Assistant',
+                        'Nurse Practitioner', 'Hospital Administrator', 'Registered Nurse'],
+ 'Medicine / Health Science': ['Surgeon',
+                               'Anesthesiologist',
+                               'Nurse Anesthetist',
+                               'Physical Therapist',
+                               'Physician Assistant',
+                               'Nurse Practitioner', 'Hospital Administrator', 'Registered Nurse'],
+ 'Public Health': ['Doctor / Physician',
+                   'Health Sciences Professor',
+                   'Medical Scientist',
+                   'Epidemiologist',
+                   'Biostatistician',
+                   'Patient Outcomes Researcher'],
+ 'Genetics / Genomics': ['Oncologist',
+                         'Biochemist',
+                         'Medical Scientist',
+                         'Genetic Counselor',
+                         'Genomics Research Scientist',
+                         'Geneticist', 'Clinical Research Coordinator', 'Biomedical Research Associate', 'Data Scientist'],
+ 'Biotechnology': ['Biochemist',
+                   'Medical Scientist',
+                   'Patent Attorney',
+                   'Translational Research Scientist',
+                   'Molecular Diagnostics Scientist', 'Clinical Research Coordinator', 'Biomedical Research Associate', 'Biotech Product Development Associate'],
+ 'Bioinformatics / Computational Biology': ['Medical Scientist',
+                                            'Biology Professor',
+                                            'Computational Biologist',
+                                            'Systems Biology Analyst',
+                                            'Biostatistician'],
+ 'Psychology / Cognitive Science': ['Clinical Psychologist',
+                                    'Cognitive Psychologist',
+                                    'Psychology Professor',
+                                    'Industrial-Organizational Psychologist',
+                                    'Human Factors Specialist'],
+ 'Cognitive Science': ['Cognitive Psychologist',
+                       'Psychology Professor',
+                       'Cognitive Science Researcher',
+                       'Human Factors Specialist'],
+ 'Pharmacy / Pharmaceutical Science': ['Pharmacist',
+                                       'Medical Scientist',
+                                       'Health Sciences Professor',
+                                       'Pharmaceutical Scientist',
+                                       'Clinical Pharmacologist Researcher', 'Chemist', 'Clinical Research Coordinator', 'Biomedical Research Associate'],
+ 'Biochemistry': ['Dentist',
+                  'Biochemist',
+                  'Medical Scientist',
+                  'Protein Biochemist',
+                  'Analytical Biochemist', 'Chemist', 'Analytical Chemist', 'Clinical Research Coordinator'],
+ 'Health Science': ['Doctor / Physician',
+                    'Nurse Anesthetist',
+                    'Physical Therapist',
+                    'Health Sciences Professor',
+                    'Physician Assistant',
+                    'Nurse Practitioner'],
+ 'Cancer Research': ['Oncologist',
+                     'Medical Scientist',
+                     'Biochemist',
+                     'Cancer Biologist',
+                     'Tumor Immunology Researcher',
+                     'Genetic Counselor'],
+ 'Physics': ['Physicist',
+             'Experimental Physicist',
+             'Physics Professor',
+             'Applied Physicist',
+             'Quantum Technology Researcher',
+             'Computational Physicist'],
+ 'Applied Physics': ['Physicist',
+                     'Physics Professor',
+                     'Applied Physicist',
+                     'Semiconductor Device Physicist',
+                     'Applied Optics Scientist', 'Semiconductor Engineer', 'Electronics Engineer', 'Aerospace Engineer'],
+ 'Chemistry': ['Chemistry Professor',
+               'Biochemist',
+               'Patent Attorney',
+               'Pharmacist',
+               'Materials Chemist',
+               'Organic Chemist',
+               'Pharmaceutical Scientist'],
+ 'Astronomy / Astrophysics': ['Astronomer',
+                              'Physicist',
+                              'Physics Professor',
+                              'Planetary Science Researcher',
+                              'Astrophysics Data Scientist'],
+ 'Materials Science': ['Physicist',
+                       'Chemistry Professor',
+                       'Patent Attorney',
+                       'Materials Research Scientist',
+                       'Nanomaterials Scientist',
+                       'Materials Chemist'],
+ 'Nuclear Science': ['Physicist',
+                     'Physics Professor',
+                     'Nuclear Science Researcher',
+                     'Isotope Applications Scientist'],
+ 'Space Science': ['Astronomer',
+                   'Earth & Space Science Professor',
+                   'Physicist',
+                   'Planetary Science Researcher',
+                   'Remote Sensing Scientist'],
+ 'Meteorology / Atmospheric Science': ['Earth & Space Science Professor',
+                                       'Physicist',
+                                       'Atmospheric Scientist',
+                                       'Climate Scientist',
+                                       'Earth System Modeler'],
+ 'Oceanography': ['Earth & Space Science Professor',
+                  'Environmental Science Professor',
+                  'Oceanographer',
+                  'Marine Geochemist',
+                  'Marine Biologist'],
+ 'Environmental Science': ['Environmental Science Professor',
+                           'Earth & Space Science Professor',
+                           'Climate Scientist',
+                           'Hydrogeologist',
+                           'Ecologist'],
+ 'Climate Science': ['Earth & Space Science Professor',
+                     'Environmental Science Professor',
+                     'Climate Scientist',
+                     'Earth System Modeler'],
+ 'Ecology': ['Veterinarian',
+             'Environmental Science Professor',
+             'Biology Professor',
+             'Ecologist',
+             'Fisheries Scientist',
+             'Marine Biologist'],
+ 'Earth Science': ['Earth & Space Science Professor',
+                   'Environmental Science Professor',
+                   'Hydrogeologist',
+                   'Economic Geologist',
+                   'Climate Scientist'],
+ 'Geology': ['Earth & Space Science Professor',
+             'Environmental Science Professor',
+             'Economic Geologist',
+             'Hydrogeologist',
+             'Marine Geochemist'],
+ 'Sustainability': ['Environmental Science Professor',
+                    'Economics Professor',
+                    'Climate Adaptation Planner',
+                    'Climate Scientist',
+                    'Urban Planner'],
+ 'Environmental Studies / Sustainability': ['Environmental Science Professor',
+                                            'Economics Professor',
+                                            'Climate Adaptation Planner',
+                                            'Climate Scientist',
+                                            'Urban Planner'],
+ 'Marine Science': ['Veterinarian',
+                    'Earth & Space Science Professor',
+                    'Oceanographer',
+                    'Marine Biologist',
+                    'Fisheries Scientist'],
+ 'Agricultural Science': ['Veterinarian',
+                          'Agricultural Science Professor',
+                          'Geneticist',
+                          'Ecologist',
+                          'Sensory Scientist'],
+ 'Food Science': ['Agricultural Science Professor',
+                  'Biochemist',
+                  'Sensory Scientist',
+                  'Pharmaceutical Scientist'],
+ 'Mathematics': ['Mathematics Professor',
+                 'Economics Professor',
+                 'AI Research Scientist',
+                 'Mathematician',
+                 'Statistician',
+                 'Cryptography Analyst'],
+ 'Applied Mathematics': ['Mathematics Professor',
+                         'AI Research Scientist',
+                         'Mathematician',
+                         'Simulation Scientist',
+                         'Statistician'],
+ 'Statistics': ['Mathematics Professor',
+                'Medical Scientist',
+                'Statistician',
+                'Biostatistician',
+                'Survey Statistician'],
+ 'Actuarial Science': ['Mathematics Professor',
+                       'Economics Professor',
+                       'Statistician',
+                       'Mathematician'],
+ 'Operations Research': ['Mathematics Professor',
+                         'Business Professor',
+                         'Operations Research Scientist',
+                         'Statistician',
+                         'Simulation Scientist'],
+ 'Financial Engineering': ['Economics Professor',
+                           'Mathematics Professor',
+                           'Financial Engineer',
+                           'Quantitative Researcher (Finance)',
+                           'Quantitative Risk Engineer'],
+ 'Quantitative Finance': ['Economics Professor',
+                          'Business Professor',
+                          'Quantitative Researcher (Finance)',
+                          'Financial Engineer',
+                          'Market Microstructure Analyst'],
+ 'FinTech': ['Computer Science Professor',
+             'Business Professor',
+             'Financial Engineer',
+             'Computer Research Scientist',
+             'Quantitative Researcher (Finance)'],
+ 'Business Analytics': ['Business Professor',
+                        'Economics Professor',
+                        'Statistician',
+                        'Economist',
+                        'Applied Machine Learning Scientist'],
+ 'Quantitative Economics': ['Economics Professor',
+                            'Business Professor',
+                            'Quantitative Economist',
+                            'Econometric Analyst',
+                            'Statistician', 'Actuary', 'Data Scientist', 'Financial Analyst', 'Quantitative Analyst'],
+ 'Finance': ['Economics Professor',
+             'Business Professor',
+             'Financial Engineer',
+             'Quantitative Researcher (Finance)',
+             'Economist'],
+ 'Business': ['Business Professor',
+              'Economics Professor',
+              'Economist',
+              'Statistician',
+              'Financial Engineer'],
+ 'Economics': ['Economics Professor',
+               'Business Professor',
+               'Economist',
+               'Quantitative Economist',
+               'Labor Economist'],
+ 'Accounting': ['Business Professor', 'Economics Professor', 'Economist', 'Statistician'],
+ 'Entrepreneurship': ['Business Professor',
+                      'Patent Attorney',
+                      'Economist',
+                      'Computer Research Scientist'],
+ 'Supply Chain Management': ['Business Professor',
+                             'Mathematics Professor',
+                             'Operations Research Scientist',
+                             'Statistician'],
+ 'Operations Management': ['Business Professor',
+                           'Mathematics Professor',
+                           'Operations Research Scientist',
+                           'Statistician'],
+ 'Architecture': ['Architecture Professor',
+                  'Engineering Professor',
+                  'Architect',
+                  'Urban Planner',
+                  'Adaptive Reuse Designer',
+                  'Climate Adaptation Planner'],
+ 'Architectural Engineering': ['Engineering Professor',
+                               'Architecture Professor',
+                               'Architect',
+                               'Forensic Structural Engineer',
+                               'Earthquake Engineering Specialist'],
+ 'Urban Planning': ['Architecture Professor',
+                    'Economics Professor',
+                    'Urban Planner',
+                    'Housing Policy Planner',
+                    'Climate Adaptation Planner', 'Civil Engineer', 'Transportation Engineer'],
+ 'Construction Engineering': ['Engineering Professor',
+                              'Architecture Professor',
+                              'Forensic Structural Engineer',
+                              'Earthquake Engineering Specialist',
+                              'Urban Planner'],
+ 'Construction Management': ['Engineering Professor',
+                             'Business Professor',
+                             'Urban Planner',
+                             'Forensic Structural Engineer',
+                             'Architect'],
+ 'Structural Engineering': ['Engineering Professor',
+                            'Architecture Professor',
+                            'Forensic Structural Engineer',
+                            'Earthquake Engineering Specialist',
+                            'Architect'],
+ 'Industrial Design': ['Architecture Professor',
+                       'Engineering Professor',
+                       'Human Factors Specialist',
+                       'Architect'],
+ 'STEM / General Science': ['Doctor / Physician',
+                            'Physicist',
+                            'Medical Scientist',
+                            'Computer Research Scientist',
+                            'Statistician',
+                            'Physician Assistant'],
+ 'Undecided STEM': ['Doctor / Physician',
+                    'Engineering Professor',
+                    'Medical Scientist',
+                    'Computer Research Scientist',
+                    'Statistician',
+                    'Physician Assistant']}
+
+
 CAREER_DATABASE_ADDITIONS = {'Medicine / Health Science': ['Surgeon',
                                'Anesthesiologist',
                                'Physician Assistant',
@@ -26242,6 +26746,49 @@ def career_median_salary_lookup(careers_df):
     return lookup
 
 
+CAREER_TIER_LABELS = {0: "Doctorate", 1: "Master's", 2: "Bachelor's"}
+
+
+def career_education_tier(education):
+    """0 = doctoral or professional degree, 1 = master's, 2 = bachelor's."""
+
+    text = str(education or "").strip().lower()
+    if not text or text in {"nan", "none"}:
+        return 2
+    if text.startswith("master") or text.startswith("graduate"):
+        return 1
+    if text.startswith("doctoral") or "doctoral degree" in text or "clinical training" in text:
+        return 0
+    if "graduate" in text:
+        return 1
+    return 2
+
+
+def pick_tiered_careers(names, tier_lookup, exclude=None, count=6):
+    """Pick `count` careers spread across education levels.
+
+    `names` is already ordered best-first within each level. Takes up to two
+    doctorate jobs, up to two master's jobs, then bachelor's jobs, and fills
+    any gap from the other levels. Returns them ordered doctorate first.
+    """
+
+    exclude = exclude or set()
+    pools = {0: [], 1: [], 2: []}
+    for name in names:
+        key = str(name).strip().casefold()
+        if not key or key in exclude:
+            continue
+        pools[tier_lookup.get(key, 2)].append(name)
+    picked = {0: pools[0][:2], 1: pools[1][:2]}
+    picked[2] = pools[2][: max(count - len(picked[0]) - len(picked[1]), 2)]
+    total = sum(len(v) for v in picked.values())
+    for tier in (2, 1, 0):
+        while total < count and len(picked[tier]) < len(pools[tier]):
+            picked[tier].append(pools[tier][len(picked[tier])])
+            total += 1
+    return [(tier, name) for tier in (0, 1, 2) for name in picked[tier]][:count]
+
+
 BROAD_LADDER_CAREERS = {
     "engineering manager",
     "research lab director",
@@ -26269,16 +26816,22 @@ def expand_career_database(database, careers_df):
 
     salaries = career_median_salary_lookup(careers_df)
     home_field = {}
+    edu_tier = {}
     try:
-        for _, row in careers_df[["career", "field"]].dropna().iterrows():
-            home_field[str(row["career"]).strip().casefold()] = str(row["field"]).strip().casefold()
+        for _, row in careers_df[["career", "field", "education"]].iterrows():
+            key = str(row["career"]).strip().casefold()
+            home_field[key] = str(row["field"]).strip().casefold()
+            edu_tier[key] = career_education_tier(row["education"])
     except Exception:
         home_field = {}
+        edu_tier = {}
     for section, info in database.items():
         if not isinstance(info, dict):
             continue
-        names = list(info.get("careers") or []) + list(
-            CAREER_DATABASE_ADDITIONS.get(section, [])
+        names = (
+            list(info.get("careers") or [])
+            + list(CAREER_DATABASE_ADDITIONS.get(section, []))
+            + list(CAREER_TIER_PATHS.get(section, []))
         )
         seen = set()
         ordered = []
@@ -26297,10 +26850,28 @@ def expand_career_database(database, careers_df):
             # field's top three cards are real jobs in that field.
             section_key = str(section).strip().casefold()
             ordered.sort(key=lambda name: (
+                edu_tier.get(str(name).strip().casefold(), 2),
                 str(name).strip().casefold() in BROAD_LADDER_CAREERS,
-                home_field.get(str(name).strip().casefold()) != section_key,
                 -salaries.get(str(name).strip().casefold(), 0),
             ))
+            # Keep pay order for bachelor's jobs, but lead with the best-paid
+            # job from the major's own field (Mechanical Engineer for
+            # Mechanical Engineering) so the obvious job is never missing.
+            bachelors = [
+                name for name in ordered
+                if edu_tier.get(str(name).strip().casefold(), 2) == 2
+            ]
+            core = [
+                name for name in bachelors
+                if home_field.get(str(name).strip().casefold()) == section_key
+                and str(name).strip().casefold() not in BROAD_LADDER_CAREERS
+            ]
+            if core:
+                lead_word = section_key.split()[0] if section_key else ""
+                core.sort(key=lambda name: lead_word not in str(name).casefold())
+                start = ordered.index(bachelors[0])
+                ordered.remove(core[0])
+                ordered.insert(start, core[0])
         info["careers"] = ordered
         original = list(info.get("majors") or [])
         additions = list(MAJOR_LIST_ADDITIONS.get(section, []))
@@ -31718,6 +32289,7 @@ def career_explore_card_html(
     industries="",
     companies="",
     related_majors="",
+    tier=None,
 ):
     """Compact HTML career profile card for Specific Careers to Explore."""
 
@@ -31931,8 +32503,16 @@ def career_explore_card_html(
             secondary_body,
         )
 
+    tier_html = ""
+    if tier in CAREER_TIER_LABELS:
+        tier_html = (
+            f'<span class="sp-career-tier sp-career-tier-{int(tier)}">'
+            f"{html_module.escape(CAREER_TIER_LABELS[tier])}</span>"
+        )
+
     return (
         '<article class="sp-career-explore-card">'
+        f"{tier_html}"
         f'<h3 class="sp-career-explore-title">{title}</h3>'
         f"{major_html}"
         f"{desc_html}"
@@ -44237,12 +44817,17 @@ elif page == "My STEM Pathway":
             "</p>"
         )
 
-        career_cards_html = []
+        career_groups_html = []
         seen_careers = set()
+        career_tier_lookup = {}
+        if not careers.empty and "education" in careers.columns:
+            for _name, _edu in zip(careers["career"].astype(str), careers["education"]):
+                career_tier_lookup[_name.strip().casefold()] = career_education_tier(_edu)
 
-        # Include a compact sample of careers for every displayed potential
-        # major (maximum 3 majors x 3 careers) rather than only the #1 result.
+        # Six careers for every potential major, from doctorate-level jobs
+        # down to bachelor's-only jobs, best-paid first within each level.
         for match_field, _match_score in top_matches[:3]:
+            career_cards_html = []
             match_info = (
                 career_database.get(match_field)
                 or career_database.get(canonicalize_stem_field(match_field))
@@ -44253,17 +44838,16 @@ elif page == "My STEM Pathway":
                 if isinstance(match_info, dict)
                 else match_field
             )
-            match_careers = []
-            for career_name in (match_info.get("careers") or []):
-                career_key = str(career_name).strip().casefold()
-                if not career_key or career_key in seen_careers:
-                    continue
-                seen_careers.add(career_key)
-                match_careers.append(career_name)
-                if len(match_careers) >= 3:
-                    break
+            tiered_careers = pick_tiered_careers(
+                match_info.get("careers") or [],
+                career_tier_lookup,
+                exclude=seen_careers,
+                count=6,
+            )
+            for _tier, career_name in tiered_careers:
+                seen_careers.add(str(career_name).strip().casefold())
 
-            for career_name in match_careers:
+            for career_tier, career_name in tiered_careers:
 
                 if careers.empty:
                     career_cards_html.append(
@@ -44330,15 +44914,24 @@ elif page == "My STEM Pathway":
                         industries=_field("industries"),
                         companies=_field("companies"),
                         related_majors=_field("related_majors"),
+                        tier=career_tier,
                     )
                 )
 
-        if career_cards_html:
-            st.html(
-                '<div class="sp-career-explore-grid">'
-                + "".join(career_cards_html)
-                + "</div>"
-            )
+            if career_cards_html:
+                career_groups_html.append(
+                    '<section class="sp-career-group">'
+                    '<div class="sp-career-group-head">'
+                    f'<h3 class="sp-career-group-title">{html_module.escape(str(match_major_name))}</h3>'
+                    '<span class="sp-career-group-sub">Doctorate → Master\'s → Bachelor\'s</span>'
+                    "</div>"
+                    '<div class="sp-career-explore-grid">'
+                    + "".join(career_cards_html)
+                    + "</div></section>"
+                )
+
+        if career_groups_html:
+            st.html("".join(career_groups_html))
 
         st.caption(
             "Salary benchmarks represent wage distributions, not "
