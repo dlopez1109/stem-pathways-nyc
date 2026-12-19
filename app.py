@@ -18121,6 +18121,238 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
 
     html body .stApp [data-testid="stMain"] .sp-landing-hero-copy [data-testid="stHeadingWithActionElements"] { display: flex !important; justify-content: center !important; width: 100% !important; }
     html body .stApp [data-testid="stMain"] h1.sp-landing-title { max-width: 880px !important; margin-left: auto !important; margin-right: auto !important; text-align: center !important; }
+
+    /* ============================================================
+       MODERN_UI_V3: signed-in pages (headers, stats, cards, sidebar)
+       ============================================================ */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-page-header,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-gpa-hero,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-resources-hero,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero {
+        position: relative !important;
+        overflow: hidden !important;
+        background:
+            radial-gradient(560px 240px at 100% 0%, rgba(45, 212, 191, 0.18), transparent 70%),
+            radial-gradient(420px 200px at 0% 100%, rgba(14, 165, 183, 0.07), transparent 70%),
+            #FFFFFF !important;
+        border: 1px solid #E1ECE9 !important;
+        border-radius: 24px !important;
+        padding: 30px 34px !important;
+        box-shadow: 0 1px 2px rgba(11, 31, 28, 0.04), 0 14px 36px rgba(11, 31, 28, 0.05) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-page-header::before,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-page-header::after,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-gpa-hero::before,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-gpa-hero::after,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-resources-hero::before,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-resources-hero::after,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero::before,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero::after { display: none !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-page-header h1,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-gpa-hero h1,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-resources-hero h1,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero h1 {
+        margin: 0 0 6px !important;
+        padding: 0 !important;
+        font-size: clamp(1.75rem, 3vw, 2.4rem) !important;
+        line-height: 1.1 !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.035em !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-page-header p,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-gpa-hero p,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-resources-hero p,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero p {
+        max-width: 720px !important;
+        margin: 0 !important;
+        font-size: 1.02rem !important;
+        line-height: 1.6 !important;
+        color: #52645F !important;
+        -webkit-text-fill-color: #52645F !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-kicker,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-gpa-kicker,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-resources-kicker,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-hero .sp-hero-kicker {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 7px !important;
+        margin: 0 0 12px !important;
+        padding: 5px 12px !important;
+        border-radius: 999px !important;
+        background: rgba(14, 124, 111, 0.07) !important;
+        border: 1px solid rgba(14, 124, 111, 0.16) !important;
+        font-size: 0.72rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.1em !important;
+        text-transform: uppercase !important;
+        color: #0E7C6F !important;
+        -webkit-text-fill-color: #0E7C6F !important;
+    }
+
+    /* Section headings and dividers */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] [data-testid="stHeading"] h2,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] [data-testid="stHeading"] h3 {
+        font-weight: 800 !important;
+        letter-spacing: -0.025em !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] hr {
+        border: 0 !important;
+        height: 1px !important;
+        background: linear-gradient(90deg, transparent, #DCE8E5 15%, #DCE8E5 85%, transparent) !important;
+        margin: 1.4rem 0 !important;
+    }
+
+    /* Stat tiles: one look everywhere */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-metric, .sp-deadline-stat, .sp-calendar-stat, .sp-app-stat, .sp-app-snapshot-stat, .sp-profile-metric, .sp-gpa-stat, .sp-admin-stat) {
+        background: #FFFFFF !important;
+        border: 1px solid #E4EEEB !important;
+        border-top: 1px solid #E4EEEB !important;
+        border-radius: 16px !important;
+        padding: 16px 18px !important;
+        box-shadow: 0 1px 2px rgba(11, 31, 28, 0.04), 0 6px 18px rgba(11, 31, 28, 0.04) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-metric, .sp-deadline-stat, .sp-calendar-stat, .sp-app-stat, .sp-app-snapshot-stat, .sp-profile-metric, .sp-gpa-stat, .sp-admin-stat)::before,
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-metric, .sp-deadline-stat, .sp-calendar-stat, .sp-app-stat, .sp-app-snapshot-stat, .sp-profile-metric, .sp-gpa-stat, .sp-admin-stat)::after { display: none !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-metric-value, .sp-deadline-stat-value, .sp-calendar-stat-value, .sp-app-snapshot-value, .sp-profile-metric-value, .sp-gpa-stat-value, .sp-admin-stat-value) {
+        font-size: 1.65rem !important;
+        line-height: 1.15 !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.03em !important;
+        background: linear-gradient(180deg, #0B4F47, #0E7C6F) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        color: transparent !important;
+        -webkit-text-fill-color: transparent !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-metric-label, .sp-deadline-stat-label, .sp-calendar-stat-label, .sp-app-stat-label, .sp-app-snapshot-label, .sp-profile-metric-label, .sp-gpa-stat-label, .sp-admin-stat-label) {
+        margin-top: 4px !important;
+        font-size: 0.72rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+        color: #6B7D79 !important;
+        -webkit-text-fill-color: #6B7D79 !important;
+    }
+
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-app-stat-value {
+        font-size: 0.95rem !important;
+        line-height: 1.45 !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.005em !important;
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+        background: none !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-app-stat {
+        padding: 12px 14px !important;
+        box-shadow: none !important;
+        background: #F8FBFA !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-dash-deadline-card {
+        background: #FFFFFF !important;
+        border: 1px solid #E4EEEB !important;
+    }
+
+    /* Neutral tags */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-dash-tag, .sp-college-chip, .sp-profile-chip, .sp-career-explore-skill, .sp-project-meta-chip) {
+        display: inline-flex !important;
+        align-items: center !important;
+        padding: 4px 11px !important;
+        border-radius: 999px !important;
+        background: #F0F7F5 !important;
+        border: 1px solid #DCEBE7 !important;
+        color: #24403B !important;
+        -webkit-text-fill-color: #24403B !important;
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
+    }
+
+    /* Notices */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-opp-guide-notice, .sp-fav-info-notice, .sp-calendar-notice, .sp-rec-disclaimer, .sp-matcher-callout, .sp-fb2-callout) {
+        background: #F2FAF8 !important;
+        border: 1px solid #D6EDE8 !important;
+        border-left: 1px solid #D6EDE8 !important;
+        border-radius: 14px !important;
+        box-shadow: none !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {
+        background: #F2FAF8 !important;
+        border: 1px solid #D6EDE8 !important;
+        border-radius: 14px !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) * {
+        color: #24403B !important;
+        -webkit-text-fill-color: #24403B !important;
+    }
+
+    /* Cards */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-fav-college, .sp-college-card, .sp-deadline-card, .sp-dash-deadline-card, .sp-admin-feedback-card) {
+        border-radius: 20px !important;
+        border-color: #E4EEEB !important;
+        box-shadow: 0 1px 2px rgba(11, 31, 28, 0.04), 0 8px 24px rgba(11, 31, 28, 0.04) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-match {
+        background: #F2FAF8 !important;
+        border: 1px solid #D6EDE8 !important;
+        border-left: 1px solid #D6EDE8 !important;
+        border-radius: 14px !important;
+        box-shadow: none !important;
+    }
+
+    /* Sidebar */
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #11403B 0%, #0C302C 100%) !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .stButton button[kind="secondary"] {
+        justify-content: flex-start !important;
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        border-radius: 10px !important;
+        box-shadow: none !important;
+        padding: 8px 12px !important;
+        min-height: 0 !important;
+        transition: background 0.15s ease !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .stButton button[kind="secondary"] * {
+        color: rgba(255, 255, 255, 0.82) !important;
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.82) !important;
+        font-weight: 600 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .stButton button[kind="secondary"]:hover {
+        background: rgba(255, 255, 255, 0.08) !important;
+        transform: none !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .stButton button[kind="secondary"]:hover * {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .stButton button[kind="primary"] {
+        justify-content: flex-start !important;
+        background: #FFFFFF !important;
+        border: 1px solid transparent !important;
+        border-radius: 10px !important;
+        padding: 8px 12px !important;
+        min-height: 0 !important;
+        box-shadow: inset 3px 0 0 #2DD4BF, 0 6px 18px rgba(0, 0, 0, 0.18) !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .stButton button[kind="primary"] * {
+        color: #0B1F1C !important;
+        -webkit-text-fill-color: #0B1F1C !important;
+        font-weight: 700 !important;
+    }
+    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .sp-nav-section {
+        font-size: 0.68rem !important;
+        letter-spacing: 0.14em !important;
+        color: rgba(255, 255, 255, 0.48) !important;
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.48) !important;
+    }
+
     </style>
     """
 
