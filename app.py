@@ -537,6 +537,9 @@ LANDING_MARQUEE_ROWS = (
         "QuestBridge College Prep Scholars Program",
         "NASA OSTEM Internships",
         "MITES Summer",
+    "USA Computing Olympiad (USACO)",
+    "USA Biology Olympiad (USABO)",
+    "U.S. National Chemistry Olympiad (USNCO)",
         "PROMYS",
         "Science Olympiad",
         "Thrive Scholars",
@@ -19613,6 +19616,45 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         html body .stApp [data-testid="stMain"] .sp-career-group .sp-career-explore-grid { grid-template-columns: 1fr !important; }
     }
 
+    /* TOP_PROGRAMS_V1: ranked programs per major */
+    html body .stApp [data-testid="stMain"] .sp-top-tier { margin: 18px 0 6px !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-tier-head { display: flex !important; align-items: center !important; gap: 12px !important; flex-wrap: wrap !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-tier-head h3 { margin: 0 !important; padding: 0 !important; font-size: 1.2rem !important; font-weight: 800 !important; letter-spacing: -0.02em !important; color: #0E3B43 !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-tier-stars { font-size: 1rem !important; letter-spacing: 1px !important; color: #F59E0B !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-tier-count { font-size: 0.8rem !important; font-weight: 700 !important; color: #5B6B70 !important; background: #EEF4F3 !important; padding: 3px 10px !important; border-radius: 999px !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-tier-note { margin: 4px 0 10px !important; font-size: 0.88rem !important; color: #5B6B70 !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-tier-extreme .sp-top-rank { background: linear-gradient(140deg, #7C3AED, #4F46E5) !important; color: #fff !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-tier-high .sp-top-rank { background: linear-gradient(140deg, #0E7C6F, #14B8A6) !important; color: #fff !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+    @media (max-width: 900px) { html body .stApp [data-testid="stMain"] .sp-top-list { grid-template-columns: 1fr !important; } }
+    html body .stApp [data-testid="stMain"] .sp-top-row {
+        display: flex !important; gap: 14px !important; align-items: flex-start !important;
+        background: #FFFFFF !important; border: 1px solid #DCE8E5 !important; border-radius: 16px !important;
+        padding: 14px 16px !important; box-shadow: 0 2px 10px rgba(8, 60, 93, 0.04) !important; min-width: 0 !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-top-rank {
+        flex: none !important; width: 34px !important; height: 34px !important; border-radius: 10px !important;
+        display: flex !important; align-items: center !important; justify-content: center !important;
+        font-weight: 800 !important; font-size: 0.95rem !important; background: #EEF4F3 !important; color: #0E3B43 !important;
+    }
+    html body .stApp [data-testid="stMain"] .sp-top-body { min-width: 0 !important; flex: 1 !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-name { font-size: 1.02rem !important; font-weight: 800 !important; line-height: 1.25 !important; letter-spacing: -0.01em !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-name a { color: #0E3B43 !important; text-decoration: none !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-name a:hover { color: #0E7C6F !important; text-decoration: underline !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-org { font-size: 0.84rem !important; color: #5B6B70 !important; margin-top: 2px !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-meta { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 4px 10px !important; margin-top: 6px !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-stars { color: #F59E0B !important; letter-spacing: 1px !important; font-size: 0.9rem !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-stars-off { color: #E2E8F0 !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-rate { font-size: 0.8rem !important; font-weight: 700 !important; color: #334155 !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-chips { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; margin-top: 8px !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-chip { font-size: 0.72rem !important; font-weight: 700 !important; padding: 3px 9px !important; border-radius: 999px !important; background: #F1F5F9 !important; color: #334155 !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-chip-free { background: #DCFCE7 !important; color: #15803D !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-chip-stipend { background: #FEF3C7 !important; color: #92400E !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-chip-status-open { background: #CCFBF1 !important; color: #0F766E !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-chip-status-upcoming { background: #DBEAFE !important; color: #1D4ED8 !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-chip-fit { background: #EDE9FE !important; color: #5B21B6 !important; }
+    html body .stApp [data-testid="stMain"] .sp-top-deadline { font-size: 0.78rem !important; color: #5B6B70 !important; margin-top: 8px !important; line-height: 1.4 !important; }
+
     </style>
     """
 
@@ -25383,6 +25425,316 @@ extra_opportunities = [
         "requirements": "NIH online application with cover letter, CV, transcript, and references",
         "url": "https://www.training.nih.gov/research-training/pb/sip/",
         "last_verified": "2026-11-30"
+    },
+    {
+        "boroughs_served": "Bronx;Brooklyn;Manhattan;Queens;Staten Island",
+        "bronx_priority": "no",
+        "stipend_display": "None / Not paid",
+        "paid_status": "None / Not paid",
+        "last_verified": "2026-12-19",
+        "acceptance_rate_confidence": "Not available",
+        "name": "USA Computing Olympiad (USACO)",
+        "organization": "USA Computing Olympiad",
+        "description": "Free online programming contest with Bronze, Silver, Gold and Platinum divisions. Students solve algorithm problems in C++, Java or Python and move up a division by scoring well. Top U.S. competitors are invited to a summer training camp that picks the U.S. team for the International Olympiad in Informatics.",
+        "opportunity_type": "Competition",
+        "fields": "Computer Science;Software Engineering;Artificial Intelligence;Data Science;Mathematics",
+        "grades": "9;10;11;12",
+        "age_range": "Pre-college students; anyone may compete",
+        "cost": "Free",
+        "cost_category": "Free",
+        "tuition_cost": "Free",
+        "financial_aid": "Not needed — free",
+        "financial_aid_status": "Free to enter",
+        "application_status": "OPEN NOW",
+        "deadline": "2026–27 contests: January 8–11, 2027 (pre-register by January 2); January 29–February 1, 2027 (pre-register by January 23); February 19–22, 2027 (pre-register by February 13); US Open March 13, 2027. Training camp May 20–29, 2027.",
+        "selectivity": "Accessible / Lottery or Placement Based",
+        "selectivity_stars": 2,
+        "acceptance_rate": "Not applicable — contest, not an admissions program",
+        "acceptance_rate_source": "Anyone can enter Bronze. Reaching Gold or Platinum is very hard, and only about two dozen finalists are invited to the training camp each year.",
+        "eligibility_summary": "Any pre-college student; free account at usaco.org",
+        "internship_potential": "No — national programming competition",
+        "format": "Online — take each contest from home during the contest window",
+        "requirements": "Free account, then take any contest. Level: national. Advancement: promotion from Bronze to Platinum by score; top U.S. students invited to camp.",
+        "url": "https://usaco.org/"
+    },
+    {
+        "boroughs_served": "Bronx;Brooklyn;Manhattan;Queens;Staten Island",
+        "bronx_priority": "no",
+        "stipend_display": "None / Not paid",
+        "paid_status": "None / Not paid",
+        "last_verified": "2026-12-19",
+        "acceptance_rate_confidence": "Not available",
+        "name": "NYC High School Regional Science Bowl",
+        "organization": "U.S. Department of Energy National Science Bowl (hosted by SHPE)",
+        "description": "Fast-paced team quiz competition in biology, chemistry, physics, earth and space science, energy and math, run by the U.S. Department of Energy. Teams of four or five students from one school compete in buzzer rounds; the NYC winner gets an all-expenses-paid trip to the National Finals in Washington, D.C.",
+        "opportunity_type": "Competition",
+        "fields": "Physics;Chemistry;Biology;Earth Science;Mathematics;Engineering",
+        "grades": "9;10;11;12",
+        "age_range": "High school students on a team from one school",
+        "cost": "$20 team registration fee",
+        "cost_category": "Low cost",
+        "tuition_cost": "$20 per team",
+        "financial_aid": "Ask the regional coordinator",
+        "financial_aid_status": "Team fee is $20; schools usually pay",
+        "application_status": "OPEN NOW",
+        "deadline": "Coach registration opened October 5, 2026 (up to 20 teams, max 3 per school). Competition: March 6, 2027 at Hunter College High School, Manhattan.",
+        "selectivity": "Competitive",
+        "selectivity_stars": 3,
+        "acceptance_rate": "Not applicable — team competition",
+        "acceptance_rate_source": "Up to 20 NYC teams compete; only the winning team goes to the National Finals.",
+        "eligibility_summary": "High school teams of 4–5 students from the same school with an adult coach",
+        "internship_potential": "No — academic competition",
+        "format": "In person — Hunter College High School, 71 E 94th St, Manhattan",
+        "requirements": "A teacher or adult coach registers the school team. Level: regional and national. Prizes: trip to National Finals for the winner.",
+        "url": "https://science.osti.gov/wdts/nsb/Regional-Competitions/High-School-Regionals/New-York/NY_NYC-High-School-Regional-Science-Bowl"
+    },
+    {
+        "boroughs_served": "Bronx;Brooklyn;Manhattan;Queens;Staten Island",
+        "bronx_priority": "no",
+        "stipend_display": "None / Not paid",
+        "paid_status": "None / Not paid",
+        "last_verified": "2026-12-19",
+        "acceptance_rate_confidence": "Not available",
+        "name": "USA Biology Olympiad (USABO)",
+        "organization": "Center for Excellence in Education",
+        "description": "The top national biology competition for high school students. It starts with a 50-minute online Open Exam, then a Semifinal; the top 20 go to the National Finals at Harvard, where the U.S. team for the International Biology Olympiad is chosen.",
+        "opportunity_type": "Competition",
+        "fields": "Biology;Biochemistry;Molecular Biology;Genetics / Genomics;Neuroscience;Medicine / Pre-Med;Biotechnology",
+        "grades": "9;10;11;12",
+        "age_range": "Grades 9–12",
+        "cost": "$125 per school (students usually pay nothing)",
+        "cost_category": "School registration fee; often free to students",
+        "tuition_cost": "$125 per school",
+        "financial_aid": "Schools pay the fee",
+        "financial_aid_status": "School fee covers all students at that school",
+        "application_status": "Future Cycle",
+        "deadline": "School registration for 2027 closed October 23, 2026. Students at registered schools: ask your biology teacher. The 2027 Open Exam is expected in early February 2027. Schools can register for 2028 next fall.",
+        "selectivity": "Accessible / Lottery or Placement Based",
+        "selectivity_stars": 2,
+        "acceptance_rate": "Not applicable — contest, not an admissions program",
+        "acceptance_rate_source": "Thousands take the Open Exam; about 500 advance to the Semifinal and 20 to the National Finals.",
+        "eligibility_summary": "Students in grades 9–12 at a registered school; Semifinal requires U.S. citizenship or permanent residency",
+        "internship_potential": "No — national biology competition",
+        "format": "Online exam proctored at school; National Finals at Harvard University",
+        "requirements": "School registers and pays; a teacher proctors the Open Exam. Level: national and international.",
+        "url": "https://www.usabo-trc.org/"
+    },
+    {
+        "boroughs_served": "Bronx;Brooklyn;Manhattan;Queens;Staten Island",
+        "bronx_priority": "no",
+        "stipend_display": "None / Not paid",
+        "paid_status": "None / Not paid",
+        "last_verified": "2026-12-19",
+        "acceptance_rate_confidence": "Not available",
+        "name": "U.S. National Chemistry Olympiad (USNCO)",
+        "organization": "American Chemical Society (New York Section)",
+        "description": "National chemistry competition run by the American Chemical Society. Students take a local exam through their ACS section; top scorers are nominated for the National Exam, and the top 20 attend a study camp that picks the U.S. team for the International Chemistry Olympiad.",
+        "opportunity_type": "Competition",
+        "fields": "Chemistry;Biochemistry;Chemical Engineering;Pharmacy / Pharmaceutical Science;Materials Science",
+        "grades": "9;10;11;12",
+        "age_range": "High school students",
+        "cost": "Usually free; set by the local ACS section",
+        "cost_category": "Free",
+        "tuition_cost": "Usually free",
+        "financial_aid": "Not usually needed",
+        "financial_aid_status": "Usually free; confirm with the ACS New York Section coordinator",
+        "application_status": "UPCOMING",
+        "deadline": "2027 local exams are expected in late February to mid-March 2027 (the 2026 window was February 27 – March 16). Register through your school's chemistry teacher or the ACS New York Section USNCO coordinator.",
+        "selectivity": "Accessible / Lottery or Placement Based",
+        "selectivity_stars": 2,
+        "acceptance_rate": "Not applicable — contest, not an admissions program",
+        "acceptance_rate_source": "About 10,000 students take local exams; about 1,000 are nominated for the National Exam and 20 attend the study camp.",
+        "eligibility_summary": "Any high school student for the local exam; National Exam requires U.S. citizenship or permanent residency",
+        "internship_potential": "No — national chemistry competition",
+        "format": "Local exam at a school or college; National Exam in April",
+        "requirements": "Contact your ACS local section coordinator. Level: local, national, international.",
+        "url": "https://www.acs.org/education/olympiad.html"
+    },
+    {
+        "boroughs_served": "Bronx;Brooklyn;Manhattan;Queens;Staten Island",
+        "bronx_priority": "no",
+        "stipend_display": "None / Not paid",
+        "paid_status": "None / Not paid",
+        "last_verified": "2026-12-19",
+        "acceptance_rate_confidence": "Not available",
+        "name": "USA Earth Science Olympiad (USESO) National Open Exam",
+        "organization": "United States Earth Science Organization",
+        "description": "National earth science exam covering geology, oceans, weather and climate, and space. Top scorers are invited to a week-long training camp, and four are chosen for the U.S. team at the International Earth Science Olympiad.",
+        "opportunity_type": "Competition",
+        "fields": "Earth Science;Geology;Meteorology / Atmospheric Science;Oceanography;Climate Science;Environmental Science;Space Science",
+        "grades": "9;10;11;12",
+        "age_range": "High school students (younger students may take the exam for practice)",
+        "cost": "$25 standard or $5 with financial need",
+        "cost_category": "Low cost",
+        "tuition_cost": "$25 or $5 (pay what you can)",
+        "financial_aid": "Yes — $5 option for students with financial need",
+        "financial_aid_status": "Pay-what-you-can: $25 standard, $5 with need",
+        "application_status": "UPCOMING",
+        "deadline": "Registration January 1 – February 15, 2027. National Open Exam: February 25, 2027. Training camp June 12–20, 2027 (top 40, invitation only).",
+        "selectivity": "Accessible / Lottery or Placement Based",
+        "selectivity_stars": 2,
+        "acceptance_rate": "Not applicable — contest, not an admissions program",
+        "acceptance_rate_source": "Open to all; about 40 students are invited to the training camp each year.",
+        "eligibility_summary": "High school students; training camp and team require U.S. citizenship or permanent residency",
+        "internship_potential": "No — national earth science competition",
+        "format": "Online exam with a teacher proctor; camp in Tulsa, Oklahoma",
+        "requirements": "Find a teacher proctor and register online. Level: national and international.",
+        "url": "https://www.useso.org/"
+    },
+    {
+        "boroughs_served": "Bronx;Brooklyn;Manhattan;Queens;Staten Island",
+        "bronx_priority": "no",
+        "stipend_display": "None / Not paid",
+        "paid_status": "None / Not paid",
+        "last_verified": "2026-12-19",
+        "acceptance_rate_confidence": "Not available",
+        "name": "USA Astronomy and Astrophysics Olympiad (USAAAO)",
+        "organization": "USA Astronomy and Astrophysics Organization",
+        "description": "National astronomy and astrophysics competition. Students take a multiple-choice First Round at school; those above the cutoff take the written National Astronomy Competition, and the top students train online for the U.S. team at the International Olympiad on Astronomy and Astrophysics.",
+        "opportunity_type": "Competition",
+        "fields": "Astronomy / Astrophysics;Physics;Space Science;Applied Physics",
+        "grades": "9;10;11;12",
+        "age_range": "High school students",
+        "cost": "$30 per student (2026 fee)",
+        "cost_category": "Low cost",
+        "tuition_cost": "$30 per student in 2026",
+        "financial_aid": "Check the organizer site",
+        "financial_aid_status": "Fee was $30 in 2026; check for waivers",
+        "application_status": "UPCOMING",
+        "deadline": "2027 dates not yet announced. In 2026, registration ran January 1–31 and the First Round was February 9.",
+        "selectivity": "Accessible / Lottery or Placement Based",
+        "selectivity_stars": 2,
+        "acceptance_rate": "Not applicable — contest, not an admissions program",
+        "acceptance_rate_source": "Anyone can take the First Round; about 15 students reach online team training.",
+        "eligibility_summary": "Any student for the exams; U.S. team requires a high school student with U.S. citizenship or permanent residency",
+        "internship_potential": "No — national astronomy competition",
+        "format": "First Round online with an in-person proctor at school",
+        "requirements": "Ask a teacher to proctor and register before the January deadline. Level: national and international.",
+        "url": "https://www.usaaao.org/"
+    },
+    {
+        "boroughs_served": "Bronx;Brooklyn;Manhattan;Queens;Staten Island",
+        "bronx_priority": "no",
+        "stipend_display": "None / Not paid",
+        "paid_status": "None / Not paid",
+        "last_verified": "2026-12-19",
+        "acceptance_rate_confidence": "Not available",
+        "name": "picoCTF Cybersecurity Competition",
+        "organization": "Carnegie Mellon University CyLab",
+        "description": "Free online capture-the-flag hacking competition from Carnegie Mellon, the largest of its kind for high school students. Teams of up to five solve puzzles in cryptography, web security, forensics and reverse engineering; top U.S. high school teams win cash prizes and a trip to CMU.",
+        "opportunity_type": "Competition",
+        "fields": "Cybersecurity;Computer Science;Information Technology / Information Science;Software Engineering",
+        "grades": "9;10;11;12",
+        "age_range": "13 and older (under 18 needs parent consent)",
+        "cost": "Free",
+        "cost_category": "Free",
+        "tuition_cost": "Free",
+        "financial_aid": "Not needed — free",
+        "financial_aid_status": "Free",
+        "application_status": "UPCOMING",
+        "deadline": "2027 dates not yet announced. The 2026 competition ran March 9–19, 2026, with registration from February 1. Practice problems are open all year.",
+        "selectivity": "Open Enrollment",
+        "selectivity_stars": 1,
+        "acceptance_rate": "Not applicable — open competition",
+        "acceptance_rate_source": "Open to everyone; prizes go to the top U.S. middle and high school teams.",
+        "eligibility_summary": "Anyone 13+; prizes for teams enrolled in U.S. middle or high schools",
+        "internship_potential": "No — online competition",
+        "format": "Online, from home",
+        "requirements": "Free account; team of 1–5 students. Level: national and international.",
+        "url": "https://picoctf.org/"
+    },
+    {
+        "boroughs_served": "Bronx;Brooklyn;Manhattan;Queens;Staten Island",
+        "bronx_priority": "no",
+        "stipend_display": "None / Not paid",
+        "paid_status": "None / Not paid",
+        "last_verified": "2026-12-19",
+        "acceptance_rate_confidence": "Not available",
+        "name": "CyberPatriot National Youth Cyber Defense Competition",
+        "organization": "Air Force Association",
+        "description": "Team cybersecurity competition where students find and fix security problems in virtual computers and networks. Teams of 2–6 students with an adult coach compete online in rounds; top teams go to the National Finals.",
+        "opportunity_type": "Competition",
+        "fields": "Cybersecurity;Information Technology / Information Science;Computer Science",
+        "grades": "9;10;11;12",
+        "age_range": "High school and middle school students",
+        "cost": "$225 per team (Open Division); waivers available",
+        "cost_category": "Team fee; waivers available",
+        "tuition_cost": "$225 per team for CyberPatriot 19",
+        "financial_aid": "Yes — fee waived for all-girl teams; waivers for Title I schools and hardship",
+        "financial_aid_status": "Waivers for all-girl teams, Title I schools and financial hardship",
+        "application_status": "Future Cycle",
+        "deadline": "Registration for CyberPatriot 19 (2026–27) closed October 1, 2026. Registration for the next season usually opens in late spring or early summer 2027.",
+        "selectivity": "Accessible / Lottery or Placement Based",
+        "selectivity_stars": 2,
+        "acceptance_rate": "Not applicable — team competition",
+        "acceptance_rate_source": "Thousands of teams compete; only the top teams reach the National Finals.",
+        "eligibility_summary": "Teams of 2–6 students with an adult coach from a school or youth organization",
+        "internship_potential": "No — team competition",
+        "format": "Online rounds from school; National Finals in person",
+        "requirements": "An adult coach registers the team. Level: national.",
+        "url": "https://www.uscyberpatriot.org/"
+    },
+    {
+        "boroughs_served": "Bronx;Brooklyn;Manhattan;Queens;Staten Island",
+        "bronx_priority": "no",
+        "stipend_display": "None / Not paid",
+        "paid_status": "None / Not paid",
+        "last_verified": "2026-12-19",
+        "acceptance_rate_confidence": "Not available",
+        "name": "Discover Architecture",
+        "organization": "Center for Architecture / AIA New York",
+        "description": "Free four-day career exploration program during mid-winter break. Students spend three days inside a real NYC architecture firm, then share what they learned at the Center for Architecture.",
+        "opportunity_type": "Internship",
+        "fields": "Architecture;Urban Planning;Architectural Engineering;Industrial Design;Civil Engineering",
+        "grades": "10;11",
+        "age_range": "NYC high school sophomores and juniors",
+        "cost": "Free",
+        "cost_category": "Free",
+        "tuition_cost": "Free",
+        "financial_aid": "Not needed — free",
+        "financial_aid_status": "Free",
+        "application_status": "Future Cycle",
+        "deadline": "2027 applications are closed (program runs February 16–19, 2027). Applications for 2028 usually close in early January.",
+        "selectivity": "Moderately Competitive",
+        "selectivity_stars": 3,
+        "acceptance_rate": "Not published",
+        "acceptance_rate_source": "Acceptance is limited to three students per high school; priority goes to NYC public school students.",
+        "eligibility_summary": "NYC sophomores and juniors who live and go to school in the five boroughs",
+        "internship_potential": "Yes — short externship at an architecture firm",
+        "format": "In person — NYC architecture firms and the Center for Architecture, 536 LaGuardia Place",
+        "requirements": "Online application; no experience needed.",
+        "url": "https://www.centerforarchitecture.org/learning/teen-programs/discover-architecture/"
+    },
+    {
+        "boroughs_served": "Bronx;Brooklyn;Manhattan;Queens;Staten Island",
+        "bronx_priority": "no",
+        "stipend_display": "None / Not paid",
+        "paid_status": "None / Not paid",
+        "last_verified": "2026-12-19",
+        "acceptance_rate_confidence": "Not available",
+        "name": "City Tech College Now Architecture and Urban Design Immersion",
+        "organization": "CUNY New York City College of Technology",
+        "description": "Free four-week summer course that uses New York City as a classroom: students sketch, study and write about buildings and neighborhoods, and earn 2 college credits toward City Tech's Introduction to Architecture course.",
+        "opportunity_type": "College Course",
+        "fields": "Architecture;Urban Planning;Construction Management;Civil Engineering",
+        "grades": "10;11;12",
+        "age_range": "NYC public high school students",
+        "cost": "Free (College Now)",
+        "cost_category": "Free",
+        "tuition_cost": "Free",
+        "financial_aid": "Not needed — free",
+        "financial_aid_status": "Free through CUNY College Now",
+        "application_status": "UPCOMING",
+        "deadline": "2027 dates not yet posted. In 2026 the program ran July 6–30 and admitted students first-come, first-served.",
+        "selectivity": "Eligibility Based",
+        "selectivity_stars": 2,
+        "acceptance_rate": "First-come, first-served",
+        "acceptance_rate_source": "Students who meet the requirements (about an 80 GPA and good attendance) are admitted in the order applications arrive.",
+        "eligibility_summary": "NYC public high school students with about an 80+ average and strong attendance",
+        "internship_potential": "No — college credit course",
+        "format": "In person — City Tech campus, Downtown Brooklyn",
+        "requirements": "Application, official transcript, parent consent form and a short creative sample.",
+        "url": "https://citytech.cuny.edu/collegenow/summer-program.aspx"
     },
 ]
 
@@ -35118,6 +35470,247 @@ def pick_varied_best_matches(ranked_matches, limit=8, per_type=3):
             break
         picked.append(item)
     return picked
+
+
+# ------------------------------------------------------------
+# Top programs for a major, ranked by selectivity
+# ------------------------------------------------------------
+
+SELECTIVITY_TIERS = [
+    ("extreme", "Extremely competitive", (5,)),
+    ("high", "Highly competitive", (4,)),
+    ("competitive", "Competitive", (3,)),
+    ("open", "Open to most students", (1, 2)),
+]
+SELECTIVITY_TIER_NOTES = {
+    "extreme": "Usually under 15% accepted. Apply early and to several.",
+    "high": "Strong applications needed; worth the effort.",
+    "competitive": "Good chance with a solid, on-time application.",
+    "open": "Contests and programs most students can join. Doing well in a contest still stands out.",
+}
+
+
+def opportunity_star_count(opportunity):
+    try:
+        stars = int(float(opportunity.get("selectivity_stars")))
+    except (TypeError, ValueError):
+        return 3
+    return max(1, min(5, stars))
+
+
+def opportunity_tier_key(opportunity):
+    stars = opportunity_star_count(opportunity)
+    for key, _label, star_values in SELECTIVITY_TIERS:
+        if stars in star_values:
+            return key
+    return "competitive"
+
+
+def opportunity_major_relevance(opportunity, major):
+    """How closely a program fits one major: 4 core, 3 direct, 2 related, 0 no.
+
+    4 = the major is one of the program's first five subjects; 3 = the major
+    is listed later; 2 = a closely related field leads the program's list.
+    Programs open to every major (college access, general scholarships) get 0
+    so each major's list stays about that major.
+    """
+
+    major = str(major or "").strip()
+    if not major:
+        return 0
+    raw_tokens = [
+        token.strip()
+        for token in str(opportunity.get("fields") or "").split(";")
+        if token.strip()
+    ]
+    lowered = [token.casefold() for token in raw_tokens]
+    if any(token in {"any major", "all fields", "general high school"} for token in lowered):
+        return 0
+    try:
+        major_names = {major.casefold(), str(canonicalize_stem_field(major) or "").casefold()}
+    except Exception:
+        major_names = {major.casefold()}
+    major_names.discard("")
+    for position, token in enumerate(raw_tokens):
+        try:
+            token_names = {token.casefold(), str(canonicalize_stem_field(token) or "").casefold()}
+        except Exception:
+            token_names = {token.casefold()}
+        if token_names & major_names:
+            return 4 if position < 5 else 3
+    focus = opportunity_focus_points(opportunity, {"interests": [major]}, [major])
+    try:
+        strict = opportunity_matches_stem_area_fields(opportunity.get("fields"), [major])
+    except Exception:
+        strict = False
+    if focus >= 22 or strict:
+        return 2
+    return 0
+
+
+def opportunity_rarity_points(opportunity):
+    """Small bonus for programs with a very low published or estimated acceptance rate."""
+
+    rates = [
+        float(value)
+        for value in re.findall(r"(\d+(?:\.\d+)?)\s*%", str(opportunity.get("acceptance_rate") or ""))
+    ]
+    if not rates:
+        return 0
+    top = max(rates)
+    if top <= 5:
+        return 6
+    if top <= 10:
+        return 3
+    return 0
+
+
+TOP_PROGRAM_FALLBACK_MAJORS = {
+    "Engineering & Technology": ["Engineering"],
+    "Computer Science & AI": ["Computer Science"],
+    "Life & Health Sciences": ["Biology"],
+    "Physical Sciences": ["Physics"],
+    "Environmental & Earth Sciences": ["Environmental Science"],
+    "Mathematics & Statistics": ["Mathematics"],
+    "Finance & Quantitative Business": ["Finance", "Economics"],
+    "Architecture & Built Environment": ["Architecture", "Civil Engineering"],
+}
+TOP_PROGRAM_EXTRA_FALLBACKS = {
+    "Nuclear Engineering": ["Physics"],
+    "Engineering Physics": ["Physics"],
+    "Systems Engineering": ["Computer Science"],
+    "Nuclear Science": ["Engineering"],
+    "Industrial Design": ["Mechanical Engineering"],
+}
+
+
+def top_program_fallback_majors(major):
+    """Broader majors used when a narrow major has few programs of its own."""
+
+    fallbacks = list(TOP_PROGRAM_EXTRA_FALLBACKS.get(major, []))
+    for group_name, group_fields in STEM_FIELD_GROUPS:
+        if major in group_fields:
+            fallbacks += TOP_PROGRAM_FALLBACK_MAJORS.get(group_name, [])
+            break
+    return [name for name in dict.fromkeys(fallbacks) if name != major]
+
+
+def rank_programs_for_major(opportunities_df, major, profile=None, grade=None):
+    """Programs for a major, hardest to get into first, best fit first within each level.
+
+    Narrow majors with fewer than 10 programs of their own also get programs
+    from a broader related major, ranked below their own within each level.
+    """
+
+    status_points = {"OPEN NOW": 3, "UPCOMING": 2}
+    ranked = []
+    relevance_by_index = {}
+    for index, opportunity in opportunities_df.iterrows():
+        relevance = opportunity_major_relevance(opportunity, major)
+        if relevance > 0:
+            relevance_by_index[index] = relevance
+    if len(relevance_by_index) < 10:
+        for fallback in top_program_fallback_majors(major):
+            for index, opportunity in opportunities_df.iterrows():
+                if index not in relevance_by_index and opportunity_major_relevance(opportunity, fallback) >= 3:
+                    relevance_by_index[index] = 1
+    for index, opportunity in opportunities_df.iterrows():
+        relevance = relevance_by_index.get(index, 0)
+        if relevance <= 0:
+            continue
+        if grade:
+            grades = [
+                item.strip()
+                for item in str(opportunity.get("grades") or "").split(";")
+                if item.strip()
+            ]
+            if grades and str(grade) not in grades:
+                continue
+        stars = opportunity_star_count(opportunity)
+        name = str(opportunity.get("name") or "")
+        try:
+            status = opportunity_window_status(opportunity)
+        except Exception:
+            status = ""
+        score = (
+            relevance * 10
+            + opportunity_rarity_points(opportunity)
+            + (8 if name in STANDOUT_OPPORTUNITY_NAMES else 0)
+            + opportunity_quality_points(opportunity, profile)
+            - SELECTIVITY_STAR_POINTS.get(stars, 0)
+            + status_points.get(status, 0)
+        )
+        ranked.append((stars, score, name, relevance, status, opportunity))
+    ranked.sort(key=lambda item: (-item[0], -item[1], item[2]))
+    return [(item[3], item[4], item[5]) for item in ranked]
+
+
+def top_program_row_html(rank, opportunity, relevance, status):
+    """Compact ranked row for the Top programs list."""
+
+    def clean(value):
+        text = str(value or "").strip()
+        return "" if text.lower() in {"nan", "none", "<na>"} else text
+
+    name = html_module.escape(clean(opportunity.get("name")) or "Program")
+    org = html_module.escape(clean(opportunity.get("organization")))
+    url = safe_http_url(opportunity.get("url"))
+    title = (
+        f'<a href="{html_module.escape(url)}" target="_blank" rel="noopener noreferrer">{name}</a>'
+        if url
+        else name
+    )
+    stars = opportunity_star_count(opportunity)
+    star_html = (
+        '<span class="sp-top-stars" aria-label="'
+        f'{stars} out of 5 selectivity">'
+        + "★" * stars
+        + f'<span class="sp-top-stars-off">{"★" * (5 - stars)}</span></span>'
+    )
+    rate = clean(opportunity.get("acceptance_rate"))
+    if rate.lower().startswith("not applicable"):
+        rate = "Contest: anyone eligible can enter"
+    chips = []
+    kind = clean(opportunity.get("opportunity_type"))
+    if kind:
+        chips.append(("type", kind))
+    try:
+        bucket, aid = opportunity_money_info(opportunity)
+    except Exception:
+        bucket, aid = "unknown", False
+    money_label = OPPORTUNITY_MONEY_LABELS.get(bucket, "")
+    if bucket == "costs" and aid:
+        money_label = "Costs money · aid available"
+    if money_label:
+        chips.append((bucket, money_label))
+    status_label = {"OPEN NOW": "Open now", "UPCOMING": "Opening soon", "CLOSED": "Closed for now"}.get(status, "")
+    if status_label:
+        chips.append(("status-" + status.split()[0].lower(), status_label))
+    if relevance >= 4:
+        chips.append(("fit", "Core to this major"))
+    grades = clean(opportunity.get("grades")).replace(";", ", ")
+    if grades:
+        chips.append(("grades", "Grades " + grades))
+    chips_html = "".join(
+        f'<span class="sp-top-chip sp-top-chip-{html_module.escape(kind_key)}">{html_module.escape(label)}</span>'
+        for kind_key, label in chips
+    )
+    deadline = html_module.escape(clean(opportunity.get("deadline"))[:180])
+    return (
+        '<div class="sp-top-row">'
+        f'<div class="sp-top-rank">{rank}</div>'
+        '<div class="sp-top-body">'
+        f'<div class="sp-top-name">{title}</div>'
+        + (f'<div class="sp-top-org">{org}</div>' if org else "")
+        + '<div class="sp-top-meta">'
+        + star_html
+        + (f'<span class="sp-top-rate">{html_module.escape(rate)}</span>' if rate else "")
+        + "</div>"
+        f'<div class="sp-top-chips">{chips_html}</div>'
+        + (f'<div class="sp-top-deadline"><b>Dates:</b> {deadline}</div>' if deadline else "")
+        + "</div></div>"
+    )
+
 
 
 def score_best_match_opportunity(opportunity, profile, potential_majors=None):
@@ -45736,6 +46329,122 @@ elif page == "Opportunities":
             and (profile.get("interests") or [])
         )
 
+        def render_top_programs_for_major():
+            st.divider()
+            st.header("Top programs for your major")
+            st.caption(
+                "The strongest programs, contests and internships for one major, "
+                "ranked from hardest to get into down to open to most students. "
+                "Pick a major and a selectivity level."
+            )
+
+            major_options = []
+            for _group, group_fields in STEM_FIELD_GROUPS:
+                for field_name in group_fields:
+                    if field_name not in major_options:
+                        major_options.append(field_name)
+            default_major = None
+            for candidate in profile_potential_majors(profile, limit=3) if profile else []:
+                canonical = canonicalize_stem_field(candidate) or candidate
+                if canonical in major_options:
+                    default_major = canonical
+                    break
+            if st.session_state.get("top_programs_major") not in major_options:
+                st.session_state["top_programs_major"] = default_major or "Computer Science"
+
+            level_labels = ["All levels"] + [label for _key, label, _stars in SELECTIVITY_TIERS]
+            with st.container(key="top_programs_controls"):
+                control_left, control_right = st.columns([1, 1.4])
+                with control_left:
+                    chosen_major = st.selectbox(
+                        "Intended major",
+                        major_options,
+                        key="top_programs_major",
+                    )
+                with control_right:
+                    chosen_level = st.segmented_control(
+                        "Selectivity",
+                        level_labels,
+                        default="All levels",
+                        key="top_programs_level",
+                    ) or "All levels"
+                student_grade_value = str((profile or {}).get("grade") or "").strip()
+                grade_only = False
+                if student_grade_value in {"9", "10", "11", "12"}:
+                    grade_only = st.toggle(
+                        f"Only programs open to grade {student_grade_value}",
+                        value=False,
+                        key="top_programs_grade_only",
+                    )
+
+            ranked = rank_programs_for_major(
+                opportunities,
+                chosen_major,
+                profile=profile,
+                grade=student_grade_value if grade_only else None,
+            )
+            if not ranked:
+                st.info(
+                    "No programs are listed for this major yet. Try a related major, "
+                    "or use the filters above to search every program."
+                )
+                return
+
+            wanted_tiers = [
+                key for key, label, _stars in SELECTIVITY_TIERS
+                if chosen_level in ("All levels", label)
+            ]
+            per_tier_visible = 6 if chosen_level == "All levels" else 12
+            rank_number = 0
+            shown_any = False
+            for tier_key, tier_label, tier_stars in SELECTIVITY_TIERS:
+                if tier_key not in wanted_tiers:
+                    continue
+                tier_items = [
+                    item for item in ranked
+                    if opportunity_tier_key(item[2]) == tier_key
+                ]
+                if not tier_items:
+                    continue
+                shown_any = True
+                rows = []
+                for relevance, status, opportunity in tier_items:
+                    rank_number += 1
+                    rows.append(top_program_row_html(rank_number, opportunity, relevance, status))
+                star_text = "★" * max(tier_stars) if tier_key != "open" else "★–★★"
+                st.html(
+                    f'<div class="sp-top-tier sp-top-tier-{tier_key}">'
+                    f'<div class="sp-top-tier-head"><span class="sp-top-tier-stars">{star_text}</span>'
+                    f'<h3>{html_module.escape(tier_label)}</h3>'
+                    f'<span class="sp-top-tier-count">{len(tier_items)} program{"s" if len(tier_items) != 1 else ""}</span></div>'
+                    f'<p class="sp-top-tier-note">{html_module.escape(SELECTIVITY_TIER_NOTES[tier_key])}</p>'
+                    '<div class="sp-top-list">' + "".join(rows[:per_tier_visible]) + "</div></div>"
+                )
+                if len(rows) > per_tier_visible:
+                    with st.expander(f"Show {len(rows) - per_tier_visible} more {tier_label.lower()} programs"):
+                        st.html('<div class="sp-top-list">' + "".join(rows[per_tier_visible:]) + "</div>")
+            if not shown_any:
+                st.info(
+                    f"No {chosen_level.lower()} programs are listed for {chosen_major} yet. "
+                    "Pick another selectivity level to see more."
+                )
+                return
+
+            if require_user_sub(user_sub):
+                save_names = [str(item[2].get("name") or "") for item in ranked if opportunity_tier_key(item[2]) in wanted_tiers]
+                save_col, button_col = st.columns([3, 1])
+                with save_col:
+                    save_choice = st.selectbox(
+                        "Save a program from this list",
+                        save_names,
+                        key="top_programs_save_choice",
+                    )
+                with button_col:
+                    st.write("")
+                    if st.button("Save", key="top_programs_save_button", width="stretch") and save_choice:
+                        if save_opportunity(user_sub, str(save_choice)):
+                            st.success(f"Saved {save_choice} to My Applications.")
+
         def render_best_matches_for_you():
             if not (profile_ready and require_user_sub(user_sub)):
                 return
@@ -46460,6 +47169,7 @@ elif page == "Opportunities":
 
                 st.rerun()
 
+        render_top_programs_for_major()
         render_best_matches_for_you()
 
         if not search_submitted:
