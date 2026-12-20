@@ -9,6 +9,7 @@ import streamlit as st
 import pandas as pd
 import json
 import re
+import calendar
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -531,15 +532,15 @@ LANDING_MARQUEE_ROWS = (
         "AMNH Science Research Mentoring Program (SRMP)",
     ),
     (
-        "Girls Who Code Summer Programs",
-        "Google Code Next — New York City",
+        "Girls Who Code Pathways",
+        "Stanford University Mathematics Camp (SUMaC)",
         "SEO Scholars (New York City)",
         "QuestBridge College Prep Scholars Program",
         "NASA OSTEM Internships",
         "MITES Summer",
-    "USA Computing Olympiad (USACO)",
-    "USA Biology Olympiad (USABO)",
-    "U.S. National Chemistry Olympiad (USNCO)",
+        "USA Computing Olympiad (USACO)",
+        "USA Biology Olympiad (USABO)",
+        "U.S. National Chemistry Olympiad (USNCO)",
         "PROMYS",
         "Science Olympiad",
         "Thrive Scholars",
@@ -26075,6 +26076,469 @@ OPPORTUNITY_2027_DEADLINE_UPDATES = {
 }
 
 
+# Checked live on each program's official page on 2026-12-20. These rows
+# override the older entries above (same keys). Deadline text only carries a
+# full "Month D, YYYY" date when that date is the real upcoming deadline, so
+# the calendar and the Open/Closed badges read it correctly.
+CHECKED_2026_12_20 = "2026-12-20"
+OPPORTUNITY_STATUS_CHECK_2026_12_20 = {
+    "MITES Summer": (
+        "Open",
+        "February 1, 2027 (student application); teacher recommendations are due February 15",
+    ),
+    "MITES Semester": (
+        "Open",
+        "February 1, 2027 (student application); teacher recommendations are due February 15",
+    ),
+    "Diamond Challenge": ("Open", "January 14, 2027 at 5:00 p.m. ET"),
+    "RockEDU Jumpstart": (
+        "Open",
+        "January 4, 2027 at 5:00 p.m. ET (open to NYC high school juniors and seniors who are 16 or older)",
+    ),
+    "NYU ARISE": ("Open", "January 22, 2027 at 5:00 p.m."),
+    "Carnegie Mellon SAMS": ("Open", "February 1, 2027"),
+    "CCNY STEM Research Academy": (
+        "Open",
+        "January 5, 2027 (for NYC public high school 10th and 11th graders)",
+    ),
+    "NASA GeneLab for High Schools": (
+        "Opens January 21, 2027",
+        "February 14, 2027 (the application may close early once 1,000 applications arrive)",
+    ),
+    "New York Academy of Sciences Junior Academy": (
+        "Open",
+        "January 6, 2027 (spring 2027 cohort; U.S. students are eligible this round)",
+    ),
+    "Stanford University Mathematics Camp (SUMaC)": (
+        "Open",
+        "January 7, 2027 at 11:59 p.m. PT",
+    ),
+    "Research Science Institute (RSI) at MIT": (
+        "Closed for 2027",
+        "RSI 2027 applications are closed. The next cycle usually opens in the fall with a December deadline",
+    ),
+    "Columbia Engineering the Next Generation (ENG)": (
+        "Open",
+        "Apply now for summer 2027. Students are paid through NYC Ladders for Leaders, which has its own application due January 15, 2027",
+    ),
+    "AMNH Science Research Mentoring Program (SRMP)": (
+        "Open",
+        "March 8, 2027 at 5:00 p.m. ET",
+    ),
+    "Columbia BrainSTORM Mentorship Program": (
+        "Open",
+        "January 1, 2027 at 11:59 p.m. ET",
+    ),
+    "George Mason Aspiring Scientists Summer Internship Program (ASSIP)": (
+        "Open",
+        "February 12, 2027 at midnight ET",
+    ),
+    "Stanford Institutes of Medicine Summer Research Program (SIMR)": (
+        "Open",
+        "February 22, 2027 at 11:59 p.m. PT",
+    ),
+    "UCSB Research Mentorship Program (RMP)": (
+        "Open",
+        "Priority deadline February 15, 2027; final deadline March 9, 2027",
+    ),
+    "Brookhaven National Laboratory High School Research Program (HSRP)": (
+        "Opens January 25, 2027",
+        "March 22, 2027 at 5:00 p.m.",
+    ),
+    "NYU Tandon ieSoSC": ("Opens February 1, 2027", "March 25, 2027"),
+    "NYU Tandon Computer Science for Cyber Security (CS4CS)": (
+        "Opens February 1, 2027",
+        "March 24, 2027",
+    ),
+    "Qubit by Qubit National High School Research Program": (
+        "Future Cycle",
+        "Summer 2027 dates are being announced; join the interest list on the official site",
+    ),
+    "Canada/USA Mathcamp": (
+        "Opens January 11, 2027",
+        "Applications open January 11; the 2027 deadline is not posted yet",
+    ),
+    "Hampshire College Summer Studies in Mathematics (HCSSiM)": (
+        "Opens January 17, 2027",
+        "Applications open January 17; the 2027 deadline is not posted yet",
+    ),
+    "MIT PRIMES-USA": (
+        "Closed for 2027",
+        "The 2027 application closed November 2, 2026. The next one is expected to open around September 2027",
+    ),
+    "NYU GSTEM Summer Research Program": (
+        "Opens February 1, 2027",
+        "The summer 2027 application opens February 1; the deadline is not posted yet",
+    ),
+    "UC Santa Cruz Science Internship Program (SIP)": (
+        "Opens January 15, 2027",
+        "February 26, 2027 at 12:00 noon PT (academic reference due March 5)",
+    ),
+    "Wave Hill Woodland Ecology Research Mentorship (WERM)": (
+        "Open",
+        "February 12, 2027 at 5:00 p.m.",
+    ),
+    "Wave Hill Forest Project": (
+        "Open",
+        "February 12, 2027 at 5:00 p.m. (interns are paid through SYEP, which needs its own application by February 27)",
+    ),
+    "Genspace Biorocket Research Internship": (
+        "Open",
+        "January 5, 2027 at 11:59 p.m.",
+    ),
+    "BEYOND ALBERT High School Research Program": (
+        "Open",
+        "Applications open in early November. The official page does not list a deadline, so apply soon and confirm with the program",
+    ),
+    "Girls Who Code Summer Programs": (
+        "Open",
+        "January 6, 2027 for the spring session (March 1 to April 16); summer and fall sessions follow",
+    ),
+    "Baruch College Now STEM Research Academy": (
+        "Closed for 2027",
+        "The spring 2027 application period (mid-October to December) has ended. The next one is expected in mid-October 2027",
+    ),
+    "AMNH Science Communication Internship Program (SCIP)": (
+        "Open",
+        "January 3, 2027 at 11:59 p.m. ET",
+    ),
+    "Jack Kent Cooke Foundation College Scholarship": (
+        "Closed for 2026-27",
+        "The 2026-27 application closed November 11, 2026. The next one is expected to open in August 2027 for rising seniors",
+    ),
+    "SEO Scholars (New York City)": (
+        "Closed for 2026-27",
+        "The Class of 2030 application closed December 4, 2026. The next cycle is expected in fall 2027 for 9th graders",
+    ),
+    "Coca-Cola Scholars Program": (
+        "Closed for 2027",
+        "The 2027 application is closed. Phase 1 opens August 3 and closes September 30 each year for high school seniors",
+    ),
+    "Wharton Global Youth — Essentials of Finance": (
+        "Open",
+        "Priority deadline January 27, 2027; final deadline March 19, 2027",
+    ),
+    "Wharton Global Youth — Financial Decision Making": (
+        "Open",
+        "Priority deadline January 27, 2027 for the summer 2027 sessions",
+    ),
+    "All Star Code Summer Intensive": (
+        "Opens January 31, 2027",
+        "Applications for the 2027 Summer Intensive open January 31; the deadline is not posted yet",
+    ),
+    "Brooklyn Botanic Garden Garden Apprentice Program": (
+        "Closed for 2027",
+        "GAP 2027 applications closed December 4, 2026. The next cycle is expected to open in fall 2027",
+    ),
+    "World Science Scholars": ("Open", "April 14, 2027 at 11:59 p.m. ET"),
+    "MathWorks Math Modeling Challenge": (
+        "Open",
+        "February 19, 2027 at 11:59 p.m. ET (a teacher registers the team; Challenge weekend is February 26 to March 1)",
+    ),
+    "Mount Sinai CEYE Summer Programs": (
+        "Open",
+        "January 18, 2027 at 11:59 p.m.",
+    ),
+    "ACE Mentor Program of Greater New York": (
+        "Open",
+        "Most teams started in late October; a few teams start in January 2027, so register soon",
+    ),
+    "NYU Langone Science and Technology Entry Program (STEP)": (
+        "Check Official Site",
+        "The official page does not list 2027 application dates; contact NYU STEP for the next intake",
+    ),
+    "Manhattan University Summer Engineering Awareness Program": (
+        "Future Cycle",
+        "Summer 2027 sessions run from late June through July; registration details are on the official page",
+    ),
+    "Cooper Union Saturday Program": (
+        "Open",
+        "January 10, 2027 (spring 2027 semester)",
+    ),
+    "Kode With Klossy Camps": (
+        "Opens February 2027",
+        "Summer 2027 camp applications open in February",
+    ),
+    "Stanford AIMI Summer Research Internship": (
+        "Open",
+        "February 1, 2027 (applications opened November 10, 2026)",
+    ),
+    "Stanford AIMI Summer Health AI Bootcamp": (
+        "Open",
+        "February 1, 2027 (applications opened November 10, 2026)",
+    ),
+    "Thrive Scholars": (
+        "Open",
+        "December 20, 2026 at 11:59 p.m. PT; recommendation forms are due January 18",
+    ),
+    "LEDA Scholars Program": (
+        "Closed for 2026-27",
+        "Part I closed December 9, 2026. The next cycle is expected to open in September 2027",
+    ),
+    "MIT THINK Scholars Program": ("Open", "January 1, 2027"),
+    "Economics for Leaders": (
+        "Open",
+        "Final deadline April 14, 2027 (the early deadline of February 3 saves $300; the priority deadline of March 10 saves $100)",
+    ),
+    "Opportunity Network Fellows Program": (
+        "Open",
+        "February 7, 2027 at 11:59 p.m. (for current 10th graders)",
+    ),
+    "Navy Science and Engineering Apprenticeship Program (SEAP)": (
+        "Closed for 2027",
+        "SEAP enrollment for 2027 has ended. The next window usually runs August 1 to November 1",
+    ),
+    "eCYBERMISSION": (
+        "Open",
+        "February 24, 2027 (team registration closes)",
+    ),
+    "New York Bioforce": (
+        "Open",
+        "January 19, 2027 (reviewed on a rolling basis, so apply early)",
+    ),
+    "Baruch STEP Academy": (
+        "Open",
+        "Spring 2027 Saturday programs start in late February; sign up through the STEP site",
+    ),
+    "Modeling the Future Challenge": (
+        "Closed for 2026-27",
+        "2026–27 registration closed November 8, 2026; the next season's registration typically opens in late August and closes in early November",
+    ),
+    "Conrad Challenge": (
+        "Closed for 2026-27",
+        "2026–27 team registration closed October 29, 2026; the next season typically opens in late August",
+    ),
+    "Discover Architecture": (
+        "Closed for 2027",
+        "2027 applications are closed (program runs February 16–19, 2027). Applications for 2028 usually close in early January.",
+    ),
+    "USA Earth Science Olympiad (USESO) National Open Exam": (
+        "Opens January 1, 2027",
+        "Registration January 1 – February 15, 2027. National Open Exam: February 25, 2027. Training camp June 12–20, 2027 (top 40, invitation only).",
+    ),
+}
+# Status labels updated from earlier checks keep their earlier check date.
+EARLIER_CHECK_DATES = {
+    "Modeling the Future Challenge": "2026-11-30",
+    "Conrad Challenge": "2026-11-30",
+    "Discover Architecture": "2026-12-19",
+    "USA Earth Science Olympiad (USESO) National Open Exam": "2026-12-19",
+}
+OPPORTUNITY_2027_DEADLINE_UPDATES.update(
+    {
+        name: (
+            status,
+            deadline,
+            EARLIER_CHECK_DATES.get(name, CHECKED_2026_12_20),
+        )
+        for name, (status, deadline) in OPPORTUNITY_STATUS_CHECK_2026_12_20.items()
+    }
+)
+
+# Field fixes from the same 2026-12-20 check. Grades are the grades a
+# student is in when applying: "rising juniors and seniors" means current
+# 10th and 11th graders.
+OPPORTUNITY_FIELD_FIXES_2026_12_20 = {
+    "MSK Summer Student Program": {"grades": "11"},
+    "NASA GeneLab for High Schools": {
+        "grades": "10;11;12",
+        "application_opens": "January 21, 2027",
+        "opens_date_type": "confirmed",
+    },
+    "NASA STEM Enhancement in Earth Science (SEES) High School Summer Intern": {
+        "grades": "10;11",
+        "url": "https://csr.utexas.edu/education-outreach/high-school-internships/sees/",
+    },
+    "CCNY CREST HIRES": {"grades": "9;10;11"},
+    "BEYOND ALBERT High School Research Program": {"grades": "10;11"},
+    "Bronx River EELS Internship": {"grades": "10;11"},
+    "Manhattan University Summer Engineering Awareness Program": {
+        "grades": "10;11",
+        "cost": "Free",
+    },
+    "SEO Scholars (New York City)": {
+        "grades": "9",
+        "url": "https://www.seo-usa.org/scholars/program/apply-new-york/",
+        "application_opens": "Fall 2027",
+        "opens_date_type": "estimated",
+    },
+    "Jack Kent Cooke Foundation College Scholarship": {
+        "url": "https://www.jkcf.org/our-scholarships/college-scholarship-program/",
+        "application_opens": "August 2027",
+        "opens_date_type": "estimated",
+    },
+    "All Star Code Summer Intensive": {
+        "url": "https://www.allstarcode.org/",
+        "application_opens": "January 31, 2027",
+        "opens_date_type": "confirmed",
+    },
+    "NYSCI Science Career Ladder": {
+        "url": "https://nysci.org/become-a-nysci-explainer",
+    },
+    "CCNY STEM Institute": {"url": "https://steminstitutenyc.org/"},
+    "eCYBERMISSION": {"url": "https://armystem.us/ecybermission"},
+    "Girls Who Code Summer Programs": {
+        "url": "https://girlswhocode.com/programs/pathways",
+        "cost": "Free",
+        "description": (
+            "Free, virtual, year-round coding program from Girls Who Code. "
+            "Students complete self-paced course projects over 6–7 weeks per "
+            "session and can join optional live events with people working in "
+            "tech. Sessions run in the spring, summer, and fall."
+        ),
+        "eligibility_summary": (
+            "Girls and non-binary students in grades 9–12, including rising "
+            "9th graders and graduating seniors; open to U.S. and international "
+            "students; no coding experience needed"
+        ),
+        "application_opens": "",
+        "opens_date_type": "unknown",
+    },
+    "UC Santa Cruz Science Internship Program (SIP)": {
+        "application_opens": "January 15, 2027",
+        "opens_date_type": "confirmed",
+    },
+    "Regeneron Science Talent Search": {
+        "application_opens": "June 2027",
+        "opens_date_type": "estimated",
+    },
+    "Congressional App Challenge": {
+        "application_opens": "Summer 2027",
+        "opens_date_type": "estimated",
+    },
+    "RISE Environmentor Internship": {
+        "application_opens": "Spring 2027",
+        "opens_date_type": "estimated",
+    },
+    "Brookhaven National Laboratory High School Research Program (HSRP)": {
+        "application_opens": "January 25, 2027",
+        "opens_date_type": "confirmed",
+    },
+    "NYU Tandon ieSoSC": {
+        "application_opens": "February 1, 2027",
+        "opens_date_type": "confirmed",
+    },
+    "NYU Tandon Computer Science for Cyber Security (CS4CS)": {
+        "application_opens": "February 1, 2027",
+        "opens_date_type": "confirmed",
+    },
+    "NYU GSTEM Summer Research Program": {
+        "application_opens": "February 1, 2027",
+        "opens_date_type": "confirmed",
+    },
+    "Canada/USA Mathcamp": {
+        "application_opens": "January 11, 2027",
+        "opens_date_type": "confirmed",
+    },
+    "Hampshire College Summer Studies in Mathematics (HCSSiM)": {
+        "application_opens": "January 17, 2027",
+        "opens_date_type": "confirmed",
+    },
+    "Kode With Klossy Camps": {
+        "application_opens": "February 2027",
+        "opens_date_type": "estimated",
+    },
+    "Research Science Institute (RSI) at MIT": {
+        "application_opens": "Fall 2027",
+        "opens_date_type": "estimated",
+    },
+    "MIT PRIMES-USA": {
+        "application_opens": "September 2027",
+        "opens_date_type": "estimated",
+    },
+    "LEDA Scholars Program": {
+        "application_opens": "September 2027",
+        "opens_date_type": "estimated",
+    },
+    "Brooklyn Botanic Garden Garden Apprentice Program": {
+        "application_opens": "Fall 2027",
+        "opens_date_type": "estimated",
+    },
+    "Baruch College Now STEM Research Academy": {
+        "application_opens": "Mid-October 2027",
+        "opens_date_type": "estimated",
+    },
+    "Navy Science and Engineering Apprenticeship Program (SEAP)": {
+        "application_opens": "August 2027",
+        "opens_date_type": "estimated",
+    },
+    "Coca-Cola Scholars Program": {
+        "application_opens": "August 2027",
+        "opens_date_type": "estimated",
+    },
+}
+
+# Listings whose current status was confirmed on 2026-12-20 without needing
+# a change (their "last checked" date moves forward).
+OPPORTUNITIES_CONFIRMED_2026_12_20 = {
+    "Garcia Summer Research Program",
+    "Rockefeller Summer Science Research Program",
+    "Simons Summer Research Program",
+    "Columbia Science Honors Program",
+    "PROMYS",
+    "CDC Museum Public Health Academy Online Summer Course",
+    "AAPT PhysicsBowl",
+    "AMC 10",
+    "AMC 12",
+    "BioBus High School Junior Scientist Internship",
+    "MSK Summer Student Program",
+    "Columbia SHAPE",
+    "Cooper Union Summer STEM",
+    "Boston University RISE",
+    "Columbia BRAINYAC",
+}
+
+# Listings NYC high school students cannot use (checked 2026-12-20):
+# - Code Next's site returns "page not found" and lists no New York City lab.
+# - The JAX Summer Student Program now requires applicants to be 18 and
+#   enrolled in college.
+# - Princeton LLP only takes students at local New Jersey high schools.
+# - CSHL Partners for the Future only takes Long Island students.
+# - Green Girls is for middle school (grades 6-8); profiles here are 9-12.
+RETIRED_OPPORTUNITY_NAMES = {
+    "Google Code Next — New York City",
+    "Jackson Laboratory Summer Student Program",
+    "Princeton Laboratory Learning Program (LLP)",
+    "Cold Spring Harbor Laboratory Partners for the Future",
+    "CityParks Green Girls Empowered by Science",
+}
+
+# Programs that changed their names. Saved rows keep the old name in the
+# database; load_saved_opportunities maps them to the new one.
+RENAMED_OPPORTUNITIES = {
+    "Girls Who Code Summer Programs": "Girls Who Code Pathways",
+    "UC Santa Cruz Science Internship Program (SIP)": "UC Santa Cruz Scholar Immersion Program (SIP)",
+}
+
+
+def current_opportunity_name(name):
+    text = str(name or "").strip()
+    return RENAMED_OPPORTUNITIES.get(text, text)
+
+
+def apply_verified_opportunity_fixes(records):
+    """Drop retired listings, apply checked field fixes, then rename."""
+
+    kept = []
+    for record in records:
+        name = str(record.get("name") or "").strip()
+        if name in RETIRED_OPPORTUNITY_NAMES:
+            continue
+        fixes = OPPORTUNITY_FIELD_FIXES_2026_12_20.get(name)
+        if fixes:
+            for field, value in fixes.items():
+                record[field] = value
+            if "grades" in fixes:
+                record["eligible_grades"] = fixes["grades"]
+            record["last_verified"] = CHECKED_2026_12_20
+        if name in OPPORTUNITIES_CONFIRMED_2026_12_20:
+            record["last_verified"] = CHECKED_2026_12_20
+        if name in RENAMED_OPPORTUNITIES:
+            record["name"] = RENAMED_OPPORTUNITIES[name]
+        kept.append(record)
+    return kept
+
+
 def apply_2027_deadline_updates(records):
     """Overwrite stale 2026 deadlines with checked 2027 information."""
 
@@ -26397,9 +26861,11 @@ def prepare_opportunity_catalog(csv_version, app_version):
             leftover_extra.append(extra_row)
         working_records = merged_rows + leftover_extra
 
-    normalized_opportunity_records = apply_2027_deadline_updates(
-        apply_opportunity_opens_dates(
-            apply_opportunity_transparency(working_records)
+    normalized_opportunity_records = apply_verified_opportunity_fixes(
+        apply_2027_deadline_updates(
+            apply_opportunity_opens_dates(
+                apply_opportunity_transparency(working_records)
+            )
         )
     )
     return pd.DataFrame(
@@ -27855,6 +28321,74 @@ def opportunity_transparency_stats_html(
     )
 
 
+OPENING_WORDS = re.compile(
+    r"\b(?:open(?:s|ed|ing)?|available|launch(?:es|ed)?|begin(?:s|ning)?|start(?:s|ed)?)\b",
+    re.IGNORECASE,
+)
+NON_APPLICATION_EVENT_WORDS = re.compile(
+    r"\b(?:exams?|tests?|competition|contests?|interviews?|orientation|sessions?|"
+    r"program (?:runs|dates|begins)|camp|webinar|showcase|symposium|"
+    r"recommendations?|references?)\b",
+    re.IGNORECASE,
+)
+DEADLINE_WORDS = re.compile(
+    r"\b(?:due|deadline|closes?|until|through)\b",
+    re.IGNORECASE,
+)
+APPLICATION_WORDS = re.compile(
+    r"\b(?:applications?|apply|register|registration)\b",
+    re.IGNORECASE,
+)
+
+
+def date_is_not_a_deadline(text_before_date):
+    """True when a date in deadline text opens an application or marks an
+    exam, competition, session or recommendation instead of the deadline.
+    Only the clause right before the date counts."""
+
+    clause = re.split(r"[;.()]", str(text_before_date or ""))[-1][-60:]
+
+    def last_start(pattern):
+        found = list(pattern.finditer(clause))
+        return found[-1].start() if found else -1
+
+    event = last_start(NON_APPLICATION_EVENT_WORDS)
+    if event >= 0 and last_start(APPLICATION_WORDS) < event:
+        return True
+    opening = last_start(OPENING_WORDS)
+    if opening >= 0 and last_start(DEADLINE_WORDS) < opening:
+        return True
+    return False
+
+
+OPENS_STATUS_PATTERN = re.compile(
+    r"\bopens?\s+(?:on\s+)?"
+    r"((?:January|February|March|April|May|June|July|August|September|"
+    r"October|November|December)(?:\s+\d{1,2})?,?\s+\d{4})",
+    re.IGNORECASE,
+)
+
+
+def opening_date_from_status(status_text):
+    """Date an application opens, read from a status such as
+    "Opens January 21, 2027" or "Opens February 2027". A month without a
+    day counts as open only once that month is over."""
+
+    match = OPENS_STATUS_PATTERN.search(str(status_text or ""))
+    if not match:
+        return None
+    text = re.sub(r"\s+", " ", match.group(1).replace(",", " ")).strip()
+    parts = text.split(" ")
+    try:
+        if len(parts) == 3:
+            return datetime.strptime(text, "%B %d %Y").date()
+        month_start = datetime.strptime(text, "%B %Y").date()
+    except ValueError:
+        return None
+    last_day = calendar.monthrange(month_start.year, month_start.month)[1]
+    return month_start.replace(day=last_day)
+
+
 def opportunity_window_status(
     opportunity
 ):
@@ -27911,6 +28445,13 @@ def opportunity_window_status(
 
     if "closed" in status_lower:
         return "CLOSED"
+
+    # "Opens January 21, 2027": upcoming until that day, open from then on
+    # (the deadline, if any, has not passed or we returned CLOSED above).
+    opening_date = opening_date_from_status(raw_status)
+    if opening_date is not None:
+        today_local = datetime.now(ZoneInfo("America/New_York")).date()
+        return "OPEN NOW" if opening_date <= today_local else "UPCOMING"
 
     if (
         days_left is not None
@@ -28541,6 +29082,13 @@ def opportunity_opens_display(opportunity):
         fallback=""
     )
     raw_lower = raw.lower()
+
+    try:
+        window_status = opportunity_window_status(opportunity)
+    except Exception:
+        window_status = ""
+    if window_status == "OPEN NOW":
+        return "Applications are open now"
 
     unknown_markers = (
         "not yet announced",
@@ -35477,8 +36025,7 @@ STANDOUT_OPPORTUNITY_NAMES = frozenset({
     "NYU GSTEM Summer Research Program",
     "AMNH Science Research Mentoring Program (SRMP)",
     "Princeton AI4ALL",
-    "Google Code Next — New York City",
-    "Girls Who Code Summer Programs",
+    "Girls Who Code Pathways",
     "SEO Scholars (New York City)",
     "QuestBridge College Prep Scholars Program",
     "LEDA Scholars Program",
@@ -35493,8 +36040,6 @@ STANDOUT_OPPORTUNITY_NAMES = frozenset({
     "NASA OSTEM Internships",
     "NIH Summer Internship Program (High School)",
     "Mount Sinai High School Nursing Pathway Program",
-    "Cold Spring Harbor Laboratory Partners for the Future",
-    "Jackson Laboratory Summer Student Program",
     "Brookhaven National Laboratory High School Research Program (HSRP)",
     "Regeneron International Science and Engineering Fair (ISEF)",
     "MIT PRIMES-USA",
@@ -39122,6 +39667,10 @@ def load_saved_opportunities(user_sub):
                 if marker in seen_ids:
                     continue
                 seen_ids.add(marker)
+                saved_name = str(row.get("opportunity_name") or "").strip()
+                if saved_name in RENAMED_OPPORTUNITIES:
+                    row = dict(row)
+                    row["opportunity_name"] = RENAMED_OPPORTUNITIES[saved_name]
                 collected.append(row)
 
         collected.sort(
@@ -41238,8 +41787,12 @@ def parse_confirmed_deadline(value):
 
     # Otherwise use the next deadline that has not passed yet; if all have
     # passed, use the last one so the opportunity still reads as closed.
+    # Dates that open an application or mark an exam, competition, program
+    # session or recommendation are not the application deadline.
     found = []
     for match in re.finditer(month_pattern, raw, flags=re.IGNORECASE):
+        if date_is_not_a_deadline(raw[:match.start()]):
+            continue
         parsed = pd.to_datetime(match.group(0), errors="coerce")
         if pd.notna(parsed):
             found.append(parsed.to_pydatetime())
