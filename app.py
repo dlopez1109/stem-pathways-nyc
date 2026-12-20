@@ -41939,13 +41939,9 @@ if not app_user:
 
     try:
 
-        if extra_opportunities:
-
-            landing_stats_df = pd.DataFrame(
-                extra_opportunities
-            )
-
-        elif (
+        # Count the merged catalog students actually see (retired
+        # listings removed); fall back to the raw list if it is missing.
+        if (
             isinstance(
                 opportunities,
                 pd.DataFrame
@@ -41955,6 +41951,12 @@ if not app_user:
         ):
 
             landing_stats_df = opportunities
+
+        elif extra_opportunities:
+
+            landing_stats_df = pd.DataFrame(
+                extra_opportunities
+            )
 
         if (
             isinstance(
@@ -42129,9 +42131,22 @@ if not app_user:
         landing_opp_count,
         step=10,
     )
-    landing_career_value = "400+"
-    landing_college_value = "100+"
-    landing_major_value = "100+"
+    # Live counts, so the note under the numbers stays true.
+    landing_career_value = (
+        landing_stat_count(landing_career_count, step=10)
+        if landing_career_count
+        else "400+"
+    )
+    landing_college_value = (
+        landing_stat_count(landing_college_count, step=10)
+        if landing_college_count
+        else "100+"
+    )
+    landing_major_value = (
+        landing_stat_count(landing_major_count, step=10)
+        if landing_major_count
+        else "90+"
+    )
 
     landing_opp_value_safe = html_module.escape(landing_opp_value)
     try:
