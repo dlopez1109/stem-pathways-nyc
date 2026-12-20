@@ -19651,6 +19651,118 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] .sp-top-chip-fit { background: #EDE9FE !important; color: #5B21B6 !important; }
     html body .stApp [data-testid="stMain"] .sp-top-deadline { font-size: 0.78rem !important; color: #5B6B70 !important; margin-top: 8px !important; line-height: 1.4 !important; }
 
+    /* RANKED_LOOK_V1: deadline calendar cards in the ranked-program style */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-deadline_card_"] {
+        border: 1px solid #DCE8E5 !important; border-radius: 16px !important;
+        box-shadow: 0 2px 10px rgba(8, 60, 93, 0.04) !important;
+        padding: 14px 16px 12px !important; margin: 0 0 10px 0 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-deadline_card_"] [data-testid="stVerticalBlock"] { gap: 10px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-dl-row { display: flex !important; gap: 14px !important; align-items: flex-start !important; min-width: 0 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-dl-date {
+        flex: none !important; width: 52px !important; border-radius: 12px !important; overflow: hidden !important;
+        display: flex !important; flex-direction: column !important; align-items: center !important;
+        background: #FFFFFF !important; border: 1px solid #DCE8E5 !important; text-align: center !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-dl-mon {
+        display: block !important; width: 100% !important; padding: 3px 0 !important;
+        font-size: 0.66rem !important; font-weight: 800 !important; letter-spacing: 0.08em !important;
+        color: #FFFFFF !important; background: linear-gradient(140deg, #0E7C6F, #14B8A6) !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-dl-day { display: block !important; padding: 4px 0 6px !important; font-size: 1.35rem !important; font-weight: 800 !important; line-height: 1.1 !important; color: #0E3B43 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-dl-soon .sp-dl-mon { background: linear-gradient(140deg, #E11D48, #F43F5E) !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-dl-month .sp-dl-mon { background: linear-gradient(140deg, #D97706, #F59E0B) !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-dl-past .sp-dl-mon { background: #94A3B8 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-dl-past .sp-dl-day { color: #94A3B8 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-dl-count { font-size: 0.82rem !important; font-weight: 800 !important; color: #0F766E !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-dl-soon .sp-dl-count { color: #BE123C !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-dl-month .sp-dl-count { color: #B45309 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-dl-past .sp-dl-count { color: #64748B !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-top-chip-status-closed { background: #F1F5F9 !important; color: #64748B !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-top-chip-field { background: #F8FAFC !important; color: #475569 !important; border: 1px solid #E2E8F0 !important; }
+
+    /* compact pill buttons under each calendar card */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [data-testid="stHorizontalBlock"][class*="st-key-deadline_actions_"] {
+        flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important;
+        justify-content: flex-start !important; gap: 6px !important; padding-left: 66px !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [data-testid="stHorizontalBlock"][class*="st-key-deadline_actions_"] > div,
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [data-testid="stHorizontalBlock"][class*="st-key-deadline_actions_"] > [data-testid="stElementContainer"] {
+        flex: 0 0 auto !important; width: auto !important; min-width: 0 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-deadline_actions_"] .stButton,
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-deadline_actions_"] .stLinkButton { width: auto !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-deadline_actions_"] .stButton > button,
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-deadline_actions_"] .stLinkButton > a {
+        width: auto !important; min-height: 32px !important; padding: 4px 14px !important;
+        border-radius: 999px !important; border: 1px solid #CFE3DF !important; background: #F4FAF8 !important;
+        font-size: 0.78rem !important; white-space: nowrap !important;
+        display: inline-flex !important; align-items: center !important; justify-content: center !important;
+        text-decoration: none !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-deadline_actions_"] .stButton > button p,
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-deadline_actions_"] .stLinkButton > a p {
+        font-size: 0.78rem !important; color: #0E3B43 !important; -webkit-text-fill-color: #0E3B43 !important; white-space: nowrap !important;
+        margin: 0 !important; text-decoration: none !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-deadline_actions_"] .stButton > button:hover,
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-deadline_actions_"] .stLinkButton > a:hover { background: #E3F4F1 !important; border-color: #14B8A6 !important; }
+    @media (max-width: 640px) {
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [data-testid="stHorizontalBlock"][class*="st-key-deadline_actions_"] { padding-left: 0 !important; }
+    }
+
+    /* RANKED_LOOK_V1: My Applications cards with a progress tracker */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-v2 { display: flex !important; flex-direction: column !important; gap: 14px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-steps { position: relative !important; display: flex !important; padding: 2px 0 0 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-steps-track {
+        position: absolute !important; left: 10% !important; right: 10% !important; top: 13px !important;
+        height: 4px !important; border-radius: 99px !important; background: #E2ECEA !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-steps-fill {
+        height: 100% !important; width: var(--sp-app-progress, 0%) !important; border-radius: 99px !important;
+        background: linear-gradient(90deg, #14B8A6, #0E7C6F) !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step { position: relative !important; z-index: 1 !important; flex: 1 1 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 6px !important; min-width: 0 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-dot {
+        width: 26px !important; height: 26px !important; border-radius: 50% !important; box-sizing: border-box !important;
+        background: #FFFFFF !important; border: 2px solid #CBD5E1 !important;
+        display: flex !important; align-items: center !important; justify-content: center !important;
+        color: #FFFFFF !important; font-size: 0.8rem !important; font-weight: 900 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-done .sp-app-step-dot { background: linear-gradient(140deg, #0E7C6F, #14B8A6) !important; border-color: transparent !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-done .sp-app-step-dot::after { content: "✓" !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-now .sp-app-step-dot { border: 3px solid #14B8A6 !important; box-shadow: 0 0 0 5px rgba(20, 184, 166, 0.16) !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-won .sp-app-step-dot { background: linear-gradient(140deg, #16A34A, #22C55E) !important; border-color: transparent !important; box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.18) !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-won .sp-app-step-dot::after { content: "★" !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-wait .sp-app-step-dot { background: #F59E0B !important; border-color: transparent !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-wait .sp-app-step-dot::after { content: "…" !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-no .sp-app-step-dot { background: #94A3B8 !important; border-color: transparent !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-label { font-size: 0.72rem !important; font-weight: 700 !important; color: #94A3B8 !important; text-align: center !important; line-height: 1.2 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-done .sp-app-step-label, html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-now .sp-app-step-label { color: #0E3B43 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-won .sp-app-step-label { color: #15803D !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-app-step-wait .sp-app-step-label { color: #B45309 !important; }
+
+    /* RANKED_LOOK_V1: college match cards, two per row */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-college_match_card_"] {
+        border: 1px solid #DCE8E5 !important; border-radius: 16px !important;
+        box-shadow: 0 2px 10px rgba(8, 60, 93, 0.04) !important;
+        padding: 16px 18px 14px !important; margin: 0 0 12px 0 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-college-card-v2 .sp-college-card-head { gap: 14px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-college-card-v2 .sp-col-rank { margin-top: 2px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-col-reach .sp-col-rank { background: linear-gradient(140deg, #7C3AED, #4F46E5) !important; color: #FFFFFF !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-col-target .sp-col-rank { background: linear-gradient(140deg, #0E7C6F, #14B8A6) !important; color: #FFFFFF !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-col-safety .sp-col-rank { background: linear-gradient(140deg, #16A34A, #22C55E) !important; color: #FFFFFF !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-college-card-v2 h3 { font-size: 1.15rem !important; font-weight: 800 !important; letter-spacing: -0.015em !important; line-height: 1.2 !important; margin: 0 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-col-cat {
+        display: inline-flex !important; align-items: center !important; font-size: 0.72rem !important; font-weight: 800 !important;
+        letter-spacing: 0.04em !important; text-transform: uppercase !important; padding: 3px 10px !important; border-radius: 999px !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-col-cat-reach { background: #EDE9FE !important; color: #5B21B6 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-col-cat-target { background: #CCFBF1 !important; color: #0F766E !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-col-cat-safety { background: #DCFCE7 !important; color: #15803D !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-college-card-v2 .sp-college-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; margin-top: 12px !important; }
+
     </style>
     """
 
@@ -31527,7 +31639,13 @@ def college_match_card_html(
 ):
 
     name_safe = html_module.escape(
-        f"{rank}. {college.get('name', 'College')}"
+        str(college.get("name") or "College")
+    )
+    category_text = re.sub(r"[^A-Za-z]", "", str(category_label or "")).lower()
+    category_key = (
+        category_text
+        if category_text in {"reach", "target", "safety"}
+        else "target"
     )
 
     location_parts = [
@@ -31567,6 +31685,12 @@ def college_match_card_html(
 
     rate_scope = str(college.get("admit_rate_scope") or "overall").strip().lower()
     rate_label_text = str(college.get("rate_label") or "").strip()
+    # Hide raw data-file names such as "Most-Recent-Cohorts-Institution_06102026".
+    rate_label_text = re.sub(
+        r"Most-Recent-Cohorts-[A-Za-z]+_\d+",
+        "latest data",
+        rate_label_text,
+    )
     if college.get("admit_rate") is None:
         admit_caption = rate_label_text or "Acceptance rate not published"
     elif rate_scope != "overall":
@@ -31876,13 +32000,15 @@ def college_match_card_html(
         )
 
     return (
-        '<div class="sp-college-card">'
+        f'<div class="sp-college-card sp-college-card-v2 sp-col-{category_key}">'
         '<div class="sp-college-card-head">'
+        f'<div class="sp-top-rank sp-col-rank">{html_module.escape(str(rank))}</div>'
         '<div class="sp-college-card-head-main">'
         f"<h3>{name_safe}</h3>"
         f'<p class="sp-college-meta">{location_safe}</p>'
-        f'<p class="sp-college-category">{category_safe}</p>'
-        f'<div class="sp-college-chips">{badges_html}</div>'
+        '<div class="sp-college-chips">'
+        f'<span class="sp-col-cat sp-col-cat-{category_key}">{html_module.escape(category_key.title())}</span>'
+        f"{badges_html}</div>"
         "</div>"
         + college_logo_mark_html(
             college.get("name"),
@@ -35704,6 +35830,227 @@ def top_program_row_html(rank, opportunity, relevance, status):
         + "</div>"
         f'<div class="sp-top-chips">{chips_html}</div>'
         + (f'<div class="sp-top-deadline"><b>Dates:</b> {deadline}</div>' if deadline else "")
+        + "</div></div>"
+    )
+
+
+def deadline_row_html(item, window_status):
+    """Compact calendar card: date box, name, countdown and colored tags."""
+
+    opportunity = item.get("opportunity")
+    if opportunity is None:
+        opportunity = {}
+    deadline_value = item.get("deadline")
+    try:
+        month_text = deadline_value.strftime("%b").upper()
+        day_text = str(int(deadline_value.strftime("%d")))
+    except Exception:
+        month_text, day_text = "", "?"
+    days_left = item.get("days_left")
+    try:
+        days_left = int(days_left)
+    except (TypeError, ValueError):
+        days_left = None
+
+    if window_status == "CLOSED" or (days_left is not None and days_left < 0):
+        urgency = "past"
+    elif days_left is not None and days_left <= 7:
+        urgency = "soon"
+    elif days_left is not None and days_left <= 30:
+        urgency = "month"
+    else:
+        urgency = "later"
+
+    if days_left is None:
+        countdown = ""
+    elif days_left < 0:
+        countdown = "Deadline passed"
+    elif days_left == 0:
+        countdown = "Due today"
+    elif days_left == 1:
+        countdown = "1 day left"
+    else:
+        countdown = f"{days_left} days left"
+
+    name = html_module.escape(str(item.get("name") or "Program"))
+    url = safe_http_url(item.get("url"))
+    title = (
+        f'<a href="{html_module.escape(url)}" target="_blank" rel="noopener noreferrer">{name}</a>'
+        if url
+        else name
+    )
+    org = html_module.escape(str(item.get("organization") or "").strip())
+
+    chips = []
+    status_chip = {
+        "OPEN NOW": ("status-open", "Open now"),
+        "UPCOMING": ("status-upcoming", "Opening soon"),
+        "CLOSED": ("status-closed", "Closed"),
+    }.get(window_status)
+    if status_chip:
+        chips.append(status_chip)
+    try:
+        bucket, aid = opportunity_money_info(opportunity)
+    except Exception:
+        bucket, aid = "unknown", False
+    money_label = OPPORTUNITY_MONEY_LABELS.get(bucket, "")
+    if bucket == "costs" and aid:
+        money_label = "Costs money · aid available"
+    if money_label and bucket != "unknown":
+        chips.append((bucket, money_label))
+    kind = str(item.get("type") or "").strip()
+    if kind:
+        chips.append(("type", kind))
+    if item.get("saved"):
+        chips.append(("fit", "In My Applications"))
+    fields = [
+        chunk.strip()
+        for chunk in str(item.get("fields") or "").replace(",", ";").split(";")
+        if chunk.strip()
+    ]
+    for field_name in fields[:2]:
+        chips.append(("field", field_name))
+    if len(fields) > 2:
+        chips.append(("field", f"+{len(fields) - 2} more"))
+    chips_html = "".join(
+        f'<span class="sp-top-chip sp-top-chip-{html_module.escape(key)}">{html_module.escape(label)}</span>'
+        for key, label in chips
+    )
+
+    stars_html = ""
+    try:
+        stars = opportunity_star_count(opportunity)
+        stars_html = (
+            '<span class="sp-top-stars" aria-label="'
+            f'{stars} out of 5 selectivity">'
+            + "★" * stars
+            + f'<span class="sp-top-stars-off">{"★" * (5 - stars)}</span></span>'
+        )
+    except Exception:
+        stars_html = ""
+
+    return (
+        f'<div class="sp-dl-row sp-dl-{urgency}">'
+        f'<div class="sp-dl-date" aria-hidden="true"><span class="sp-dl-mon">{month_text}</span>'
+        f'<span class="sp-dl-day">{day_text}</span></div>'
+        '<div class="sp-top-body">'
+        f'<div class="sp-top-name">{title}</div>'
+        + (f'<div class="sp-top-org">{org}</div>' if org else "")
+        + '<div class="sp-top-meta">'
+        + (f'<span class="sp-dl-count">{html_module.escape(countdown)}</span>' if countdown else "")
+        + stars_html
+        + "</div>"
+        f'<div class="sp-top-chips">{chips_html}</div>'
+        "</div></div>"
+    )
+
+
+APPLICATION_STEPS = ["Saved", "Planning", "Applying", "Applied", "Decision"]
+APPLICATION_STEP_INDEX = {
+    "Saved": 0,
+    "Planning to Apply": 1,
+    "Applying": 2,
+    "Applied": 3,
+    "Accepted": 4,
+    "Waitlisted": 4,
+    "Not Selected": 4,
+}
+
+
+def application_tracker_card_html(name, opportunity, current_status, cycle_label):
+    """Saved-program card: name, tags, and a Saved → Decision progress tracker."""
+
+    if opportunity is None:
+        opportunity = {}
+
+    def clean(value):
+        text = str(value or "").strip()
+        return "" if text.lower() in {"nan", "none", "<na>", "not listed"} else text
+
+    name_safe = html_module.escape(clean(name) or "Saved program")
+    url = safe_http_url(opportunity.get("url")) if hasattr(opportunity, "get") else ""
+    title = (
+        f'<a href="{html_module.escape(url)}" target="_blank" rel="noopener noreferrer">{name_safe}</a>'
+        if url
+        else name_safe
+    )
+    org = html_module.escape(clean(opportunity.get("organization")))
+
+    chips = []
+    cycle_chip = {
+        "OPEN NOW": ("status-open", "Open now"),
+        "UPCOMING": ("status-upcoming", "Opening soon"),
+        "FUTURE CYCLE": ("status-closed", "Next cycle"),
+        "CLOSED": ("status-closed", "Closed"),
+    }.get(str(cycle_label or "").upper())
+    if cycle_chip:
+        chips.append(cycle_chip)
+    try:
+        bucket, aid = opportunity_money_info(opportunity)
+    except Exception:
+        bucket, aid = "unknown", False
+    money_label = OPPORTUNITY_MONEY_LABELS.get(bucket, "")
+    if bucket == "costs" and aid:
+        money_label = "Costs money · aid available"
+    if money_label and bucket != "unknown":
+        chips.append((bucket, money_label))
+    kind = clean(opportunity.get("opportunity_type"))
+    if kind:
+        chips.append(("type", kind))
+    chips_html = "".join(
+        f'<span class="sp-top-chip sp-top-chip-{html_module.escape(key)}">{html_module.escape(label)}</span>'
+        for key, label in chips
+    )
+
+    meta_html = ""
+    if opportunity is not None and clean(opportunity.get("selectivity_stars")):
+        stars = opportunity_star_count(opportunity)
+        rate = clean(opportunity.get("acceptance_rate"))
+        if rate.lower().startswith("not applicable"):
+            rate = "Contest: anyone eligible can enter"
+        meta_html = (
+            '<div class="sp-top-meta"><span class="sp-top-stars" aria-label="'
+            f'{stars} out of 5 selectivity">' + "★" * stars
+            + f'<span class="sp-top-stars-off">{"★" * (5 - stars)}</span></span>'
+            + (f'<span class="sp-top-rate">{html_module.escape(rate)}</span>' if rate else "")
+            + "</div>"
+        )
+
+    status = str(current_status or "Saved")
+    current_index = APPLICATION_STEP_INDEX.get(status, 0)
+    decision_class = {
+        "Accepted": "won",
+        "Waitlisted": "wait",
+        "Not Selected": "no",
+    }.get(status, "")
+    steps_html = []
+    for index, label in enumerate(APPLICATION_STEPS):
+        if index == 4 and decision_class:
+            label = status
+        state = "done" if index < current_index else ("now" if index == current_index else "todo")
+        extra = f" sp-app-step-{decision_class}" if index == 4 and decision_class else ""
+        steps_html.append(
+            f'<div class="sp-app-step sp-app-step-{state}{extra}">'
+            '<span class="sp-app-step-dot" aria-hidden="true"></span>'
+            f'<span class="sp-app-step-label">{html_module.escape(label)}</span>'
+            "</div>"
+        )
+    progress = int(round(100 * current_index / (len(APPLICATION_STEPS) - 1)))
+
+    deadline = html_module.escape(clean(opportunity.get("deadline"))[:180])
+    return (
+        '<div class="sp-app-v2">'
+        '<div class="sp-top-body">'
+        f'<div class="sp-top-name">{title}</div>'
+        + (f'<div class="sp-top-org">{org}</div>' if org else "")
+        + meta_html
+        + f'<div class="sp-top-chips">{chips_html}</div>'
+        + (f'<div class="sp-top-deadline"><b>Dates:</b> {deadline}</div>' if deadline else "")
+        + "</div>"
+        f'<div class="sp-app-steps" style="--sp-app-progress:{progress}%" '
+        f'aria-label="Application progress: {html_module.escape(status)}">'
+        '<div class="sp-app-steps-track"><div class="sp-app-steps-fill"></div></div>'
+        + "".join(steps_html)
         + "</div></div>"
     )
 
@@ -47458,7 +47805,10 @@ elif page == "Deadline Calendar":
                                 "application_status",
                                 ""
                             )
-                        )
+                        ),
+
+                    "opportunity":
+                        opportunity,
                 }
             )
 
@@ -47758,224 +48108,94 @@ elif page == "Deadline Calendar":
                     month_label
                 )
 
-                for card_index, item in enumerate(month_items):
+                for pair_start in range(0, len(month_items), 2):
 
-                    window_status = calendar_window_status(
-                        item["days_left"],
-                        item.get(
-                            "application_status",
-                            ""
-                        )
-                    )
+                    pair_columns = st.columns(2, gap="small")
 
-                    if window_status == "OPEN NOW":
-                        badge_class = "sp-deadline-badge-open"
-                        note_class = "sp-deadline-note"
-                        note_html = (
-                            "<strong>Applications are currently open.</strong>"
-                            "Deadline: "
-                            + html_module.escape(
-                                str(item["deadline_text"])
-                            )
-                        )
-                    elif window_status == "CLOSED":
-                        badge_class = "sp-deadline-badge-closed"
-                        note_class = "sp-deadline-note sp-deadline-note-closed"
-                        note_html = (
-                            "<strong>Applications are currently closed.</strong>"
-                        )
-                    else:
-                        badge_class = "sp-deadline-badge-upcoming"
-                        note_class = "sp-deadline-note"
-                        note_html = (
-                            "<strong>Applications have not opened yet.</strong>"
-                        )
-
-                    if item["days_left"] < 0:
-                        time_left_text = "Passed"
-                    elif item["days_left"] == 0:
-                        time_left_text = "Today"
-                    elif item["days_left"] == 1:
-                        time_left_text = "1 day"
-                    else:
-                        time_left_text = (
-                            f"{item['days_left']} days"
-                        )
-
-                    field_labels = []
-
-                    for chunk in str(
-                        item.get("fields") or ""
-                    ).replace(",", ";").split(";"):
-                        label = chunk.strip()
-                        if label:
-                            field_labels.append(
-                                label
-                            )
-
-                    fields_html = ""
-
-                    if field_labels:
-                        fields_html = (
-                            '<div class="sp-deadline-fields">'
-                            + "".join(
-                                [
-                                    '<span class="sp-deadline-pill">'
-                                    + html_module.escape(
-                                        label
-                                    )
-                                    + '</span>'
-                                    for label in field_labels
-                                ]
-                            )
-                            + '</div>'
-                        )
-
-                    name_safe = html_module.escape(
-                        str(item["name"])
-                    )
-
-                    org_safe = html_module.escape(
-                        str(item.get("organization") or "")
-                    )
-
-                    type_safe = html_module.escape(
-                        str(item.get("type") or "")
-                    )
-
-                    meta_parts = [
-                        part
-                        for part in [org_safe, type_safe]
-                        if part
-                    ]
-
-                    meta_html = (
-                        " • ".join(
-                            meta_parts
-                        )
-                    )
-
-                    cost_safe = html_module.escape(
-                        str(item.get("cost") or "").strip()
-                        or "—"
-                    )
-
-                    deadline_safe = html_module.escape(
-                        str(item["deadline_text"])
-                    )
-
-                    with st.container(
-                        key=f"deadline_card_{month_key}_{card_index}"
+                    for pair_offset, item in enumerate(
+                        month_items[pair_start:pair_start + 2]
                     ):
 
-                        st.html(
-                            '<div class="sp-deadline-card">'
-                            f'<span class="sp-deadline-badge {badge_class}">'
-                            f'{window_status}'
-                            '</span>'
-                            f'<h3>{name_safe}</h3>'
-                            f'<p class="sp-deadline-meta">{meta_html}</p>'
-                            '<div class="sp-deadline-stats">'
-                            '<div class="sp-deadline-stat">'
-                            '<div class="sp-deadline-stat-label">Deadline</div>'
-                            f'<div class="sp-deadline-stat-value">{deadline_safe}</div>'
-                            '</div>'
-                            '<div class="sp-deadline-stat">'
-                            '<div class="sp-deadline-stat-label">Status</div>'
-                            f'<div class="sp-deadline-stat-value">{window_status}</div>'
-                            '</div>'
-                            '<div class="sp-deadline-stat">'
-                            '<div class="sp-deadline-stat-label">Cost</div>'
-                            f'<div class="sp-deadline-stat-value">{cost_safe}</div>'
-                            '</div>'
-                            '<div class="sp-deadline-stat sp-deadline-time">'
-                            '<div class="sp-deadline-stat-label">Time Left</div>'
-                            f'<div class="sp-deadline-stat-value">{html_module.escape(time_left_text)}</div>'
-                            '</div>'
-                            '</div>'
-                            f'<p class="{note_class}">{note_html}</p>'
-                            f'{fields_html}'
-                            '</div>'
-                        )
+                        card_index = pair_start + pair_offset
 
-                        deadline_calendar_url = google_calendar_deadline_url(
-                            item["name"],
-                            item["deadline"],
+                        window_status = calendar_window_status(
+                            item["days_left"],
                             item.get(
-                                "url",
-                                ""
-                            ),
-                            item.get(
-                                "organization",
+                                "application_status",
                                 ""
                             )
                         )
 
-                        with st.container(
-                            key=f"deadline_actions_{month_key}_{card_index}",
-                            horizontal=True,
-                            wrap=True,
-                            gap="small",
-                            width="stretch",
-                            height="content",
-                            vertical_alignment="center",
-                        ):
+                        with pair_columns[pair_offset]:
 
-                            if not item["saved"]:
-
-                                if st.button(
-                                    "Save to My Applications",
-                                    key=f"calendar_save_{item['name']}_{item['deadline_text']}",
-                                    width="stretch",
-                                ):
-
-                                    if save_opportunity(
-                                        user_sub,
-                                        item["name"]
-                                    ):
-
-                                        st.success(
-                                            "Saved to My Applications."
-                                        )
-
-                                        st.rerun()
-
-                            else:
+                            with st.container(
+                                key=f"deadline_card_{month_key}_{card_index}"
+                            ):
 
                                 st.html(
-                                    '<div class="sp-deadline-saved-badge" '
-                                    'role="status">'
-                                    '<span class="sp-deadline-saved-check" '
-                                    'aria-hidden="true">'
-                                    '<svg viewBox="0 0 24 24" fill="none" '
-                                    'xmlns="http://www.w3.org/2000/svg">'
-                                    '<circle cx="12" cy="12" r="10" '
-                                    'stroke="currentColor" stroke-width="1.8"/>'
-                                    '<path d="M7.5 12.5l3 3 6-6.5" '
-                                    'stroke="currentColor" stroke-width="2" '
-                                    'stroke-linecap="round" '
-                                    'stroke-linejoin="round"/>'
-                                    "</svg>"
-                                    "</span>"
-                                    "<span>Saved in My Applications</span>"
-                                    "</div>"
+                                    deadline_row_html(
+                                        item,
+                                        window_status,
+                                    )
                                 )
 
-                            if deadline_calendar_url:
+                                deadline_calendar_url = google_calendar_deadline_url(
+                                    item["name"],
+                                    item["deadline"],
+                                    item.get(
+                                        "url",
+                                        ""
+                                    ),
+                                    item.get(
+                                        "organization",
+                                        ""
+                                    )
+                                )
 
-                                st.link_button(
-                                    "Add to Google Calendar",
-                                    deadline_calendar_url,
+                                with st.container(
+                                    key=f"deadline_actions_{month_key}_{card_index}",
+                                    horizontal=True,
+                                    wrap=True,
+                                    gap="small",
                                     width="stretch",
-                                )
+                                    height="content",
+                                    vertical_alignment="center",
+                                ):
 
-                            if item["url"]:
+                                    if not item["saved"]:
 
-                                st.link_button(
-                                    "View Official Program",
-                                    item["url"],
-                                    width="stretch",
-                                )
+                                        if st.button(
+                                            "Save",
+                                            key=f"calendar_save_{item['name']}_{item['deadline_text']}",
+                                            width="content",
+                                        ):
+
+                                            if save_opportunity(
+                                                user_sub,
+                                                item["name"]
+                                            ):
+
+                                                st.success(
+                                                    "Saved to My Applications."
+                                                )
+
+                                                st.rerun()
+
+                                    if deadline_calendar_url:
+
+                                        st.link_button(
+                                            "Add to Google Calendar",
+                                            deadline_calendar_url,
+                                            width="content",
+                                        )
+
+                                    if item["url"]:
+
+                                        st.link_button(
+                                            "Official site",
+                                            item["url"],
+                                            width="content",
+                                        )
 
                 st.divider()
 
@@ -49468,13 +49688,16 @@ html body .stApp [data-testid="stMain"] [class*="st-key-college_discovery_enviro
                     "distance/cost settings to see more of the catalog."
                 )
         else:
-            for rank, result in enumerate(visible, start=1):
-                render_college_match_card(
-                    result,
-                    rank,
-                    result.get("category") or "Target",
-                    str(result.get("category") or "target").lower(),
-                )
+            for pair_start in range(0, len(visible), 2):
+                pair_columns = st.columns(2, gap="small")
+                for pair_offset, result in enumerate(visible[pair_start:pair_start + 2]):
+                    with pair_columns[pair_offset]:
+                        render_college_match_card(
+                            result,
+                            pair_start + pair_offset + 1,
+                            result.get("category") or "Target",
+                            str(result.get("category") or "target").lower(),
+                        )
 
             if len(filtered) > len(visible):
                 remaining = len(filtered) - len(visible)
@@ -50232,16 +50455,15 @@ html body .stApp [data-testid="stMain"]:has(.my-applications-page) [class*="st-k
             ):
 
                 st.html(
-                    application_saved_card_html(
+                    application_tracker_card_html(
                         saved_name,
-                        organization_name,
-                        opportunity_type,
-                        opportunity_cost,
-                        opportunity_deadline,
-                        program_cycle,
+                        (
+                            opportunity_match.iloc[0]
+                            if not opportunity_match.empty
+                            else None
+                        ),
+                        current_status,
                         badge_label,
-                        badge_class,
-                        money_html
                     )
                 )
 
