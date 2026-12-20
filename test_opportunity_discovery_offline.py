@@ -103,10 +103,12 @@ def test_source_contracts() -> None:
             "after search, results must render as count, chips, heading, "
             "cards, then Best matches"
         )
-    slot_pos = opp_page.index("best_matches_above_filters = st.container()")
+    # The filter form comes first; Top programs and Best matches follow it
+    # (order restored in commit f283a2f).
     form_pos = opp_page.index('key="opportunity_search_panel"')
-    if slot_pos > form_pos:
-        fail("Best matches slot must be reserved above the filter form")
+    top_pos = opp_page.rfind("render_top_programs_for_major()")
+    if not (form_pos < top_pos < after_search_best):
+        fail("filter form must come before Top programs and Best matches")
 
 
 def _slice(start_name: str, end_name: str) -> str:

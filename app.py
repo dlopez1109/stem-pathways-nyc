@@ -21310,8 +21310,8 @@ extra_opportunities = [
         "bronx_priority": "yes",
         "cost": "Free",
         "financial_aid": "Not needed",
-        "application_status": "2027 Cycle Opens October 2026",
-        "deadline": "2027 applications expected to open October 2026; deadline not yet posted",
+        "application_status": "Closed for 2027",
+        "deadline": "2027 applications are closed. The 2028 cycle is expected to open in October 2027 through partner programs",
         "selectivity": "Extremely Competitive",
         "selectivity_stars": 5,
         "acceptance_rate": "Not publicly reported",
@@ -25878,7 +25878,7 @@ OPPORTUNITY_OPENS_DATES = {
     "Learn & Earn": ("September", "estimated"),
     "Work, Learn & Grow": ("Spring", "estimated"),
     "NYC Summer Youth Employment Program (SYEP)": ("Spring", "estimated"),
-    "Columbia BRAINYAC": ("October 2026", "estimated"),
+    "Columbia BRAINYAC": ("October 2027", "estimated"),
     "Columbia BrainSTORM Mentorship Program": ("Fall 2027", "estimated"),
     "George Mason Aspiring Scientists Summer Internship Program (ASSIP)": ("Fall 2026", "estimated"),
     "CCNY CREST HIRES": ("January", "estimated"),
@@ -25959,8 +25959,9 @@ OPPORTUNITY_2027_DEADLINE_UPDATES = {
         "Expected in mid-March 2027; check RockEDU for the exact date",
     ),
     "MSK Summer Student Program": (
-        "Opens December 2026",
-        "February 5, 2027",
+        "Open",
+        "February 5, 2027 (applications opened December 1, 2026)",
+        "2026-12-20",
     ),
     "MSK Bridge to Biostats Summer Program": (
         "Future Cycle",
@@ -25971,12 +25972,14 @@ OPPORTUNITY_2027_DEADLINE_UPDATES = {
         "Expected in late February 2027; check NYU Tandon for the exact date",
     ),
     "Cooper Union Summer STEM": (
-        "Future Cycle",
-        "Applications typically open in mid-December and close in late March; 2027 sessions start in July",
+        "Open",
+        "March 28, 2027 (full fee waivers for eligible NYC public and charter school students)",
+        "2026-12-20",
     ),
     "Columbia SHAPE": (
-        "Future Cycle",
-        "Applications typically open in December for the two three-week sessions in July and August 2027",
+        "Open",
+        "Rolling admission with no final date posted yet. Applications opened in mid-November 2026, so apply early for the two three-week sessions in July and August 2027",
+        "2026-12-20",
     ),
     "Columbia Science Honors Program": (
         "Future Cycle",
@@ -25991,8 +25994,9 @@ OPPORTUNITY_2027_DEADLINE_UPDATES = {
         "Next recruitment expected in spring 2027; check NYAS for dates",
     ),
     "Boston University RISE": (
-        "Opens December 2026",
-        "February 3, 2027 (per published 2027 deadline lists; confirm with BU)",
+        "Open",
+        "February 3, 2027 at 11:59 p.m. ET (application and recommendation)",
+        "2026-12-20",
     ),
     "PROMYS": (
         "Opens January 2027",
@@ -26050,6 +26054,16 @@ OPPORTUNITY_2027_DEADLINE_UPDATES = {
         "Opens January 2027",
         "Applications expected to open in January 2027",
     ),
+    "MITES Summer": (
+        "Future Cycle",
+        "Student application typically due February 1 and recommendations February 15. The MITES portal still showed the 2027 application as closed on December 20, 2026, so check it often",
+        "2026-12-20",
+    ),
+    "MITES Semester": (
+        "Future Cycle",
+        "Student application typically due February 1 and recommendations February 15. The MITES portal still showed the 2027 application as closed on December 20, 2026, so check it often",
+        "2026-12-20",
+    ),
     "Economics for Leaders": (
         "Opens December 2026",
         "Summer 2027 applications open in December 2026",
@@ -26076,7 +26090,7 @@ def apply_2027_deadline_updates(records):
             continue
         record["application_status"] = update[0]
         record["deadline"] = update[1]
-        record["last_verified"] = "2026-11-30"
+        record["last_verified"] = update[2] if len(update) > 2 else "2026-11-30"
     return records
 
 
@@ -36970,10 +36984,14 @@ PAGE_TO_PATH = {
     "Opportunities": "/opportunities",
     "Deadline Calendar": "/deadlines",
     "College Suggestions": "/colleges",
-    "Project Explorer": "/projects",
+    # Keys are the internal page names used by the page router below
+    # ("Projects", "My Favorite Colleges"), not the sidebar labels. With the
+    # sidebar labels, /projects and /favorite-colleges opened the Dashboard and
+    # the address bar never updated on those two pages.
+    "Projects": "/projects",
     "Resources": "/resources",
     "My Applications": "/applications",
-    "Favorite Colleges": "/favorite-colleges",
+    "My Favorite Colleges": "/favorite-colleges",
     "GPA Calculator": "/gpa-calculator",
     "Feedback": "/feedback",
     "My Profile": "/profile",
