@@ -21,6 +21,7 @@ import logging
 import os
 import re
 import secrets
+import threading
 import time
 from datetime import datetime, timezone
 from typing import Any, Callable
@@ -195,10 +196,36 @@ def _service_client_from_env():
         ).strip()
     if not url or not key:
         return None
-    from supabase import create_client
+    cache_key = (url, key)
+    with _env_client_lock:
+        cached = _env_client_cache.get(cache_key)
+        if cached is not None:
+            return cached
+        from supabase import create_client
 
-    return create_client(url, key)
+        try:
+            from supabase import ClientOptions
 
+            client = create_client(
+                url,
+                key,
+                options=ClientOptions(
+                    auto_refresh_token=False,
+                    persist_session=False,
+                    postgrest_client_timeout=20,
+                ),
+            )
+        except TypeError:
+            client = create_client(url, key)
+        # One shared client per process. Creating a new one for every cookie
+        # request opened new connections each time.
+        _env_client_cache.clear()
+        _env_client_cache[cache_key] = client
+        return client
+
+
+_env_client_lock = threading.Lock()
+_env_client_cache: dict[tuple[str, str], Any] = {}
 
 _client_factory: ServiceClientFactory | None = None
 

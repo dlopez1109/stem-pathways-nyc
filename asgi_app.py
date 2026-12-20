@@ -68,8 +68,13 @@ def _request_host(request: Request) -> str:
     return str(host)
 
 
-async def persist_session(request: Request):
-    """Exchange a one-time ticket for an HttpOnly Secure opaque session cookie."""
+def persist_session(request: Request):
+    """Exchange a one-time ticket for an HttpOnly Secure opaque session cookie.
+
+    A plain (not async) function on purpose: it waits on the database. Starlette
+    runs plain functions in a worker thread, so a slow database answer no longer
+    freezes the whole server, and every other visitor, while it waits.
+    """
 
     ticket = str(request.query_params.get("ticket") or "").strip()
     host = _request_host(request)
@@ -105,7 +110,7 @@ async def persist_session(request: Request):
     return response
 
 
-async def clear_session(request: Request):
+def clear_session(request: Request):
     """Delete the STEM Pathways auth cookie and return home."""
 
     host = _request_host(request)

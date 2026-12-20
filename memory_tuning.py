@@ -17,8 +17,12 @@ from __future__ import annotations
 
 import ctypes
 import gc
+import logging
+import os
 import threading
 import time
+
+logger = logging.getLogger("stem_pathways.memory")
 
 _M_ARENA_MAX = -8  # glibc mallopt option number
 
@@ -67,12 +71,57 @@ def release_free_memory(min_interval_seconds: float = 90.0) -> bool:
         _release_count += 1
         full = _release_count % 5 == 0
     try:
+        if current_rss_mb() >= soft_limit_mb():
+            relieve_memory_pressure()
+            full = True
         gc.collect(2 if full else 1)
         if _LIBC is not None:
             _LIBC.malloc_trim(0)
     except Exception:
         return False
     return True
+
+
+def current_rss_mb() -> float:
+    """This process's memory in MB (Linux /proc; 0 when unavailable)."""
+
+    try:
+        with open("/proc/self/statm", "r", encoding="ascii") as handle:
+            resident_pages = int(handle.read().split()[1])
+        return resident_pages * os.sysconf("SC_PAGE_SIZE") / (1024 * 1024)
+    except Exception:
+        return 0.0
+
+
+def soft_limit_mb() -> float:
+    """Memory level that triggers cache clearing.
+
+    Defaults to 400 MB, safely under Render's 512 MB Starter limit. Set
+    SP_MEMORY_SOFT_LIMIT_MB on Render after upgrading (for example 1600 on a
+    2 GB instance).
+    """
+
+    try:
+        return float(os.environ.get("SP_MEMORY_SOFT_LIMIT_MB") or 400)
+    except ValueError:
+        return 400.0
+
+
+def relieve_memory_pressure() -> None:
+    """Empty caches that can be rebuilt, so Render does not stop the server."""
+
+    try:
+        import perf_cache
+
+        for cache in list(getattr(perf_cache, "_CACHES", {}).values()):
+            cache.clear()
+    except Exception:
+        pass
+    logger.warning(
+        "memory_pressure_relief rss_mb=%.1f limit_mb=%.0f",
+        current_rss_mb(),
+        soft_limit_mb(),
+    )
 
 
 limit_malloc_arenas()

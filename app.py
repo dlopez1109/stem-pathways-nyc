@@ -20700,7 +20700,15 @@ def init_supabase():
     if not url or not service_key:
         raise RuntimeError("Required Supabase server configuration is missing.")
 
-    return create_client(url, service_key)
+    try:
+        options = ClientOptions(
+            auto_refresh_token=False,
+            persist_session=False,
+            postgrest_client_timeout=20,
+        )
+        return create_client(url, service_key, options=options)
+    except TypeError:
+        return create_client(url, service_key)
 
 
 _SP_DATA_CACHE_KEY = "_sp_data_cache"
@@ -20736,6 +20744,12 @@ def session_cached(ttl_seconds):
                 return fn(*args, **kwargs)
             key = (fn.__name__, repr(args), repr(sorted(kwargs.items())))
             now = time.monotonic()
+            if len(cache) > 64:
+                for old_key in [
+                    k for k, v in cache.items()
+                    if not isinstance(v, tuple) or now - v[0] >= 600
+                ]:
+                    cache.pop(old_key, None)
             hit = cache.get(key)
             if hit is not None and now - hit[0] < ttl_seconds:
                 return copy.deepcopy(hit[1])
@@ -36971,6 +36985,9 @@ PATH_SLUG_TO_PAGE = {
 # Skip remote Auth revalidation / idle DB touch on every Streamlit rerun.
 AUTH_REVALIDATE_SECONDS = 10 * 60
 AUTH_IDLE_TOUCH_SECONDS = 30 * 60
+# Database calls give up after this many seconds instead of the library's
+# default two minutes, so one slow request cannot hold a visitor's page.
+SUPABASE_REQUEST_TIMEOUT_SECONDS = 20
 
 
 # Canonical browser origins. APP_BASE_URL overrides these when configured.
@@ -37088,18 +37105,69 @@ def _session_auth_storage():
 
 
 def create_supabase_auth_client(*, flow_type="pkce"):
-    """Fresh Auth client for this call/session — never globally cached."""
+    """Fresh Auth client for this call/session — never globally cached.
+
+    auto_refresh_token is off on purpose. With it on, every client that
+    received a session started a background timer that refreshed the login
+    about an hour later. The site makes a new client for each check, so those
+    forgotten timers piled up (memory and open connections on Render) and,
+    worse, quietly used up the student's refresh token. Supabase refresh
+    tokens work only once, so the site's own copy then failed and the student
+    was signed out. This file refreshes tokens itself in
+    restore_email_auth_user(), so the background timer is never needed.
+    """
 
     url = _auth_secret_url()
     key = _auth_secret_publishable_key()
     if not url or not key:
         raise RuntimeError("Supabase Auth is not configured.")
-    options = ClientOptions(
-        flow_type=flow_type,
-        storage=_session_auth_storage(),
-        persist_session=True,
-    )
+    try:
+        options = ClientOptions(
+            flow_type=flow_type,
+            storage=_session_auth_storage(),
+            persist_session=True,
+            auto_refresh_token=False,
+            postgrest_client_timeout=SUPABASE_REQUEST_TIMEOUT_SECONDS,
+        )
+    except TypeError:
+        options = ClientOptions(
+            flow_type=flow_type,
+            storage=_session_auth_storage(),
+            persist_session=True,
+            auto_refresh_token=False,
+        )
     return create_client(url, key, options=options)
+
+
+def _auth_error_is_definitive(error):
+    """True when Supabase says the login itself is no longer valid.
+
+    Only these errors justify ending the student's saved login. Network
+    problems, timeouts and Supabase outages are temporary: the saved login
+    is kept so the next page load can try again.
+    """
+
+    status = getattr(error, "status", None)
+    try:
+        status = int(status) if status is not None else None
+    except (TypeError, ValueError):
+        status = None
+    code = str(getattr(error, "code", "") or "").lower()
+    message = str(error or "").lower()
+    if code in {
+        "refresh_token_not_found",
+        "refresh_token_already_used",
+        "session_not_found",
+        "session_expired",
+        "user_not_found",
+        "bad_jwt",
+    }:
+        return True
+    if "invalid refresh token" in message or "refresh token not found" in message:
+        return True
+    if status is not None and status in {400, 401, 403, 404}:
+        return True
+    return False
 
 
 def clear_email_auth_session():
@@ -37800,30 +37868,85 @@ def restore_email_auth_user():
     try:
         client = create_supabase_auth_client()
 
+        # Another tab or device on the same saved login may have refreshed the
+        # tokens already. Supabase refresh tokens work only once, so always use
+        # the newest pair from the server-side session before refreshing.
+        if (
+            auth_persist.access_token_expired(access_token)
+            and not loaded_from_cookie
+            and auth_persist.session_id_is_valid(session_id)
+        ):
+            latest = auth_persist.load_server_session(session_id)
+            latest_refresh = str((latest or {}).get("refresh_token") or "").strip()
+            latest_access = str((latest or {}).get("access_token") or "").strip()
+            if latest_refresh and latest_access and latest_refresh != refresh_token:
+                access_token, refresh_token = latest_access, latest_refresh
+                working = st.session_state.get(SP_EMAIL_AUTH_STATE_KEY)
+                if isinstance(working, dict):
+                    working["access_token"] = access_token
+                    working["refresh_token"] = refresh_token
+
         # Refresh an expired access token without changing the opaque browser
         # session id. A cookie-setting redirect here can consume the widget event
         # that triggered this rerun, making navigation appear to need two clicks.
         # The existing high-entropy session id was already rotated at login; token
         # renewal only updates its encrypted server-side credentials.
         if auth_persist.access_token_expired(access_token):
+            refresh_started = time.perf_counter()
             try:
-                refresh_started = time.perf_counter()
-                client.auth.set_session(access_token, refresh_token)
-                refreshed = client.auth.refresh_session()
+                refreshed = client.auth.refresh_session(refresh_token)
+            except Exception as refresh_error:
+                log_auth_event("auth_token_refresh_failed", refresh_error)
+                if not _auth_error_is_definitive(refresh_error):
+                    # Temporary problem (network, timeout, outage): keep the
+                    # saved login so the next page load can try again.
+                    clear_email_auth_session()
+                    return None
+                # The token may have been used a moment ago by another tab.
+                latest = (
+                    auth_persist.load_server_session(session_id)
+                    if auth_persist.session_id_is_valid(session_id)
+                    else None
+                )
+                latest_refresh = str((latest or {}).get("refresh_token") or "").strip()
+                latest_access = str((latest or {}).get("access_token") or "").strip()
+                if (
+                    latest_refresh
+                    and latest_refresh != refresh_token
+                    and latest_access
+                    and not auth_persist.access_token_expired(latest_access)
+                ):
+                    access_token, refresh_token = latest_access, latest_refresh
+                    refreshed = None
+                else:
+                    if auth_persist.session_id_is_valid(session_id):
+                        auth_persist.revoke_server_session(session_id)
+                    clear_email_auth_session()
+                    return None
+
+            if refreshed is not None:
                 session = getattr(refreshed, "session", None) or refreshed
                 user = getattr(refreshed, "user", None)
                 if user is None:
-                    user_response = client.auth.get_user()
+                    user_response = client.auth.get_user(
+                        getattr(session, "access_token", None)
+                    )
                     user = getattr(user_response, "user", None) or user_response
-                if session is None or user is None or not getattr(user, "id", None):
-                    raise RuntimeError("refresh incomplete")
+                new_access = getattr(session, "access_token", None)
+                new_refresh = getattr(session, "refresh_token", None)
+                if (
+                    session is None
+                    or user is None
+                    or not getattr(user, "id", None)
+                    or not new_access
+                    or not new_refresh
+                ):
+                    log_auth_event("auth_token_refresh_incomplete")
+                    clear_email_auth_session()
+                    return None
                 if not is_canonical_auth_uuid(user.id):
                     clear_email_auth_session()
                     return None
-                new_access = getattr(session, "access_token", None)
-                new_refresh = getattr(session, "refresh_token", None)
-                if not new_access or not new_refresh:
-                    raise RuntimeError("refresh tokens missing")
                 _store_email_auth_session(
                     session,
                     user,
@@ -37831,13 +37954,19 @@ def restore_email_auth_user():
                     persist_cookie=False,
                 )
                 if auth_persist.session_id_is_valid(session_id):
+                    # Save the new pair for the 30-day login. If the database
+                    # is briefly unreachable, keep the student signed in for
+                    # this visit; the next refresh saves again.
                     updated = auth_persist.update_server_session_tokens(
                         session_id,
                         access_token=str(new_access),
                         refresh_token=str(new_refresh),
                     )
                     if not updated:
-                        raise RuntimeError("server session token update failed")
+                        log_auth_event(
+                            "auth_server_session_token_update_failed",
+                            detail="kept_working_session",
+                        )
                     st.session_state[SP_AUTH_SESSION_ID_KEY] = session_id
                 st.session_state[SP_AUTH_VALIDATED_AT_KEY] = time.time()
                 st.session_state[SP_AUTH_TOUCHED_AT_KEY] = time.time()
@@ -37849,17 +37978,13 @@ def restore_email_auth_user():
                     "display_name": _auth_user_display_name(user),
                     "provider": provider,
                 }
-            except Exception as refresh_error:
-                log_auth_event("auth_token_refresh_failed", refresh_error)
-                if auth_persist.session_id_is_valid(session_id):
-                    auth_persist.revoke_server_session(session_id)
-                clear_email_auth_session()
-                return None
 
         # Slow path: periodic revalidation or first load after cookie restore.
         validate_started = time.perf_counter()
-        client.auth.set_session(access_token, refresh_token)
-        user_response = client.auth.get_user()
+        # Check the access token directly. set_session() would also start a
+        # session inside this throwaway client and could refresh the tokens
+        # without saving the new pair.
+        user_response = client.auth.get_user(access_token)
         user = getattr(user_response, "user", None) or user_response
         _auth_timing_log("auth_get_user", validate_started)
         if user is None or not getattr(user, "id", None):
@@ -38562,7 +38687,13 @@ def sign_out_current_user():
                     client.auth.set_session(access_token, refresh_token)
                 except Exception:
                     pass
-            client.auth.sign_out()
+            # "local" ends only this login. The default ("global") signed the
+            # student out on every other phone and computer too, which later
+            # looked like the site randomly logging them out.
+            try:
+                client.auth.sign_out({"scope": "local"})
+            except TypeError:
+                client.auth.sign_out()
         except Exception as error:
             log_auth_event("email_sign_out", error)
 
