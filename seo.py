@@ -26,7 +26,7 @@ SITE_NAME = "STEM Pathways NYC"
 TITLE = "STEM Pathways NYC | Free STEM Programs, Internships & Scholarships for NYC High School Students"
 DESCRIPTION = (
     "Free for NYC high school students: find 170+ STEM programs, internships, "
-    "and scholarships, explore 400+ careers and 100+ majors, get matched with "
+    "and scholarships, explore 440+ careers and 90+ majors, get matched with "
     "colleges, and track every application deadline in one place."
 )
 SHARE_TITLE = "STEM Pathways NYC: your pathway to what's next in STEM"
@@ -39,7 +39,8 @@ def head_tags() -> str:
     """Meta tags added to the page head."""
 
     e = html.escape
-    image = f"{SITE_URL}/og-image.png"
+    # ?v= changes whenever the image does, so link previews refresh.
+    image = f"{SITE_URL}/og-image.png?v=2"
     structured = {
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -59,8 +60,8 @@ def head_tags() -> str:
         f'<link rel="canonical" href="{e(SITE_URL)}/">',
         '<meta name="robots" content="index, follow">',
         '<meta name="theme-color" content="#0E7C6F">',
-        f'<link rel="icon" type="image/png" href="{e(SITE_URL)}/sp-icon.png">',
-        f'<link rel="apple-touch-icon" href="{e(SITE_URL)}/sp-icon.png">',
+        f'<link rel="icon" type="image/png" href="{e(SITE_URL)}/sp-icon.png?v=2">',
+        f'<link rel="apple-touch-icon" href="{e(SITE_URL)}/sp-icon.png?v=2">',
         '<meta property="og:type" content="website">',
         f'<meta property="og:site_name" content="{e(SITE_NAME)}">',
         f'<meta property="og:title" content="{e(SHARE_TITLE)}">',
@@ -70,7 +71,7 @@ def head_tags() -> str:
         '<meta property="og:image:type" content="image/png">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        '<meta property="og:image:alt" content="STEM Pathways NYC: your pathway to what\'s next in STEM. 170+ programs and scholarships, 400+ careers, 100+ colleges.">',
+        '<meta property="og:image:alt" content="STEM Pathways NYC: your pathway to what\'s next in STEM. 170+ programs and scholarships, 440+ careers, 120+ colleges.">',
         '<meta property="og:locale" content="en_US">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{e(SHARE_TITLE)}">',

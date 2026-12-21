@@ -198,6 +198,41 @@ def render_translation_runtime():
 COLLEGE_LOGO_DIR = APP_DIR / "assets" / "college_logos"
 SITE_FAVICON_PATH = APP_DIR / "assets" / "stem_pathways_favicon.png"
 
+# The STEM Pathways NYC logo: the S-path mark (a path shaped like an S that
+# starts at a dot and ends in an arrow) plus the wordmark. Drawn inline so it
+# stays sharp at every size; files live in assets/brand/.
+SP_LOGO_MARK_PATHS = (
+    '<path class="sp-logo-path" d="M21 48 H37 A7 7 0 0 0 37 34 H29 A7 7 0 0 1 29 20 H42" '
+    'fill="none" stroke="#2DD4BF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<path class="sp-logo-path" d="M40 14 L46 20 L40 26" fill="none" stroke="#2DD4BF" '
+    'stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<circle class="sp-logo-dot" cx="21" cy="48" r="5.5" fill="#FFFFFF"/>'
+)
+
+
+def sp_logo_html(on_dark=False):
+    """Logo lockup as HTML: mark plus "STEM Pathways" and "NYC"."""
+
+    if on_dark:
+        tile = (
+            '<rect class="sp-logo-tile" x="0.5" y="0.5" width="63" height="63" rx="14.5" '
+            'fill="#0E3B43" stroke="#FFFFFF" stroke-opacity="0.16"/>'
+        )
+        variant = "sp-logo--dark"
+    else:
+        tile = '<rect class="sp-logo-tile" width="64" height="64" rx="15" fill="#0B2B36"/>'
+        variant = "sp-logo--light"
+    return (
+        f'<div class="sp-logo {variant} notranslate" translate="no" role="img" '
+        'aria-label="STEM Pathways NYC">'
+        '<svg class="sp-logo-mark" viewBox="0 0 64 64" width="36" height="36" '
+        f'aria-hidden="true" focusable="false">{tile}{SP_LOGO_MARK_PATHS}</svg>'
+        '<span class="sp-logo-word" aria-hidden="true">'
+        '<span class="sp-logo-name"><b>STEM</b> Pathways</span>'
+        '<span class="sp-logo-nyc">NYC</span>'
+        '</span></div>'
+    )
+
 # Exact college-catalog names -> local logo filenames in assets/college_logos/
 # Prefer SVG; PNG/WebP allowed. Colleges omitted here fall back to slug match,
 # then polished initials when no trustworthy local logo exists.
@@ -676,7 +711,7 @@ def render_global_css(css_html):
 
 SP_GLOBAL_CSS = """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Space+Grotesk:wght@500;600;700&display=swap');
 
     :root {
         --sp-bg: #F4F8F7;
@@ -19763,6 +19798,59 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-col-cat-target { background: #CCFBF1 !important; color: #0F766E !important; }
     html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-col-cat-safety { background: #DCFCE7 !important; color: #15803D !important; }
     html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-college-card-v2 .sp-college-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; margin-top: 12px !important; }
+
+    /* LOGO_V1: S-path logo (mark + wordmark) on the landing nav and in the app sidebar. */
+    html body .stApp.stApp.stApp .sp-logo.sp-logo {
+        display: inline-flex !important; align-items: center !important; gap: 11px !important;
+        margin: 0 !important; padding: 0 !important; background: transparent !important;
+        line-height: 1 !important; text-decoration: none !important;
+    }
+    html body .stApp.stApp.stApp .sp-logo.sp-logo .sp-logo-mark {
+        display: block !important; width: 36px !important; height: 36px !important;
+        flex: 0 0 auto !important; overflow: visible !important;
+    }
+    html body .stApp.stApp.stApp .sp-logo.sp-logo .sp-logo-path { fill: none !important; stroke: #2DD4BF !important; }
+    html body .stApp.stApp.stApp .sp-logo.sp-logo .sp-logo-dot { fill: #FFFFFF !important; }
+    html body .stApp.stApp.stApp .sp-logo.sp-logo--light .sp-logo-tile { fill: #0B2B36 !important; }
+    html body .stApp.stApp.stApp .sp-logo.sp-logo--dark .sp-logo-tile { fill: #0E3B43 !important; }
+    html body .stApp.stApp.stApp .sp-logo.sp-logo .sp-logo-word {
+        display: flex !important; flex-direction: column !important; align-items: flex-start !important;
+        gap: 5px !important; margin: 0 !important; padding: 0 !important; background: transparent !important;
+    }
+    html body .stApp.stApp.stApp .sp-logo.sp-logo .sp-logo-name,
+    html body .stApp.stApp.stApp .sp-logo.sp-logo .sp-logo-name b {
+        font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif !important;
+        font-size: 19px !important; line-height: 1 !important; letter-spacing: -0.02em !important;
+        white-space: nowrap !important; text-transform: none !important;
+        margin: 0 !important; padding: 0 !important; background: transparent !important;
+    }
+    html body .stApp.stApp.stApp .sp-logo.sp-logo .sp-logo-name { font-weight: 500 !important; }
+    html body .stApp.stApp.stApp .sp-logo.sp-logo .sp-logo-name b { font-weight: 700 !important; }
+    html body .stApp.stApp.stApp .sp-logo.sp-logo .sp-logo-nyc {
+        font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif !important;
+        font-size: 10.5px !important; font-weight: 600 !important; line-height: 1 !important;
+        letter-spacing: 0.5em !important; text-transform: none !important;
+        margin: 0 !important; padding: 0 !important; background: transparent !important;
+    }
+    html body .stApp.stApp.stApp .sp-logo.sp-logo--light .sp-logo-name,
+    html body .stApp.stApp.stApp .sp-logo.sp-logo--light .sp-logo-name b {
+        color: #0B2B36 !important; -webkit-text-fill-color: #0B2B36 !important;
+    }
+    html body .stApp.stApp.stApp .sp-logo.sp-logo--light .sp-logo-nyc {
+        color: #0E7C6F !important; -webkit-text-fill-color: #0E7C6F !important;
+    }
+    html body .stApp.stApp.stApp.stApp [data-testid="stSidebar"][data-testid="stSidebar"] .sp-logo.sp-logo.sp-logo--dark .sp-logo-name,
+    html body .stApp.stApp.stApp.stApp [data-testid="stSidebar"][data-testid="stSidebar"] .sp-logo.sp-logo.sp-logo--dark .sp-logo-name b {
+        color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
+    }
+    html body .stApp.stApp.stApp.stApp [data-testid="stSidebar"][data-testid="stSidebar"] .sp-logo.sp-logo.sp-logo--dark .sp-logo-nyc {
+        color: #2DD4BF !important; -webkit-text-fill-color: #2DD4BF !important;
+    }
+    html body .stApp.stApp.stApp.stApp [data-testid="stSidebar"][data-testid="stSidebar"] .sp-sidebar-brand.sp-sidebar-logo {
+        display: flex !important; flex-direction: row !important; justify-content: flex-start !important;
+        align-items: center !important; padding: 4px 8px 8px !important; margin: 0 0 6px 0 !important;
+        text-align: left !important;
+    }
 
     </style>
     """
@@ -42181,7 +42269,7 @@ if not app_user:
             <div class="sp-landing-hero-inner">
               <nav class="sp-landing-nav" aria-label="Landing">
                 <div class="sp-landing-brand">
-                  <span class="sp-landing-brand-name">STEM PATHWAYS NYC</span>
+                  {sp_logo_html()}
                 </div>
                 <div class="sp-landing-nav-actions">
                   <a class="sp-landing-nav-link" href="#sp-landing-auth" target="_self">{TH('Sign In')}</a>
@@ -43303,12 +43391,9 @@ else:
 with st.sidebar:
 
     st.markdown(
-        '<div class="sp-sidebar-brand">'
-        '<div class="sp-sidebar-title sp-sidebar-brand-name">'
-        'STEM PATHWAYS NYC'
-        '</div>'
-        '<div class="sp-sidebar-accent"></div>'
-        '</div>',
+        '<div class="sp-sidebar-brand sp-sidebar-logo">'
+        + sp_logo_html(on_dark=True)
+        + '</div>',
         unsafe_allow_html=True
     )
 
