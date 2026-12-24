@@ -642,55 +642,6 @@ def landing_marquee_rows_html(catalog_df):
     return "".join(rows_html)
 
 
-def load_student_stories():
-    """Real stories from data/student_stories.json (empty list if missing)."""
-
-    try:
-        with open(APP_DIR / "data" / "student_stories.json", encoding="utf-8") as handle:
-            data = json.load(handle)
-    except Exception:
-        return []
-    stories = []
-    for item in data.get("stories", []) if isinstance(data, dict) else []:
-        if isinstance(item, dict) and item.get("name") and item.get("quote"):
-            stories.append(item)
-    return stories
-
-
-def landing_stories_html(stories):
-    if not stories:
-        return ""
-    cards = []
-    for item in stories:
-        name = html_module.escape(str(item.get("name") or ""))
-        role = html_module.escape(str(item.get("role") or ""))
-        quote = html_module.escape(str(item.get("quote") or ""))
-        detail = html_module.escape(str(item.get("detail") or ""))
-        founder = " sp-story-founder" if item.get("founder") else ""
-        cards.append(
-            f'<figure class="sp-story{founder}">'
-            '<div class="sp-story-mark" aria-hidden="true">&ldquo;</div>'
-            f"<blockquote>{quote}</blockquote>"
-            + (f'<p class="sp-story-detail">{detail}</p>' if detail else "")
-            + '<figcaption>'
-            f'<span><span class="sp-story-name">{name}</span>'
-            f'<span class="sp-story-role">{role}</span></span>'
-            "</figcaption>"
-            "</figure>"
-        )
-    return (
-        '<section class="sp-landing-stories" aria-label="Stories">'
-        f'<p class="sp-landing-stories-kicker">{html_module.escape(T("Built by a student, for students"))}</p>'
-        f'<h2 class="sp-landing-stories-title">{html_module.escape(T("Why STEM Pathways NYC exists"))}</h2>'
-        f'<div class="sp-story-grid">{"".join(cards)}</div>'
-        '<p class="sp-landing-stories-cta">'
-        f'{html_module.escape(T("Did a program you found here? Share your story:"))} '
-        '<a href="mailto:danlopez0911@gmail.com?subject=My%20STEM%20Pathways%20story">danlopez0911@gmail.com</a>'
-        "</p>"
-        "</section>"
-    )
-
-
 def render_global_css(css_html):
     """Send the full stylesheet on the first run of a visit, then a tiny stub.
 
@@ -18421,124 +18372,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
     @media (max-width: 640px) {
         html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-steps { grid-template-columns: 1fr !important; }
-    }
-
-    /* Stories on the landing page */
-    html body .stApp [data-testid="stMain"] .sp-landing-stories {
-        max-width: 980px !important;
-        margin: 64px auto 40px !important;
-        text-align: center !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-landing-stories-kicker {
-        margin: 0 0 8px !important;
-        font-size: 0.76rem !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.12em !important;
-        text-transform: uppercase !important;
-        color: #0E7C6F !important;
-        -webkit-text-fill-color: #0E7C6F !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-landing-stories-title {
-        margin: 0 0 26px !important;
-        padding: 0 !important;
-        font-size: clamp(1.7rem, 3.2vw, 2.3rem) !important;
-        font-weight: 800 !important;
-        letter-spacing: -0.035em !important;
-        line-height: 1.15 !important;
-        color: #0B1F1C !important;
-        -webkit-text-fill-color: #0B1F1C !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-story-grid {
-        display: grid !important;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
-        gap: 16px !important;
-        text-align: left !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-story {
-        position: relative !important;
-        margin: 0 !important;
-        padding: 30px 32px 26px !important;
-        border-radius: 24px !important;
-        background: #FFFFFF !important;
-        border: 1px solid #E1ECE9 !important;
-        box-shadow: 0 1px 2px rgba(11, 31, 28, 0.04), 0 14px 34px rgba(11, 31, 28, 0.06) !important;
-        overflow: hidden !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-story-founder {
-        background:
-            radial-gradient(520px 220px at 100% 0%, rgba(45, 212, 191, 0.16), transparent 70%),
-            #FFFFFF !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-story-mark {
-        position: absolute !important;
-        top: -18px !important;
-        right: 22px !important;
-        font-size: 9rem !important;
-        font-weight: 800 !important;
-        line-height: 1 !important;
-        color: rgba(20, 184, 166, 0.16) !important;
-        -webkit-text-fill-color: rgba(20, 184, 166, 0.16) !important;
-        pointer-events: none !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-story blockquote {
-        position: relative !important;
-        margin: 0 0 12px !important;
-        padding: 0 !important;
-        border: 0 !important;
-        font-size: clamp(1.1rem, 1.8vw, 1.3rem) !important;
-        font-weight: 650 !important;
-        line-height: 1.5 !important;
-        letter-spacing: -0.01em !important;
-        color: #0B1F1C !important;
-        -webkit-text-fill-color: #0B1F1C !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-story-detail {
-        margin: 0 0 18px !important;
-        font-size: 0.98rem !important;
-        line-height: 1.6 !important;
-        color: #52645F !important;
-        -webkit-text-fill-color: #52645F !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-story figcaption {
-        display: flex !important;
-        align-items: center !important;
-        gap: 12px !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-story-avatar {
-        width: 42px !important;
-        height: 42px !important;
-        flex: 0 0 42px !important;
-        display: grid !important;
-        place-items: center !important;
-        border-radius: 13px !important;
-        background: linear-gradient(135deg, #5EEAD4, #0E7C6F) !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-        font-weight: 800 !important;
-        font-size: 0.9rem !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-story-name {
-        display: block !important;
-        font-weight: 750 !important;
-        color: #0B1F1C !important;
-        -webkit-text-fill-color: #0B1F1C !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-story-role {
-        display: block !important;
-        font-size: 0.84rem !important;
-        color: #6B7D79 !important;
-        -webkit-text-fill-color: #6B7D79 !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-landing-stories-cta {
-        margin: 18px 0 0 !important;
-        font-size: 0.9rem !important;
-        color: #52645F !important;
-        -webkit-text-fill-color: #52645F !important;
-    }
-    html body .stApp [data-testid="stMain"] .sp-landing-stories-cta a {
-        font-weight: 700 !important;
-        color: #0E7C6F !important;
-        -webkit-text-fill-color: #0E7C6F !important;
     }
 
     /* ============================================================
@@ -42273,13 +42106,6 @@ if not app_user:
         """,
         unsafe_allow_html=True
     )
-
-    try:
-        landing_stories_markup = landing_stories_html(load_student_stories())
-    except Exception:
-        landing_stories_markup = ""
-    if landing_stories_markup:
-        st.html(landing_stories_markup)
 
     with st.container(
         key="landing_welcome"

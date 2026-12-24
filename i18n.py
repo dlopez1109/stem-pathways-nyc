@@ -345,24 +345,6 @@ STRINGS = {
         "bn": "বেতনের তথ্য মার্কিন শ্রম পরিসংখ্যান ব্যুরো থেকে। প্রকৃত বেতন চাকরি, শহর ও অভিজ্ঞতার উপর নির্ভর করে।",
         "ht": "Done sou salè yo soti nan Biwo Estatistik Travay Etazini. Vrè salè a depann de travay la, vil la ak eksperyans.",
     },
-    "Built by a student, for students": {
-        "es": "Creado por un estudiante, para estudiantes",
-        "zh-CN": "由学生打造，为学生服务",
-        "bn": "একজন শিক্ষার্থীর তৈরি, শিক্ষার্থীদের জন্য",
-        "ht": "Yon elèv ki fè l, pou elèv yo",
-    },
-    "Why STEM Pathways NYC exists": {
-        "es": "Por qué existe STEM Pathways NYC",
-        "zh-CN": "为什么会有 STEM Pathways NYC",
-        "bn": "STEM Pathways NYC কেন তৈরি হলো",
-        "ht": "Poukisa STEM Pathways NYC egziste",
-    },
-    "Did a program you found here? Share your story:": {
-        "es": "¿Hiciste un programa que encontraste aquí? Comparte tu historia:",
-        "zh-CN": "参加过在这里找到的项目吗？分享你的故事：",
-        "bn": "এখানে পাওয়া কোনো প্রোগ্রামে অংশ নিয়েছ? তোমার গল্প জানাও:",
-        "ht": "Ou te fè yon pwogram ou jwenn isit la? Pataje istwa ou:",
-    },
     "Application sent! Great work. 🎉": {
         "es": "¡Solicitud enviada! Excelente trabajo. 🎉",
         "zh-CN": "申请已提交！做得好。🎉",
