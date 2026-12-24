@@ -508,7 +508,7 @@ st.set_page_config(
     page_title="STEM Pathways NYC",
     page_icon=(str(SITE_FAVICON_PATH) if SITE_FAVICON_PATH.exists() else "🧭"),
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="auto"
 )
 
 
@@ -2785,95 +2785,11 @@ SP_GLOBAL_CSS = """
         word-break: break-word;
     }
 
-    .sp-rec-info-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.15rem 1.25rem;
-        width: 100%;
-        margin: 0 0 1.05rem 0;
-        align-items: start;
-    }
-
     .sp-rec-info-col {
         display: flex;
         flex-direction: column;
         gap: 0.85rem;
         min-width: 0;
-    }
-
-    .sp-rec-stat {
-        background: transparent !important;
-        background-color: transparent !important;
-        border: none !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-        min-height: 0 !important;
-        height: auto !important;
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        overflow: visible;
-    }
-
-    .sp-rec-stat-featured,
-    .sp-rec-stat-muted {
-        background: transparent !important;
-        background-color: transparent !important;
-        border: none !important;
-        min-height: 0 !important;
-    }
-
-    .sp-rec-stat-label {
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-size: 0.88rem !important;
-        font-weight: 800 !important;
-        letter-spacing: 0;
-        line-height: 1.3 !important;
-        margin: 0 0 0.28rem 0 !important;
-    }
-
-    .sp-rec-stat-value {
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-size: 0.95rem !important;
-        font-weight: 550 !important;
-        line-height: 1.45 !important;
-        margin: 0 !important;
-        overflow-wrap: anywhere;
-        word-break: break-word;
-        white-space: normal !important;
-        display: block;
-    }
-
-    .sp-rec-stat-featured .sp-rec-stat-value,
-    .sp-rec-stat-rate .sp-rec-stat-value,
-    .sp-rec-stat-muted .sp-rec-stat-value {
-        font-size: 0.95rem !important;
-        font-weight: 550 !important;
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        letter-spacing: 0;
-        line-height: 1.45 !important;
-    }
-
-    .sp-rec-stat-note {
-        color: #7A8A96 !important;
-        -webkit-text-fill-color: #7A8A96 !important;
-        font-size: 0.78rem !important;
-        font-weight: 500 !important;
-        line-height: 1.35 !important;
-        margin: 0.2rem 0 0 0 !important;
-    }
-
-    .sp-rec-stat-stars {
-        font-size: 1.05rem !important;
-        letter-spacing: 0.06em;
-        line-height: 1.2 !important;
-        margin: 0 0 0.18rem 0 !important;
-        display: block;
     }
 
     .sp-rec-pill {
@@ -3003,20 +2919,6 @@ SP_GLOBAL_CSS = """
         margin: 0;
     }
 
-    [data-testid="stMain"] [class*="st-key-recommended_card_"] {
-        background: #FFFFFF !important;
-        border: 1px solid #D5DEE6 !important;
-        border-radius: 16px !important;
-        box-shadow: none !important;
-        padding: 1.2rem 1.25rem 1.1rem !important;
-        margin: 0 0 1rem 0 !important;
-    }
-
-    [data-testid="stMain"] [class*="st-key-recommended_card_"] [data-testid="stVerticalBlock"] {
-        background: transparent !important;
-        gap: 0.7rem !important;
-    }
-
     [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] {
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
@@ -3042,22 +2944,6 @@ SP_GLOBAL_CSS = """
         row-gap: 0.65rem !important;
         margin-bottom: 0 !important;
         align-items: start !important;
-    }
-
-    html body [data-testid="stMain"] [class*="st-key-recommended_card_"] [data-testid="stExpander"] {
-        border: 1px solid #D5DEE6 !important;
-        border-radius: 14px !important;
-        background: #FFFFFF !important;
-        box-shadow: none !important;
-        overflow: hidden;
-    }
-
-    html body [data-testid="stMain"] [class*="st-key-recommended_card_"] [data-testid="stExpander"] summary,
-    html body [data-testid="stMain"] [class*="st-key-recommended_card_"] [data-testid="stExpander"] summary p,
-    html body [data-testid="stMain"] [class*="st-key-recommended_card_"] [data-testid="stExpander"] summary span {
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-weight: 750 !important;
     }
 
     html body [data-testid="stMain"] [class*="st-key-college_match_card_"],
@@ -3589,8 +3475,6 @@ SP_GLOBAL_CSS = """
         -webkit-text-fill-color: #111111 !important;
     }
 
-
-
     .sp-stem-dir-top {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
@@ -3759,29 +3643,6 @@ SP_GLOBAL_CSS = """
         transform: none !important;
     }
 
-    .sp-rec-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 1rem;
-        width: 100%;
-        margin: 0 0 0.75rem 0;
-    }
-
-    .sp-rec-heading {
-        min-width: 0;
-        flex: 1 1 auto;
-    }
-
-    .sp-rec-heading h3 {
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-size: 1.22rem !important;
-        font-weight: 800 !important;
-        line-height: 1.25 !important;
-        margin: 0 0 0.3rem 0 !important;
-    }
-
     .sp-rec-org {
         color: #4A5D6B !important;
         -webkit-text-fill-color: #4A5D6B !important;
@@ -3791,53 +3652,8 @@ SP_GLOBAL_CSS = """
         margin: 0 !important;
     }
 
-    .sp-rec-match {
-        background: #FFFFFF;
-        border: 1px solid #D5DEE6;
-        border-radius: 12px;
-        padding: 0.65rem 0.8rem;
-        min-width: 6.75rem;
-        box-sizing: border-box;
-        flex: 0 0 auto;
-    }
-
-    .sp-rec-match-label {
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-size: 0.82rem !important;
-        font-weight: 750 !important;
-        margin: 0 0 0.2rem 0 !important;
-    }
-
-    .sp-rec-match-value {
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-size: 1.25rem !important;
-        font-weight: 800 !important;
-        line-height: 1.2 !important;
-        margin: 0 !important;
-    }
-
-    .sp-rec-desc {
-        color: #4A5D6B !important;
-        -webkit-text-fill-color: #4A5D6B !important;
-        font-size: 0.95rem !important;
-        font-weight: 500 !important;
-        line-height: 1.5 !important;
-        margin: 0 0 1rem 0 !important;
-    }
-
     .sp-rec-stats {
         margin-bottom: 0.95rem;
-    }
-
-    .sp-rec-selectivity-note {
-        color: #4A5D6B !important;
-        -webkit-text-fill-color: #4A5D6B !important;
-        font-size: 0.8rem !important;
-        font-weight: 500 !important;
-        line-height: 1.35 !important;
-        margin: 0.28rem 0 0 0 !important;
     }
 
     .sp-rate-source {
@@ -7509,7 +7325,6 @@ SP_GLOBAL_CSS = """
         .sp-college-stat-grid,
         html body [data-testid="stMain"] .sp-college-stat-grid,
         html body [data-testid="stMain"] .sp-college-info-grid,
-        .sp-rec-info-grid,
         .sp-app-info-grid,
         html body .stApp [data-testid="stMain"] .sp-app-snapshot-grid,
         html body [data-testid="stMain"] .sp-app-snapshot-grid,
@@ -7783,7 +7598,6 @@ SP_GLOBAL_CSS = """
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .sp-rec-info-grid,
         .sp-app-info-grid,
         html body .stApp [data-testid="stMain"] .sp-app-snapshot-grid,
         html body [data-testid="stMain"] .sp-app-snapshot-grid,
@@ -7803,11 +7617,6 @@ SP_GLOBAL_CSS = """
             font-size: 1.22rem !important;
         }
 
-        .sp-rec-stat,
-        .sp-rec-stat-featured {
-            min-height: 0 !important;
-        }
-
         .sp-college-stat-grid,
         html body [data-testid="stMain"] .sp-college-stat-grid,
         html body [data-testid="stMain"] .sp-college-info-grid {
@@ -7821,10 +7630,6 @@ SP_GLOBAL_CSS = """
         .sp-college-stat,
         html body [data-testid="stMain"] .sp-college-stat {
             min-height: 0 !important;
-        }
-
-        .sp-rec-header {
-            flex-direction: column;
         }
 
         .sp-project-examples-grid {
@@ -8403,10 +8208,6 @@ SP_GLOBAL_CSS = """
         font-weight: 700 !important;
     }
 
-    html body [data-testid="stMain"] .sp-rec-heading h3,
-    html body [data-testid="stMain"] .sp-rec-heading h3 *,
-    html body [data-testid="stMain"] .sp-rec-match-label,
-    html body [data-testid="stMain"] .sp-rec-match-value,
     html body [data-testid="stMain"] .sp-college-why,
     html body [data-testid="stMain"] .sp-college-why summary,
     html body [data-testid="stMain"] .sp-college-fields-label,
@@ -8454,32 +8255,6 @@ SP_GLOBAL_CSS = """
         color: #14532D !important;
         -webkit-text-fill-color: #14532D !important;
         font-weight: 750 !important;
-    }
-
-    html body [data-testid="stMain"] .sp-rec-stat,
-    html body [data-testid="stMain"] .sp-rec-stat:hover,
-    html body [data-testid="stMain"] .sp-rec-stat-featured,
-    html body [data-testid="stMain"] .sp-rec-stat-featured:hover,
-    html body [data-testid="stMain"] .sp-rec-stat-muted,
-    html body [data-testid="stMain"] .sp-rec-stat-muted:hover {
-        background: transparent !important;
-        background-color: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-        transform: none !important;
-        padding: 0 !important;
-        min-height: 0 !important;
-    }
-
-    html body [data-testid="stMain"] .sp-rec-stat-label,
-    html body [data-testid="stMain"] .sp-rec-stat-value {
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-    }
-
-    html body [data-testid="stMain"] .sp-rec-stat-note {
-        color: #7A8A96 !important;
-        -webkit-text-fill-color: #7A8A96 !important;
     }
 
     html body [data-testid="stMain"] .sp-project-example-card h3,
@@ -8560,15 +8335,6 @@ SP_GLOBAL_CSS = """
     html body [data-testid="stMain"] .sp-dash-tag {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
-    }
-
-    html body [data-testid="stMain"] [class*="st-key-recommended_card_"] [data-testid="stExpander"],
-    html body [data-testid="stMain"] [class*="st-key-recommended_card_"] [data-testid="stExpander"]:hover {
-        border: 1px solid #D5DEE6 !important;
-        border-radius: 14px !important;
-        background: #FFFFFF !important;
-        box-shadow: none !important;
-        transform: none !important;
     }
 
     html, body, .stApp,
@@ -8752,7 +8518,6 @@ SP_GLOBAL_CSS = """
     html body .sp-contact-email:hover {
         cursor: pointer !important;
     }
-
 
     /* ============================================================
        FINAL POLISH: STATIC INFO CARDS + SIDEBAR LOGO ALIGNMENT
@@ -9808,9 +9573,9 @@ SP_GLOBAL_CSS = """
         fill: none !important;
     }
 
-    html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-baseweb="select"] svg path,
-    html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-testid="stSelectbox"] svg path,
-    html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-testid="stMultiSelect"] svg path {
+    html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-baseweb="select"] svg path:not([fill="none"]),
+    html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-testid="stSelectbox"] svg path:not([fill="none"]),
+    html body .stApp [data-testid="stMain"] [class*="st-key-deadline_calendar_filters"] [data-testid="stMultiSelect"] svg path:not([fill="none"]) {
         fill: #111111 !important;
         stroke: #111111 !important;
         color: #111111 !important;
@@ -11673,197 +11438,14 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         }
     }
 
-    html body .stApp [data-testid="stMain"] [data-testid="stElementContainer"]:has(.sp-opportunities-page) {
-        display: none !important;
-        height: 0 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow: hidden !important;
-    }
-
     /* Opportunities search panel — compact, soft card (not thick navy outline) */
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] form[data-testid="stForm"],
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] form[data-testid="stForm"]:hover,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stForm"],
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stForm"]:hover {
-        background: #FFFFFF !important;
-        border: 1px solid #D5E3EC !important;
-        border-width: 1px !important;
-        border-style: solid !important;
-        border-color: #D5E3EC !important;
-        border-radius: 16px !important;
-        box-shadow: 0 4px 16px rgba(8, 60, 93, 0.06) !important;
-        padding: 1rem 1.05rem 0.9rem !important;
-        margin-top: 0.1rem !important;
-        outline: none !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stAlert"],
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stAlert"]:hover {
-        border: 1px solid #D5E3EC !important;
-        border-width: 1px !important;
-        border-style: solid !important;
-        border-color: #D5E3EC !important;
-        border-radius: 14px !important;
-        box-shadow: 0 2px 10px rgba(8, 60, 93, 0.05) !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stWidgetLabel"],
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stWidgetLabel"] p,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] label,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] label p {
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-size: 0.84rem !important;
-        font-weight: 700 !important;
-        line-height: 1.25 !important;
-        margin: 0 0 0.28rem 0 !important;
-        min-height: 0 !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stElementContainer"] {
-        margin-bottom: 0.35rem !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="input"] > div,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="select"] > div,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stSelectbox"] > div > div,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stMultiSelect"] > div > div,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stTextInput"] [data-baseweb="input"] > div {
-        background: #FFFFFF !important;
-        background-color: #FFFFFF !important;
-        border: 1px solid #D5E3EC !important;
-        border-radius: 12px !important;
-        min-height: 2.65rem !important;
-        box-shadow: none !important;
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="input"] > div:hover,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="select"] > div:hover,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stMultiSelect"] > div > div:hover {
-        border-color: #C2D5E2 !important;
-        box-shadow: none !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="input"]:focus-within > div,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="select"]:focus-within > div,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stMultiSelect"] > div > div:focus-within {
-        border-color: #018FC7 !important;
-        box-shadow: 0 0 0 2px rgba(1, 143, 199, 0.14) !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] input,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="select"] span:not([class*="Placeholder"]):not([data-baseweb="placeholder"]) {
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-size: 0.9rem !important;
-        background: transparent !important;
-    }
 
     /* Multiselect value chips: teal/blue (override Streamlit default red primary tags) */
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="tag"],
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="tag"]:hover,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] span[data-baseweb="tag"],
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] div[data-baseweb="tag"] {
-        background: #E7F6FC !important;
-        background-color: #E7F6FC !important;
-        border: 1px solid #B9E5F5 !important;
-        border-radius: 999px !important;
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-weight: 650 !important;
-        font-size: 0.78rem !important;
-        line-height: 1.25 !important;
-        padding: 0.18rem 0.42rem 0.18rem 0.62rem !important;
-        margin: 0.12rem 0.18rem 0.12rem 0 !important;
-        max-width: 100% !important;
-        height: auto !important;
-        min-height: 1.55rem !important;
-        box-shadow: none !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="tag"] span,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="tag"] div {
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        white-space: normal !important;
-        overflow-wrap: anywhere !important;
-        word-break: break-word !important;
-        max-width: 100% !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="tag"] svg,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="tag"] [role="presentation"],
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-baseweb="tag"] path {
-        color: #0E7C6F !important;
-        fill: #0E7C6F !important;
-    }
 
     /* Keep long selections wrapping inside the control */
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stMultiSelect"] > div > div {
-        flex-wrap: wrap !important;
-        align-items: center !important;
-        row-gap: 0.2rem !important;
-        min-height: 2.65rem !important;
-        height: auto !important;
-        padding-top: 0.28rem !important;
-        padding-bottom: 0.28rem !important;
-        padding-right: 2rem !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] {
-        margin-top: 0.35rem !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button:hover,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button:focus,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button:active {
-        min-height: 2.85rem !important;
-        border-radius: 12px !important;
-        font-weight: 750 !important;
-        font-size: 0.98rem !important;
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        background: linear-gradient(135deg, #D4F0EA 0%, #0078A8 100%) !important;
-        background-color: #D4F0EA !important;
-        border: 1px solid #0078A8 !important;
-        box-shadow: 0 6px 14px rgba(1, 143, 199, 0.2) !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button p,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button span {
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-weight: 750 !important;
-    }
 
     /* More Filters — visually secondary / compact */
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stExpander"],
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stExpander"]:hover {
-        border: 1px solid #E2EAF0 !important;
-        border-width: 1px !important;
-        box-shadow: none !important;
-        border-radius: 12px !important;
-        background: #F7FBFD !important;
-        margin-top: 0.15rem !important;
-        margin-bottom: 0.15rem !important;
-    }
 
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stExpander"] summary,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stExpander"] summary p,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stExpander"] summary span {
-        color: #5A7386 !important;
-        -webkit-text-fill-color: #5A7386 !important;
-        font-size: 0.86rem !important;
-        font-weight: 650 !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stExpander"],
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stExpander"]:hover,
     html body .stApp [data-testid="stMain"]:has(.sp-calendar-notice) [data-testid="stExpander"],
     html body .stApp [data-testid="stMain"]:has(.sp-calendar-notice) [data-testid="stExpander"]:hover {
         border: 1px solid #D5E3EC !important;
@@ -11871,8 +11453,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         border-radius: 14px !important;
     }
 
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stExpander"] details,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stExpander"] [data-testid="stExpanderDetails"],
     html body .stApp [data-testid="stMain"]:has(.sp-calendar-notice) [data-testid="stExpander"] details,
     html body .stApp [data-testid="stMain"]:has(.sp-calendar-notice) [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
         border: none !important;
@@ -11881,53 +11461,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     /* Active filter chips below the form */
-    .sp-opp-active-filters {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.7rem;
-        margin: 1rem 0 0.65rem;
-        width: 100%;
-    }
-
-    .sp-opp-filter-chip-label {
-        display: block;
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-size: 1rem !important;
-        font-weight: 800 !important;
-        letter-spacing: 0.01em;
-        line-height: 1.2;
-        margin: 0;
-        padding: 0;
-    }
-
-    .sp-opp-filter-chip-list {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        gap: 0.6rem 0.65rem;
-        width: 100%;
-    }
-
-    .sp-opp-filter-chip {
-        display: inline-flex;
-        align-items: center;
-        max-width: 100%;
-        box-sizing: border-box;
-        background: #E7F6FC;
-        border: 1px solid #B9E5F5;
-        border-radius: 999px;
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-size: 0.98rem;
-        font-weight: 700;
-        line-height: 1.35;
-        padding: 0.52rem 1rem;
-        white-space: normal;
-        overflow-wrap: anywhere;
-        word-break: break-word;
-    }
 
     .sp-opp-filter-chip-row {
         display: flex;
@@ -11937,25 +11470,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         width: 100%;
     }
 
-    @media (max-width: 768px) {
-        html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stHorizontalBlock"] {
-            flex-direction: column !important;
-            gap: 0.15rem !important;
-        }
-
-        html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
-            width: 100% !important;
-            flex: 1 1 100% !important;
-            min-width: 0 !important;
-        }
-
-        html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] form[data-testid="stForm"],
-        html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stForm"] {
-            padding: 0.85rem 0.85rem 0.75rem !important;
-            border-radius: 14px !important;
-        }
-    }
-
     html body .stApp [data-testid="stMain"]:has(.sp-calendar-notice) [data-testid="stVerticalBlockBorderWrapper"]:has(> [data-testid="stExpander"]),
     html body .stApp [data-testid="stMain"]:has(.sp-calendar-notice) [data-testid="stVerticalBlockBorderWrapper"]:has(> [data-testid="stExpander"]):hover,
     html body .stApp [data-testid="stMain"]:has(.sp-calendar-notice) [data-testid="stVerticalBlockBorderWrapper"]:has(> [data-testid="stVerticalBlock"] > [data-testid="stExpander"]),
@@ -11963,167 +11477,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         border: none !important;
         box-shadow: none !important;
         background: transparent !important;
-    }
-
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-recommended_card_"] [data-testid="stExpander"],
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-recommended_card_"] [data-testid="stExpander"]:hover,
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-best_match_card_"] [data-testid="stExpander"],
-    html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-best_match_card_"] [data-testid="stExpander"]:hover {
-        border: 1px solid #D5DEE6 !important;
-        box-shadow: none !important;
-        border-radius: 14px !important;
-    }
-
-    .sp-best-match-card .sp-rec-match {
-        min-width: 9.5rem;
-        max-width: 13.5rem;
-        text-align: right;
-    }
-
-    .sp-best-match-card .sp-rec-match-value {
-        font-size: 1.35rem !important;
-        line-height: 1.2 !important;
-        font-weight: 800 !important;
-        color: #111111 !important;
-    }
-
-    .sp-best-match-card .sp-rec-match-insufficient .sp-rec-match-value {
-        font-size: 0.92rem !important;
-        font-weight: 700 !important;
-        color: #5C4B00 !important;
-    }
-
-    .sp-best-match-card .sp-rec-match-note {
-        margin: 0.35rem 0 0.45rem 0 !important;
-        font-size: 0.72rem !important;
-        line-height: 1.35 !important;
-        font-weight: 550 !important;
-        color: #526879 !important;
-        -webkit-text-fill-color: #526879 !important;
-        text-align: right;
-    }
-
-    .sp-best-match-card .sp-rec-match-eligibility {
-        margin: 0 !important;
-        font-size: 0.78rem !important;
-        line-height: 1.3 !important;
-        font-weight: 650 !important;
-        color: #111111 !important;
-        text-align: right;
-    }
-
-    .sp-best-match-card .sp-rec-match-eligibility-label {
-        font-weight: 800 !important;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-        font-size: 0.68rem !important;
-        color: #526879 !important;
-    }
-
-    .sp-best-match-card .sp-rec-match-strong .sp-rec-match-value {
-        color: #111111 !important;
-    }
-
-    .sp-best-match-card .sp-rec-match-confirm .sp-rec-match-value {
-        color: #5C4B00 !important;
-    }
-
-    .sp-best-match-card .sp-rec-match-ineligible .sp-rec-match-value {
-        color: #8B1E1E !important;
-    }
-
-    .sp-best-match-card .sp-rec-match-strong {
-        border-left: 3px solid #0B4568;
-        padding-left: 0.55rem;
-    }
-
-    .sp-best-match-card .sp-rec-match-confirm,
-    .sp-best-match-card .sp-rec-match-insufficient {
-        border-left: 3px solid #B08900;
-        padding-left: 0.55rem;
-    }
-
-    .sp-best-match-card .sp-rec-match-ineligible {
-        border-left: 3px solid #8B1E1E;
-        padding-left: 0.55rem;
-    }
-
-    .sp-rec-score-factors,
-    .sp-rec-score-unverified {
-        margin: 0 0 0.55rem 0;
-    }
-
-    .sp-rec-score-unverified:last-child,
-    .sp-rec-score-factors:last-child {
-        margin-bottom: 0;
-    }
-
-    .sp-rec-why {
-        margin: 0.65rem 0 0.85rem;
-        padding: 0.7rem 0.85rem;
-        border: 1px solid #D5DEE6;
-        border-radius: 12px;
-        background: #F7FAFC;
-    }
-
-    .sp-rec-why-label {
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-        color: #111111;
-        margin-bottom: 0.35rem;
-    }
-
-    .sp-rec-why-list {
-        margin: 0;
-        padding-left: 1.1rem;
-        color: #1F2A33;
-    }
-
-    .sp-rec-why-list li {
-        margin: 0.2rem 0;
-        line-height: 1.35;
-    }
-
-    .sp-opp-page-indicator {
-        margin: 0.55rem 0 0;
-        text-align: center;
-        color: #111111;
-        font-weight: 600;
-    }
-
-    @media (max-width: 720px) {
-        html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stHorizontalBlock"],
-        html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-best_match_card_"] [data-testid="stHorizontalBlock"],
-        html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-recommended_card_"] [data-testid="stHorizontalBlock"] {
-            flex-direction: column !important;
-            gap: 0.35rem !important;
-        }
-
-        html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
-        html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-best_match_card_"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
-        html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-recommended_card_"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
-            width: 100% !important;
-            flex: 1 1 100% !important;
-            min-width: 0 !important;
-        }
-
-        .sp-best-match-card .sp-rec-header {
-            flex-direction: column !important;
-            align-items: flex-start !important;
-            gap: 0.55rem !important;
-        }
-
-        .sp-best-match-card .sp-rec-match {
-            text-align: left;
-            max-width: 100%;
-        }
-
-        .sp-best-match-card .sp-rec-match-note,
-        .sp-best-match-card .sp-rec-match-eligibility {
-            text-align: left !important;
-        }
     }
 
     html body .stApp [data-testid="stMain"] [data-testid="stElementContainer"]:has(.sp-project-explorer-page) {
@@ -13251,8 +12604,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         }
     }
 
-
-
     /* ============================================================
        SP_AUTH_DESIGN_SYSTEM_V1 — landing-aligned authenticated UI
        Scoped with :has(.sp-app-shell); does not affect landing.
@@ -13446,7 +12797,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         overflow: hidden !important;
         z-index: 2147483645 !important;
     }
-
 
     html body .stApp:has(.sp-app-shell) [data-testid="stMainBlockContainer"] {
         max-width: var(--sp-app-content-max) !important;
@@ -13933,7 +13283,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         }
     }
 
-
     /* ============================================================
        SP_AUTH_TEXT_CONTRAST_V1
        Light text on dark authenticated backgrounds; dark text in
@@ -14221,7 +13570,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         -webkit-text-fill-color: #111111 !important;
     }
 
-
     /* ============================================================
        SP_LIGHT_BUTTON_CONTRAST_V1
        Shared reusable labels for white/light secondary controls
@@ -14476,7 +13824,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         [class*="st-key-college_matcher_submit"] *,
         [class*="st-key-stemq_submit"] *,
         [class*="st-key-feedback_submit"] *,
-        [class*="st-key-opportunity_search_panel"] *,
+        [class*="st-key-opportunity_finder"] *,
         [class*="st-key-profile_save_section"] *,
         [class*="st-key-update_profile_button_wrapper"] *,
         [class*="st-key-dash_journey_card_"] *
@@ -14489,7 +13837,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         [class*="st-key-college_matcher_submit"] *,
         [class*="st-key-stemq_submit"] *,
         [class*="st-key-feedback_submit"] *,
-        [class*="st-key-opportunity_search_panel"] *,
+        [class*="st-key-opportunity_finder"] *,
         [class*="st-key-profile_save_section"] *,
         [class*="st-key-update_profile_button_wrapper"] *,
         [class*="st-key-dash_journey_card_"] *
@@ -14502,7 +13850,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         [class*="st-key-college_matcher_submit"] *,
         [class*="st-key-stemq_submit"] *,
         [class*="st-key-feedback_submit"] *,
-        [class*="st-key-opportunity_search_panel"] *,
+        [class*="st-key-opportunity_finder"] *,
         [class*="st-key-profile_save_section"] *,
         [class*="st-key-update_profile_button_wrapper"] *,
         [class*="st-key-dash_journey_card_"] *
@@ -14515,7 +13863,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         [class*="st-key-college_matcher_submit"] *,
         [class*="st-key-stemq_submit"] *,
         [class*="st-key-feedback_submit"] *,
-        [class*="st-key-opportunity_search_panel"] *,
+        [class*="st-key-opportunity_finder"] *,
         [class*="st-key-profile_save_section"] *,
         [class*="st-key-update_profile_button_wrapper"] *,
         [class*="st-key-dash_journey_card_"] *
@@ -14533,7 +13881,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         [class*="st-key-college_matcher_submit"] *,
         [class*="st-key-stemq_submit"] *,
         [class*="st-key-feedback_submit"] *,
-        [class*="st-key-opportunity_search_panel"] *,
+        [class*="st-key-opportunity_finder"] *,
         [class*="st-key-profile_save_section"] *,
         [class*="st-key-update_profile_button_wrapper"] *,
         [class*="st-key-dash_journey_card_"] *
@@ -14546,7 +13894,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         [class*="st-key-college_matcher_submit"] *,
         [class*="st-key-stemq_submit"] *,
         [class*="st-key-feedback_submit"] *,
-        [class*="st-key-opportunity_search_panel"] *,
+        [class*="st-key-opportunity_finder"] *,
         [class*="st-key-profile_save_section"] *,
         [class*="st-key-update_profile_button_wrapper"] *,
         [class*="st-key-dash_journey_card_"] *
@@ -14598,9 +13946,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button p,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button span,
     html body .stApp [data-testid="stMain"] [class*="st-key-feedback_submit"] .stButton > button div,
-    html body .stApp [data-testid="stMain"] [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button,
-    html body .stApp [data-testid="stMain"] [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button p,
-    html body .stApp [data-testid="stMain"] [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button span,
     html body .stApp [data-testid="stMain"] [class*="st-key-gpa_add_course"] .stButton > button,
     html body .stApp [data-testid="stMain"] [class*="st-key-gpa_add_course"] .stButton > button p,
     html body .stApp [data-testid="stMain"] [class*="st-key-gpa_add_course"] .stButton > button span,
@@ -14622,7 +13967,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
-
 
     html body .stApp [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button,
     html body .stApp [data-testid="stMain"] [class*="st-key-profile_save_section"] .stButton > button *,
@@ -14794,7 +14138,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         -webkit-text-fill-color: #5F7485 !important;
     }
 
-
     /* ============================================================
        SP_FAV_COLLEGES_CONTRAST_V1
        Favorite Colleges only — scoped via .sp-fav-info-notice /
@@ -14906,70 +14249,11 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         -webkit-text-fill-color: #5A6A78 !important;
     }
 
-
     /* ============================================================
        SP_OPP_GUIDE_NOTICE_V1
        Opportunities instructional notices only (.sp-opp-guide-notice).
        Does not restyle other alerts, filters, or results.
        ============================================================ */
-
-    html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) .sp-opp-guide-notice {
-        display: flex !important;
-        align-items: flex-start !important;
-        gap: 0.65rem !important;
-        width: 100% !important;
-        max-width: min(48rem, 100%) !important;
-        margin: 0.35rem 0 0.85rem 0 !important;
-        padding: 0.72rem 0.95rem !important;
-        background: #FFFFFF !important;
-        border: 1px solid #0E7C6F !important;
-        border-radius: 12px !important;
-        box-shadow: none !important;
-        box-sizing: border-box !important;
-    }
-
-    html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) .sp-opp-guide-notice-icon {
-        display: inline-grid !important;
-        place-items: center !important;
-        flex: 0 0 auto !important;
-        width: 1.2rem !important;
-        height: 1.2rem !important;
-        margin-top: 0.08rem !important;
-        border-radius: 999px !important;
-        background: rgba(14, 124, 111, 0.14) !important;
-        color: #0E7C6F !important;
-        -webkit-text-fill-color: #0E7C6F !important;
-        font-size: 0.72rem !important;
-        font-weight: 850 !important;
-        font-style: italic !important;
-        line-height: 1 !important;
-        font-family: Georgia, "Times New Roman", serif !important;
-    }
-
-    html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) .sp-opp-guide-notice-text,
-    html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) .sp-opp-guide-notice-text *,
-    html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stMarkdownContainer"]:has(.sp-opp-guide-notice) .sp-opp-guide-notice-text,
-    html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stMarkdownContainer"]:has(.sp-opp-guide-notice) > div > p.sp-opp-guide-notice-text {
-        margin: 0 !important;
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-size: 0.9rem !important;
-        font-weight: 550 !important;
-        line-height: 1.45 !important;
-    }
-
-    html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) .sp-opp-guide-emphasis,
-    html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) .sp-opp-guide-notice-text .sp-opp-guide-emphasis {
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-        font-weight: 750 !important;
-    }
-
-    html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stElementContainer"]:has(.sp-opp-guide-notice) {
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
 
     /* ============================================================
        SP_DEADLINE_CALENDAR_CONTRAST_V1
@@ -15058,7 +14342,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         color: #5A6A78 !important;
         -webkit-text-fill-color: #5A6A78 !important;
     }
-
 
     /* ============================================================
        SP_PROFILE_SETUP_DARK_V1
@@ -15544,7 +14827,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         }
     }
 
-
     /* ============================================================
        SP_PROFILE_SETUP_FINISH_V1
        Finish Profile Setup dark redesign: full-page navy, force
@@ -15879,8 +15161,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         }
     }
 
-
-
     /* ============================================================
        SP_MATCHER_STEP1_LABELS_V3
        Fixes pale question labels in white "Explore What You Might Like"
@@ -15940,9 +15220,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         font-weight: 700 !important;
         opacity: 1 !important;
     }
-
-
-
 
     /* ============================================================
        SP_MY_APPLICATIONS_CONTRAST_V1
@@ -16035,7 +15312,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         font-weight: 700 !important;
         opacity: 1 !important;
     }
-
 
     /* ============================================================
        SP_RESOURCES_CARDS_V1
@@ -16253,8 +15529,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         background: transparent !important;
     }
 
-
-
     /* ============================================================
        SP_STEM_DIR_HEADER_V1
        Keep Match Score badge inside Top STEM Directions cards
@@ -16308,8 +15582,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         margin-top: auto !important;
         flex-shrink: 0 !important;
     }
-
-
 
     /* ============================================================
        SP_CAREER_EXPLORE_RESPONSIVE_V1
@@ -16402,7 +15674,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         text-align: center !important;
     }
 
-
     /* ============================================================
        BLEND2_FIXES_V1
        Late, high-specificity fixes for components whose text was
@@ -16493,13 +15764,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     /* Opportunity search button: solid indigo (no old-blue fade) */
-    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button {
-        background: #D4F0EA !important;
-    }
-    html body .stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"] [class*="st-key-opportunity_search_panel"] [data-testid="stFormSubmitButton"] button:hover {
-        background: #BFE6DD !important;
-    }
-
 
     /* ============================================================
        FEEDBACK_REDESIGN_V1
@@ -16779,7 +16043,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         }
     }
 
-
     /* ============================================================
        LANDING_LIGHT_FIXES_V1  (home page on the light teal theme)
        ============================================================ */
@@ -16845,7 +16108,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp.stApp.stApp:has(.sp-landing-shell) [data-testid="stMain"] [class*="st-key-email_sign_in"] [data-testid="stTextInputRootElement"] * {
         background-color: transparent !important;
     }
-
 
     /* ============================================================
        ADMIN_ACCOUNTS_LIST_V1: account rows as clean cards
@@ -18017,7 +17279,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         html body .stApp [data-testid="stMain"] * { transition: none !important; }
     }
 
-
     /* ============================================================
        MODERN_UI_V2: motion and polish
        ============================================================ */
@@ -18386,13 +17647,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         border-color: #E4EEEB !important;
         box-shadow: 0 1px 2px rgba(11, 31, 28, 0.04), 0 8px 24px rgba(11, 31, 28, 0.04) !important;
     }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-match {
-        background: #F2FAF8 !important;
-        border: 1px solid #D6EDE8 !important;
-        border-left: 1px solid #D6EDE8 !important;
-        border-radius: 14px !important;
-        box-shadow: none !important;
-    }
 
     /* Sidebar */
     html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] {
@@ -18442,7 +17696,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         color: rgba(255, 255, 255, 0.48) !important;
         -webkit-text-fill-color: rgba(255, 255, 255, 0.48) !important;
     }
-
 
     /* ============================================================
        MODERN_UI_V4: icons, progress rings, live dots, motion
@@ -18559,33 +17812,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     }
 
     /* Match score ring on opportunity cards */
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-ring {
-        --ring: #14B8A6;
-        width: 86px !important;
-        height: 86px !important;
-        margin: 8px 0 10px auto !important;
-        border-radius: 50% !important;
-        display: grid !important;
-        place-items: center !important;
-        background: conic-gradient(from -90deg, var(--ring) calc(var(--p) * 1%), #E3EFEC 0) !important;
-        animation: spRingFill 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-match-ineligible .sp-rec-ring { --ring: #E0784F; }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-match-confirm .sp-rec-ring { --ring: #0EA5B7; }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-ring .sp-rec-match-value {
-        width: 68px !important;
-        height: 68px !important;
-        margin: 0 !important;
-        border-radius: 50% !important;
-        background: #FFFFFF !important;
-        display: grid !important;
-        place-items: center !important;
-        font-size: 1.12rem !important;
-        font-weight: 800 !important;
-        letter-spacing: -0.02em !important;
-        color: #0B1F1C !important;
-        -webkit-text-fill-color: #0B1F1C !important;
-    }
 
     /* Live dot on "Open" badges */
     html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-deadline-badge-open {
@@ -18730,7 +17956,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] *::after { animation: none !important; }
     }
 
-
     /* ============================================================
        MODERN_UI_V5: sidebar with icons, tighter rhythm, glass cards
        ============================================================ */
@@ -18870,7 +18095,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
     }
 
-
     /* ============================================================
        SIDEBAR_ICONS_V1: drawn icons (no icon font needed)
        ============================================================ */
@@ -18904,7 +18128,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_admin_dashboard { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E"); }
     html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stSidebar"][data-testid="stSidebar"] .st-key-nav_v3_sign_out { --sp-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3'/%3E%3Cpath d='M10 17l-5-5 5-5'/%3E%3Cpath d='M5 12h11'/%3E%3C/svg%3E"); }
 
-
     /* ============================================================
        LANDING_NAV_V2: full-width rectangular top bar
        ============================================================ */
@@ -18927,7 +18150,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp:has(.sp-landing-hero) [data-testid="stMain"] .sp-landing-hero .sp-landing-nav-cta {
         padding: 10px 20px !important;
     }
-
 
     /* ============================================================
        PERFORMANCE_V1: no nonstop repaints (smooth on Chromebooks)
@@ -18970,7 +18192,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-start-bar-fill, .sp-college-match-bar-fill, .sp-stem-dir-bar-fill) {
         animation: spBarShine 1.6s ease-out 1 both !important;
     }
-
 
     /* ============================================================
        BADGES_V1: achievement badges on the Dashboard
@@ -19085,7 +18306,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     @media (prefers-reduced-motion: reduce) {
         html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-badge-earned .sp-badge-medal { animation: none !important; }
     }
-
 
     /* ============================================================
        EARNINGS_EXPLORER_V1, STORIES_V1
@@ -19321,7 +18541,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         -webkit-text-fill-color: #0E7C6F !important;
     }
 
-
     /* ============================================================
        MOBILE_V1: phone layout fixes (under 640px wide)
        ============================================================ */
@@ -19357,151 +18576,10 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-earn-card { padding: 20px 18px !important; }
     }
 
-
     /* ============================================================
        CARDS_V2: cleaner program cards; LANDING_BENTO_V1
        ============================================================ */
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-best-match-card h3 {
-        font-size: 1.3rem !important;
-        font-weight: 800 !important;
-        letter-spacing: -0.02em !important;
-        line-height: 1.25 !important;
-        margin: 10px 0 2px !important;
-        color: #0B1F1C !important;
-        -webkit-text-fill-color: #0B1F1C !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-best-match-card .sp-deadline-badge {
-        padding: 4px 11px !important;
-        font-size: 0.74rem !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.02em !important;
-        border-radius: 999px !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-why {
-        margin: 14px 0 !important;
-        padding: 0 !important;
-        background: transparent !important;
-        border: 0 !important;
-        box-shadow: none !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] :is(.sp-rec-score-factors, .sp-rec-score-unverified) {
-        padding: 14px 16px !important;
-        border-radius: 16px !important;
-        background: #F6FBF9 !important;
-        border: 1px solid #DCEBE7 !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-score-unverified { margin-top: 10px !important; background: #FFFBF2 !important; border-color: #F3E3BF !important; }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-why-label {
-        margin: 0 0 8px !important;
-        font-size: 0.7rem !important;
-        font-weight: 800 !important;
-        letter-spacing: 0.1em !important;
-        text-transform: uppercase !important;
-        color: #0E7C6F !important;
-        -webkit-text-fill-color: #0E7C6F !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-score-unverified .sp-rec-why-label { color: #9A6B12 !important; -webkit-text-fill-color: #9A6B12 !important; }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-why-list {
-        list-style: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        display: grid !important;
-        gap: 6px !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-why-list li {
-        position: relative !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 12px !important;
-        margin: 0 !important;
-        padding: 0 0 0 26px !important;
-        font-size: 0.9rem !important;
-        line-height: 1.4 !important;
-        color: #24403B !important;
-        -webkit-text-fill-color: #24403B !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-why-list li::before {
-        content: "" !important;
-        position: absolute !important;
-        left: 0 !important;
-        top: 50% !important;
-        width: 18px !important;
-        height: 18px !important;
-        margin-top: -9px !important;
-        border-radius: 50% !important;
-        background: #D7F2EB !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-why-list li::after {
-        content: "" !important;
-        position: absolute !important;
-        left: 3px !important;
-        top: 50% !important;
-        width: 12px !important;
-        height: 12px !important;
-        margin-top: -6px !important;
-        background-color: #0E7C6F !important;
-        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat !important;
-        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-score-unverified .sp-rec-why-list li::before { background: #FBEBC8 !important; }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-score-unverified .sp-rec-why-list li::after { background-color: #B7791F !important; }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-factor-pts {
-        flex: 0 0 auto !important;
-        padding: 2px 9px !important;
-        border-radius: 999px !important;
-        font-size: 0.76rem !important;
-        font-weight: 800 !important;
-        font-variant-numeric: tabular-nums !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-factor-plus { background: #DDF5EF !important; color: #0A5F55 !important; -webkit-text-fill-color: #0A5F55 !important; }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-factor-minus { background: #FDE8E4 !important; color: #A33A22 !important; -webkit-text-fill-color: #A33A22 !important; }
 
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 10px !important;
-        margin: 12px 0 !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat {
-        position: relative !important;
-        padding: 12px 14px 12px 14px !important;
-        border-radius: 14px !important;
-        background: #FFFFFF !important;
-        border: 1px solid #E4EEEB !important;
-        box-shadow: none !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat-label {
-        display: flex !important;
-        align-items: center !important;
-        gap: 7px !important;
-        margin-bottom: 4px !important;
-        font-size: 0.7rem !important;
-        font-weight: 800 !important;
-        letter-spacing: 0.09em !important;
-        text-transform: uppercase !important;
-        color: #6B7D79 !important;
-        -webkit-text-fill-color: #6B7D79 !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat-label::before {
-        content: "" !important;
-        flex: 0 0 16px !important;
-        width: 16px !important;
-        height: 16px !important;
-        background-color: #0E7C6F !important;
-        -webkit-mask: var(--sp-fact-icon) center / 16px 16px no-repeat !important;
-        mask: var(--sp-fact-icon) center / 16px 16px no-repeat !important;
-    }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat:nth-child(1) { --sp-fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='8' r='4'/%3E%3Cpath d='M3 21c1-3.6 3.8-5.5 7-5.5 1.3 0 2.5.3 3.5.8'/%3E%3Cpath d='M15.5 18.5l2 2 4-4'/%3E%3C/svg%3E"); }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat:nth-child(2) { --sp-fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z'/%3E%3Cpath d='M7.5 7.5h.01'/%3E%3C/svg%3E"); }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat:nth-child(3) { --sp-fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M8 3v4M16 3v4M3 10h18'/%3E%3C/svg%3E"); }
-    html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary .sp-rec-stat-value {
-        font-size: 0.9rem !important;
-        font-weight: 650 !important;
-        line-height: 1.4 !important;
-        color: #0B1F1C !important;
-        -webkit-text-fill-color: #0B1F1C !important;
-    }
     html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-card-more > summary {
         display: inline-flex !important;
         align-items: center !important;
@@ -19537,9 +18615,6 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         font-weight: 600 !important;
         color: #52645F !important;
         -webkit-text-fill-color: #52645F !important;
-    }
-    @media (max-width: 720px) {
-        html body .stApp.stApp.stApp.stApp:has(.sp-app-shell) [data-testid="stMain"][data-testid="stMain"] .sp-rec-info-grid-primary { grid-template-columns: 1fr !important; }
     }
 
     /* Landing: bento layout for the six feature cards */
@@ -19657,13 +18732,7 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
     html body .stApp [data-testid="stMain"] .sp-top-tier-note { margin: 4px 0 10px !important; font-size: 0.88rem !important; color: #5B6B70 !important; }
     html body .stApp [data-testid="stMain"] .sp-top-tier-extreme .sp-top-rank { background: linear-gradient(140deg, #7C3AED, #4F46E5) !important; color: #fff !important; }
     html body .stApp [data-testid="stMain"] .sp-top-tier-high .sp-top-rank { background: linear-gradient(140deg, #0E7C6F, #14B8A6) !important; color: #fff !important; }
-    html body .stApp [data-testid="stMain"] .sp-top-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
-    @media (max-width: 900px) { html body .stApp [data-testid="stMain"] .sp-top-list { grid-template-columns: 1fr !important; } }
-    html body .stApp [data-testid="stMain"] .sp-top-row {
-        display: flex !important; gap: 14px !important; align-items: flex-start !important;
-        background: #FFFFFF !important; border: 1px solid #DCE8E5 !important; border-radius: 16px !important;
-        padding: 14px 16px !important; box-shadow: 0 2px 10px rgba(8, 60, 93, 0.04) !important; min-width: 0 !important;
-    }
+
     html body .stApp [data-testid="stMain"] .sp-top-rank {
         flex: none !important; width: 34px !important; height: 34px !important; border-radius: 10px !important;
         display: flex !important; align-items: center !important; justify-content: center !important;
@@ -19850,6 +18919,338 @@ html:has([class*="st-key-feedback_page"]) [role="listbox"] {
         display: flex !important; flex-direction: row !important; justify-content: flex-start !important;
         align-items: center !important; padding: 4px 8px 8px !important; margin: 0 0 6px 0 !important;
         text-align: left !important;
+    }
+
+    /* OPPORTUNITIES_V2: finder, deadline groups and the compact program card */
+    html body .stApp.stApp:has(.sp-opp-page) [data-testid="stMain"],
+    html body .stApp.stApp:has(.sp-opp-page) [data-testid="stMain"] [data-testid="stMainBlockContainer"] { min-width: 0 !important; max-width: 100% !important; overflow-x: clip !important; box-sizing: border-box !important; }
+    html body .stApp.stApp:has(.sp-opp-page) [data-testid="stMain"] [data-testid="stMainBlockContainer"] { padding-top: 44px !important; }
+    /* the invisible helper blocks above the header would each add a gap */
+    html body .stApp:has(.sp-opp-page) [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:has(~ [data-testid="stElementContainer"] .sp-page-header) { position: absolute !important; width: 0 !important; min-width: 0 !important; }
+    html:has(#sp-nav-reopen.is-visible) body .stApp.stApp:has(.sp-opp-page) [data-testid="stMain"] [data-testid="stMainBlockContainer"] { padding-top: 72px !important; }
+    html body .stApp [data-testid="stMain"] [data-testid="stElementContainer"]:has(> [data-testid="stHtml"] > .sp-opp-page) { display: none !important; }
+    html body .stApp.stApp.stApp:has(.sp-opp-page) [data-testid="stMain"] [data-testid="stCaptionContainer"] { opacity: 1 !important; }
+    html body .stApp.stApp.stApp:has(.sp-opp-page) [data-testid="stMain"] [data-testid="stCaptionContainer"] p { color: #5B6B70 !important; -webkit-text-fill-color: #5B6B70 !important; max-width: 75ch !important; opacity: 1 !important; }
+
+    /* view switcher */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_view { max-width: 480px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_view button {
+        min-height: 44px !important; padding: 0 6px !important; background: #FFFFFF !important; border-color: #DCE8E5 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_view [data-testid="stButtonGroup"] > div { display: flex !important; overflow: visible !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_view button { flex: 1 1 0 !important; width: 0 !important; min-width: 0 !important; height: auto !important; }
+    /* long translated words wrap inside their own tab */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_view button * {
+        font-size: 0.9rem !important; font-weight: 700 !important; line-height: 1.2 !important; white-space: normal !important; text-align: center !important;
+        color: #334155 !important; -webkit-text-fill-color: #334155 !important;
+    }
+    @media (hover: hover) {
+      html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_view button:hover { background: #F4FAF8 !important; }
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_view button[aria-checked="true"] { background: #E3F1EE !important; border-color: #0E7C6F !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_view button[aria-checked="true"] * { color: #0B6358 !important; -webkit-text-fill-color: #0B6358 !important; }
+
+    /* white panels: search and filters, and the Top programs controls */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.st-key-opportunity_finder, .st-key-top_programs_controls) {
+        position: relative !important; background: #FFFFFF !important; border: 1px solid #DCE8E5 !important; border-radius: 16px !important;
+        box-shadow: 0 2px 10px rgba(8, 60, 93, 0.04) !important; padding: 16px !important; gap: 12px !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-top_programs_open_only label:has(input:not(:checked)) > div:first-of-type { background: #7B8B90 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-top_programs_open_only label:has(input:checked) > div:first-of-type { background: #0E7C6F !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_keyword [data-testid="stTextInputRootElement"] {
+        height: 46px !important; border: 1px solid #DCE8E5 !important; border-radius: 12px !important;
+        background: #F8FAF9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6B70' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 14px center / 19px 19px no-repeat !important;
+        padding-left: 40px !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_keyword [data-testid="stTextInputRootElement"] > div,
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_keyword input { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_keyword input { font-size: 16px !important; color: #0E3B43 !important; -webkit-text-fill-color: #0E3B43 !important; padding-left: 4px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_keyword input::placeholder { color: #5B6B70 !important; -webkit-text-fill-color: #5B6B70 !important; opacity: 1 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_keyword [data-testid="stTextInputRootElement"]:focus-within { border-color: #0E7C6F !important; box-shadow: 0 0 0 3px rgba(14, 124, 111, 0.18) !important; }
+
+    /* one-tap filters */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.st-key-opportunity_filter_quick, .st-key-opportunity_filter_active, .st-key-top_programs_level) [data-testid="stButtonGroup"] > div { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.st-key-opportunity_filter_quick, .st-key-opportunity_filter_active, .st-key-top_programs_level) button {
+        min-height: 36px !important; margin: 0 !important; padding: 0 14px !important; border-radius: 999px !important;
+        background: #FFFFFF !important; border: 1px solid #DCE8E5 !important; box-shadow: none !important; max-width: 100% !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.st-key-opportunity_filter_quick, .st-key-opportunity_filter_active, .st-key-top_programs_level) button * {
+        font-size: 0.875rem !important; font-weight: 600 !important; color: #334155 !important; -webkit-text-fill-color: #334155 !important;
+    }
+    @media (hover: hover) {
+      html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.st-key-opportunity_filter_quick, .st-key-opportunity_filter_active, .st-key-top_programs_level) button:hover { background: #F4FAF8 !important; border-color: #9CCBC3 !important; }
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.st-key-opportunity_filter_quick, .st-key-opportunity_filter_active, .st-key-top_programs_level) button:is([aria-pressed="true"], [aria-checked="true"]) { background: #E3F1EE !important; border-color: #0E7C6F !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.st-key-opportunity_filter_quick, .st-key-opportunity_filter_active, .st-key-top_programs_level) button:is([aria-pressed="true"], [aria-checked="true"]) * { font-weight: 700 !important; color: #0B6358 !important; -webkit-text-fill-color: #0B6358 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.st-key-opportunity_filter_quick, .st-key-top_programs_level) button:is([aria-pressed="true"], [aria-checked="true"])::before,
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_active button::after {
+        content: "" !important; flex: none !important; width: 15px !important; height: 15px !important; margin-right: 6px !important; background: #0B6358 !important;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat !important;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_active button::after {
+        margin: 0 0 0 7px !important; width: 13px !important; height: 13px !important;
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") !important;
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") !important;
+    }
+
+    /* More filters: a row under the one-tap filters, or beside the search box on a wide screen */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters { gap: 0 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stExpander"],
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stExpander"] details { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; margin: 0 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters summary {
+        min-height: 44px !important; padding: 0 4px !important; background: transparent !important; border: 0 !important; display: flex !important; align-items: center !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters summary::before {
+        content: "" !important; flex: none !important; width: 18px !important; height: 18px !important; margin-right: 9px !important; background: #0E3B43 !important;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h2M10 17h10'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='8' cy='17' r='2'/%3E%3C/svg%3E") center / contain no-repeat !important;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h2M10 17h10'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='8' cy='17' r='2'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters summary > span > span:first-child { display: none !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters summary > span { gap: 0 !important; flex: 1 1 auto !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters summary::after,
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] details.sp-opp-details > summary::after {
+        content: "" !important; flex: none !important; width: 16px !important; height: 16px !important; margin-left: auto !important; background: #0E3B43 !important;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat !important;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat !important;
+        transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters details[open] > summary::after,
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] details.sp-opp-details[open] > summary::after { transform: rotate(180deg) !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] details.sp-opp-details > summary::after { margin-left: 0 !important; width: 15px !important; height: 15px !important; background: #0E7C6F !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters summary p { font-size: 0.9rem !important; font-weight: 700 !important; color: #0E3B43 !important; -webkit-text-fill-color: #0E3B43 !important; line-height: 1.2 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stExpanderDetails"] { padding: 4px 0 2px !important; border: 0 !important; background: transparent !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stForm"] { padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stForm"] > [data-testid="stVerticalBlock"] { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; gap: 14px 12px !important; align-items: start !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stForm"] > [data-testid="stVerticalBlock"] > * { grid-column: span 3 !important; min-width: 0 !important; width: 100% !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stForm"] > [data-testid="stVerticalBlock"] > :is(.st-key-opportunity_filter_types, .st-key-opportunity_filter_stem_area) { grid-column: span 6 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stForm"] > [data-testid="stVerticalBlock"] > :is(.st-key-opportunity_filter_status, .st-key-opportunity_filter_selectivity, .st-key-opportunity_filter_formats) { grid-column: span 4 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stForm"] > [data-testid="stVerticalBlock"] > :has([data-testid="stFormSubmitButton"]) { grid-column: 1 / -1 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.st-key-opportunity_finder .st-key-opportunity_more_filters, .st-key-top_programs_controls) [data-testid="stWidgetLabel"] p { font-size: 0.86rem !important; font-weight: 700 !important; color: #1F2F33 !important; -webkit-text-fill-color: #1F2F33 !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-opp-page) [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stFormSubmitButton"] button {
+        width: 100% !important; min-height: 46px !important; border-radius: 12px !important; border: 1px solid rgba(14, 124, 111, 0.3) !important;
+        background: linear-gradient(#DDF5EF, #C6EDE3) !important; box-shadow: 0 2px 8px rgba(14, 124, 111, 0.14) !important;
+    }
+    @media (hover: hover) {
+      html body .stApp.stApp.stApp.stApp:has(.sp-opp-page) [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stFormSubmitButton"] button:hover { background: linear-gradient(#CFF0E8, #B4E5D8) !important; }
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stFormSubmitButton"] button * { font-size: 0.97rem !important; font-weight: 750 !important; color: #111111 !important; -webkit-text-fill-color: #111111 !important; }
+    html body .stApp.stApp.stApp.stApp:has(.sp-opp-page) [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stFormSubmitButton"] button[kind="secondaryFormSubmit"] { min-height: 46px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stFormSubmitButton"] button[kind="secondaryFormSubmit"] * { font-size: 0.875rem !important; font-weight: 700 !important; color: #0E7C6F !important; -webkit-text-fill-color: #0E7C6F !important; }
+    @media (hover: hover) {
+      html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stFormSubmitButton"] button[kind="secondaryFormSubmit"]:hover * { text-decoration: underline !important; text-underline-offset: 3px !important; }
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder :is([data-testid="stSelectbox"], [data-testid="stMultiSelect"]) .react-aria-ComboBox > [role="group"],
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-top_programs_controls [data-testid="stSelectbox"] .react-aria-ComboBox > [role="group"] { min-height: 42px !important; box-sizing: border-box !important; align-items: center !important; background: #FFFFFF !important; border: 1px solid #DCE8E5 !important; border-radius: 12px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters input { color: #334155 !important; -webkit-text-fill-color: #334155 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters input::placeholder { color: #334155 !important; -webkit-text-fill-color: #334155 !important; opacity: 1 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stExpander"] { overflow: visible !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-tag] { max-width: 100% !important; padding: 0 0 0 10px !important; border: 1px solid #9CCBC3 !important; border-radius: 8px !important; background: #E3F1EE !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-tag] > span { flex: 0 1 auto !important; min-width: 9px !important; font-size: 0.85rem !important; font-weight: 600 !important; color: #0B6358 !important; -webkit-text-fill-color: #0B6358 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-tag] > button { flex: none !important; width: 28px !important; min-width: 28px !important; margin: 0 !important; padding: 0 !important; justify-content: center !important; color: #0B6358 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-tag] > button svg,
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-tag] > button svg * { color: #0B6358 !important; }
+    /* typing space stays on the last tag's line, so the box does not change height when you leave it */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stMultiSelectTagsContainer"]:has([data-tag]) input { min-width: 6px !important; }
+
+    /* count line and sort */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_summary { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 8px 16px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_summary > * { width: auto !important; min-width: 0 !important; flex: 0 1 auto !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_summary > :last-child { flex: 0 0 auto !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-count strong { font-size: 1rem !important; font-weight: 800 !important; line-height: 1.35 !important; color: #0E3B43 !important; -webkit-text-fill-color: #0E3B43 !important; margin-right: 8px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-count span { font-size: 0.86rem !important; font-weight: 500 !important; line-height: 1.4 !important; color: #5B6B70 !important; -webkit-text-fill-color: #5B6B70 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_summary_tools { flex-wrap: nowrap !important; align-items: center !important; justify-content: flex-end !important; gap: 4px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_summary_tools > * { width: auto !important; flex: 0 0 auto !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_sort [data-testid="stSelectbox"] { width: 184px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_sort [data-testid="stSelectbox"] :is([role="group"], [data-baseweb="select"] > div) { min-height: 38px !important; border-radius: 999px !important; border: 1px solid #DCE8E5 !important; background: #FFFFFF !important; padding-left: 8px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_sort [data-testid="stSelectbox"] :is(input, [value], span, div) { font-size: 0.875rem !important; font-weight: 600 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_clear_filters button { width: auto !important; min-height: 38px !important; padding: 0 12px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_clear_filters .stButton > button * { font-size: 0.875rem !important; font-weight: 700 !important; color: #0E7C6F !important; -webkit-text-fill-color: #0E7C6F !important; }
+    @media (hover: hover) {
+      html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_clear_filters .stButton > button:hover * { text-decoration: underline !important; }
+    }
+    html body .stApp.stApp.stApp:has(.sp-opp-page) [data-testid="stMain"] [data-testid="stAlert"] { margin: 0 !important; border: 0 !important; box-shadow: none !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-hint { margin: 0 !important; font-size: 0.9rem !important; line-height: 1.45 !important; color: #475A5F !important; -webkit-text-fill-color: #475A5F !important; max-width: 75ch !important; }
+
+    /* group headings */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-top-tier { margin: 10px 0 0 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [data-testid="stLayoutWrapper"]:has(> .st-key-opportunity_summary) + [data-testid="stElementContainer"] .sp-top-tier { margin-top: 0 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-top-tier-head { gap: 6px 10px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] h2.sp-opp-group-title { margin: 0 !important; padding: 0 !important; font-size: 1.2rem !important; font-weight: 800 !important; line-height: 1.4 !important; letter-spacing: -0.02em !important; color: #0E3B43 !important; -webkit-text-fill-color: #0E3B43 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-top-tier-note { margin: 3px 0 0 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-count-in-note { display: none !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-dot { flex: none !important; width: 12px !important; height: 12px !important; border-radius: 4px !important; background: #0E7C6F !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-dot-due_soon { background: #B45309 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-dot-not_open { background: #1D4ED8 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-dot-closed { background: #64748B !important; }
+
+    /* the card */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_grid_"] { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; align-items: stretch !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_grid_"] > * { width: 100% !important; min-width: 0 !important; height: auto !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_card_"] {
+        height: 100% !important; box-sizing: border-box !important; gap: 0 !important; background: #FFFFFF !important; border: 1px solid #DCE8E5 !important;
+        border-radius: 16px !important; box-shadow: 0 2px 10px rgba(8, 60, 93, 0.04) !important; padding: 14px 16px 0 !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_grid_"] > :nth-child(odd):has(+ * details.sp-opp-details[open]),
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_grid_"] > :nth-child(odd):has(details.sp-opp-details[open]) + * { align-self: start !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_card_"] > * { width: 100% !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_card_"] > :last-child { margin-top: auto !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-card { display: flex !important; gap: 14px !important; align-items: flex-start !important; min-width: 0 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-side { --sp-when: #0E7C6F; flex: none !important; width: 54px !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 6px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-side.sp-opp-soon { --sp-when: #BE123C; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-side.sp-opp-month { --sp-when: #B45309; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-side.sp-opp-opens { --sp-when: #1D4ED8; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-side.sp-opp-past { --sp-when: #5F6E82; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-tile { width: 54px !important; box-sizing: border-box !important; border: 1px solid #DCE8E5 !important; border-radius: 12px !important; overflow: hidden !important; background: #FFFFFF !important; text-align: center !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-tile-top { display: block !important; background: var(--sp-when) !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; font-size: 0.69rem !important; font-weight: 800 !important; letter-spacing: 0.06em !important; line-height: 20px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-tile-main { display: flex !important; align-items: center !important; justify-content: center !important; height: 33px !important; color: #0E3B43 !important; -webkit-text-fill-color: #0E3B43 !important; font-size: 1.35rem !important; font-weight: 800 !important; line-height: 1 !important; font-variant-numeric: tabular-nums !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-tile-icon::before {
+        content: "" !important; width: 22px !important; height: 22px !important; background: var(--sp-when) !important;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5.5' width='16' height='14.5' rx='3'/%3E%3Cpath d='M4 10.5h16M8.5 3.5v4M15.5 3.5v4'/%3E%3C/svg%3E") center / contain no-repeat !important;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5.5' width='16' height='14.5' rx='3'/%3E%3Cpath d='M4 10.5h16M8.5 3.5v4M15.5 3.5v4'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-tile-main.sp-opp-tile-text { font-size: 0.86rem !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-when { font-size: 0.75rem !important; font-weight: 800 !important; line-height: 1.25 !important; text-align: center !important; color: var(--sp-when) !important; -webkit-text-fill-color: var(--sp-when) !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-side .sp-top-rank { width: 38px !important; height: 38px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_grid_top_extreme"] .sp-top-rank { background: linear-gradient(140deg, #7C3AED, #4F46E5) !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_grid_top_high"] .sp-top-rank { background: linear-gradient(140deg, #0B6358, #0E8576) !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-card .sp-top-name { font-size: 1.02rem !important; line-height: 1.3 !important; overflow-wrap: anywhere !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-card .sp-top-org { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-card .sp-top-deadline { font-size: 0.8rem !important; display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-card .sp-top-deadline b { color: #334155 !important; -webkit-text-fill-color: #334155 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-card .sp-top-meta { line-height: 1.35 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-card .sp-top-stars { line-height: 1.35 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-top-chip-blocked { background: #FFE4E6 !important; color: #9F1239 !important; -webkit-text-fill-color: #9F1239 !important; }
+
+    /* buttons on a card */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [data-testid="stHorizontalBlock"][class*="st-key-opp_actions_"] { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; justify-content: flex-start !important; gap: 6px !important; margin: 0 !important; padding: 12px 0 12px 68px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [data-testid="stHorizontalBlock"][class*="st-key-opp_actions_"] > * { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; height: auto !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_actions_"] :is(.stButton, .stLinkButton) { width: auto !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_actions_"] :is(.stButton > button, .stLinkButton > a) {
+        width: auto !important; min-height: 34px !important; padding: 0 14px !important; border-radius: 999px !important; border: 1px solid #CFE3DF !important;
+        background: #F4FAF8 !important; box-shadow: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; text-decoration: none !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_actions_"] :is(.stButton > button, .stLinkButton > a) * { font-size: 0.81rem !important; font-weight: 700 !important; white-space: nowrap !important; margin: 0 !important; text-decoration: none !important; color: #0E3B43 !important; -webkit-text-fill-color: #0E3B43 !important; }
+    @media (hover: hover) {
+      html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_actions_"] :is(.stButton > button, .stLinkButton > a):hover { background: #E3F4F1 !important; border-color: #14B8A6 !important; }
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_saved_"] .stButton > button:disabled { background: #E3F1EE !important; border-color: #0E7C6F !important; cursor: default !important; opacity: 1 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_saved_"] .stButton > button:disabled * { color: #0B6358 !important; -webkit-text-fill-color: #0B6358 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_saved_"] .stButton > button:disabled::before {
+        content: "" !important; flex: none !important; width: 14px !important; height: 14px !important; margin-right: 5px !important; background: #0B6358 !important;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat !important;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    }
+
+    /* folded details */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-details { margin: 0 !important; border: 0 !important; border-top: 1px solid #E8F0EE !important; background: transparent !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-details > summary { display: flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; min-height: 36px !important; cursor: pointer !important; list-style: none !important; color: #0E7C6F !important; -webkit-text-fill-color: #0E7C6F !important; font-size: 0.81rem !important; font-weight: 700 !important; border-radius: 0 0 14px 14px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-details > summary::-webkit-details-marker { display: none !important; }
+    @media (hover: hover) {
+      html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-details > summary:hover { color: #0B6358 !important; -webkit-text-fill-color: #0B6358 !important; }
+      html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-details > summary:hover span { text-decoration: underline !important; text-underline-offset: 3px !important; }
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-details:not([open]) .sp-opp-when-open,
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-details[open] .sp-opp-when-closed { display: none !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-details-body { display: flex !important; flex-direction: column !important; gap: 16px !important; padding: 4px 0 18px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-details-body .sp-opp-desc { margin: 0 !important; font-size: 0.89rem !important; line-height: 1.5 !important; color: #334155 !important; -webkit-text-fill-color: #334155 !important; max-width: 75ch !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-h { margin: 0 0 8px !important; font-size: 0.89rem !important; font-weight: 800 !important; line-height: 1.4 !important; color: #0E3B43 !important; -webkit-text-fill-color: #0E3B43 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.sp-opp-fit, .sp-opp-check) { border-radius: 12px !important; padding: 12px 14px !important; background: #F2FAF8 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-check { background: #FFF8EB !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.sp-opp-fit, .sp-opp-check) ul { margin: 0 !important; padding: 0 !important; list-style: none !important; display: flex !important; flex-direction: column !important; gap: 6px !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.sp-opp-fit, .sp-opp-check) li { display: flex !important; gap: 12px !important; justify-content: space-between !important; margin: 0 !important; padding: 0 !important; font-size: 0.85rem !important; line-height: 1.45 !important; color: #334155 !important; -webkit-text-fill-color: #334155 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-fit li b { flex: none !important; font-size: 0.8rem !important; color: #0E7C6F !important; -webkit-text-fill-color: #0E7C6F !important; font-variant-numeric: tabular-nums !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-note { margin: 10px 0 0 !important; font-size: 0.79rem !important; line-height: 1.45 !important; color: #4F6569 !important; -webkit-text-fill-color: #4F6569 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-facts { margin: 0 !important; padding: 0 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-facts > div { display: flex !important; gap: 12px !important; padding: 8px 0 !important; border-top: 1px solid #E8F0EE !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-facts dt { flex: none !important; width: 104px !important; margin: 0 !important; font-size: 0.81rem !important; font-weight: 500 !important; line-height: 1.45 !important; color: #5B6B70 !important; -webkit-text-fill-color: #5B6B70 !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-facts dd { flex: 1 !important; min-width: 0 !important; margin: 0 !important; font-size: 0.85rem !important; font-weight: 600 !important; line-height: 1.45 !important; color: #0E3B43 !important; -webkit-text-fill-color: #0E3B43 !important; overflow-wrap: anywhere !important; }
+
+    /* keyboard focus: the same outline on every control */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.st-key-opportunity_view, .st-key-opportunity_finder, .st-key-opportunity_summary, .st-key-top_programs_controls, [class*="st-key-opp_card_"], [class*="st-key-opp_more_"], [class*="st-key-opportunity_setup_profile"], .st-key-opportunity_turn_off_open_to_me) :is(button, a, summary):focus-visible { outline: 3px solid #0E7C6F !important; outline-offset: 2px !important; }
+
+    /* Show more, and the small page buttons */
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_more_"] button { min-height: 44px !important; padding: 0 16px !important; justify-content: flex-start !important; background: #FFFFFF !important; border: 1px solid #DCE8E5 !important; border-radius: 12px !important; box-shadow: none !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_more_"] button::before {
+        content: "" !important; flex: none !important; width: 16px !important; height: 16px !important; margin-right: 10px !important; background: #0E3B43 !important;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat !important;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_more_"] button > div { width: auto !important; justify-content: flex-start !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_more_"] .stButton > button * { font-size: 0.9rem !important; font-weight: 600 !important; text-align: left !important; color: #0E3B43 !important; -webkit-text-fill-color: #0E3B43 !important; }
+    @media (hover: hover) {
+      html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_more_"] button:hover { background: #F4FAF8 !important; border-color: #14B8A6 !important; }
+    }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opportunity_setup_profile"] button,
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_turn_off_open_to_me button { min-height: 40px !important; padding: 0 16px !important; border-radius: 999px !important; border: 1px solid #0E7C6F !important; background: #E3F1EE !important; box-shadow: none !important; }
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opportunity_setup_profile"] .stButton > button *,
+    html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_turn_off_open_to_me .stButton > button * { font-size: 0.875rem !important; font-weight: 700 !important; color: #0B6358 !important; -webkit-text-fill-color: #0B6358 !important; }
+
+    @media (min-width: 901px) {
+        /* wide screens: More filters sits to the right of the search box and opens under the one-tap filters */
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_filter_keyword { width: calc(100% - 222px) !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder :is(.st-key-opportunity_more_filters, [class*="st-key-opportunity_more_panel_"], [data-testid="stExpander"], details, [data-testid="stLayoutWrapper"]) { position: static !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters summary { position: absolute !important; top: 16px !important; right: 16px !important; width: 210px !important; height: 46px !important; box-sizing: border-box !important; padding: 0 14px !important; border: 1px solid #DCE8E5 !important; border-radius: 12px !important; background: #FFFFFF !important; }
+        @media (hover: hover) {
+          html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters summary:hover { background: #F4FAF8 !important; border-color: #9CCBC3 !important; }
+        }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder > [data-testid="stLayoutWrapper"]:has(details:not([open])) { margin-top: -12px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stForm"] > [data-testid="stVerticalBlock"] > :has(button[kind="primaryFormSubmit"]) { grid-column: 1 / 10 !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stForm"] > [data-testid="stVerticalBlock"] > :has(button[kind="secondaryFormSubmit"]) { grid-column: 10 / -1 !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters details[open] [data-testid="stExpanderDetails"] { border-top: 1px solid #E8F0EE !important; padding-top: 16px !important; }
+    }
+    @media (max-width: 900px) {
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_sort [data-testid="stSelectbox"] { width: 156px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-count span { display: block !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_summary { gap: 4px 10px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_summary > :first-child { flex: 1 1 190px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_grid_"] { grid-template-columns: minmax(0, 1fr) !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters { border-top: 1px solid #E8F0EE !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder { padding-bottom: 0 !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder:has(.st-key-opportunity_filter_active) { padding-bottom: 14px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters details[open] [data-testid="stExpanderDetails"] { padding-bottom: 16px !important; }
+    }
+    @media (max-width: 640px) {
+        /* phones: a short header, thumb-sized buttons, one column */
+        html body .stApp.stApp.stApp:has(.sp-opp-page) [data-testid="stMain"][data-testid="stMain"] [data-testid="stMainBlockContainer"] { padding-top: 70px !important; }
+        html body .stApp.stApp.stApp:has(.sp-opp-page) [data-testid="stMain"][data-testid="stMain"] [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { gap: 14px !important; }
+        html body .stApp.stApp.stApp.stApp:has(.sp-opp-page) [data-testid="stMain"][data-testid="stMain"] .sp-page-header.sp-ph-has-icon { display: flex !important; flex-direction: row !important; align-items: flex-start !important; gap: 13px !important; padding: 16px !important; border-radius: 20px !important; min-height: 0 !important; }
+        html body .stApp.stApp.stApp.stApp:has(.sp-opp-page) [data-testid="stMain"][data-testid="stMain"] .sp-page-header.sp-ph-has-icon > :first-child { flex: none !important; width: 44px !important; height: 44px !important; border-radius: 13px !important; margin: 0 !important; }
+        html body .stApp.stApp.stApp.stApp:has(.sp-opp-page) [data-testid="stMain"][data-testid="stMain"] .sp-page-header h1 { font-size: 1.7rem !important; line-height: 1.12 !important; margin: 0 !important; }
+        html body .stApp.stApp.stApp.stApp:has(.sp-opp-page) [data-testid="stMain"][data-testid="stMain"] .sp-page-header p { font-size: 0.9rem !important; line-height: 1.45 !important; margin: 5px 0 0 !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.st-key-opportunity_finder, .st-key-top_programs_controls) { padding: 12px 12px 0 !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-top_programs_controls { padding: 14px 12px 8px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.st-key-opportunity_filter_quick, .st-key-opportunity_filter_active, .st-key-top_programs_level) button { min-height: 44px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stForm"] > [data-testid="stVerticalBlock"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stForm"] > [data-testid="stVerticalBlock"] > * { grid-column: span 1 !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters [data-testid="stForm"] > [data-testid="stVerticalBlock"] > :is(.st-key-opportunity_filter_types, .st-key-opportunity_filter_stem_area, .st-key-opportunity_filter_status, .st-key-opportunity_filter_selectivity, .st-key-opportunity_filter_formats) { grid-column: 1 / -1 !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_filter_grades button[aria-label="Clear all"] { display: none !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters .st-key-opportunity_filter_grades [data-tag] { padding-left: 8px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_finder .st-key-opportunity_more_filters .st-key-opportunity_filter_grades [data-tag] > button { width: 24px !important; min-width: 24px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_summary { flex-wrap: wrap !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_sort [data-testid="stSelectbox"] { width: 134px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_summary { gap: 4px 10px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_summary > :first-child { flex: 1 1 190px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_sort [data-testid="stSelectbox"] .react-aria-ComboBox > [role="group"] { border-color: transparent !important; background: transparent !important; padding: 0 !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_sort [data-testid="stSelectbox"] .react-aria-ComboBox input { padding: 0 !important; text-align: right !important; font-weight: 700 !important; color: #0E7C6F !important; -webkit-text-fill-color: #0E7C6F !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_sort [data-testid="stSelectbox"] .react-aria-ComboBox button { min-width: 26px !important; width: 26px !important; padding: 0 0 0 6px !important; color: #0E7C6F !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] :is(.st-key-opportunity_finder, .st-key-top_programs_controls) :is([data-testid="stSelectbox"], [data-testid="stMultiSelect"]) .react-aria-ComboBox > [role="group"] { min-height: 46px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_filter_sort [data-testid="stSelectbox"] :is([role="group"], [data-baseweb="select"] > div) { min-height: 44px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-opportunity_clear_filters button { min-height: 44px !important; padding-left: 0 !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] h2.sp-opp-group-title { font-size: 1.12rem !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-top-tier-stars ~ .sp-top-tier-count { display: none !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-count-in-note { display: inline !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .st-key-top_programs_open_only label { min-height: 44px !important; align-items: center !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [data-testid="stHorizontalBlock"][class*="st-key-opp_actions_"] { padding-left: 0 !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-opp_actions_"] :is(.stButton > button, .stLinkButton > a) { min-height: 44px !important; padding: 0 12px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-details > summary { min-height: 46px !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] .sp-opp-facts dt { width: 96px !important; }
+
+        /* PHONE_STACK_V1: an old site-wide rule keeps columns side by side on phones,
+           which squeezed calendar cards and the application form until text was cut off */
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] [class*="st-key-deadline_card_"]) > [data-testid="stColumn"],
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-application_track_"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width: 100% !important; flex: 1 1 100% !important; width: 100% !important; }
+        html body .stApp.stApp.stApp [data-testid="stMain"][data-testid="stMain"] [class*="st-key-application_track_"] [data-testid="stHorizontalBlock"] { grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; margin-bottom: 0 !important; }
     }
 
     </style>
@@ -20101,140 +19502,7 @@ html body .stApp [data-testid="stMain"]:has(.sp-landing-hero) [class*="st-key-la
    Keep filters/cards inside the content column and restore the intended
    light-card palette after broad authenticated-shell rules.
    ============================================================ */
-html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page),
-html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stMainBlockContainer"],
-html body .stApp:has(.sp-app-shell) [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] {
-  min-width: 0 !important;
-  max-width: 100% !important;
-  overflow-x: clip !important;
-  box-sizing: border-box !important;
-}
 
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"],
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] form,
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stVerticalBlock"],
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stElementContainer"] {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stHorizontalBlock"] {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)) !important;
-  gap: 0.8rem 1rem !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  align-items: start !important;
-}
-
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  flex: none !important;
-}
-
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stStatus"] {
-  display: none !important;
-  height: 0 !important;
-  min-height: 0 !important;
-  max-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  border: none !important;
-  box-shadow: none !important;
-}
-
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-best_match_card_"],
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-recommended_card_"],
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stVerticalBlockBorderWrapper"]:has(.sp-best-match-card),
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [data-testid="stVerticalBlockBorderWrapper"]:has(.sp-deadline-card) {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: visible !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  clip-path: none !important;
-  color: #111111 !important;
-  box-sizing: border-box !important;
-  padding: 1.2rem 1.25rem 1.1rem !important;
-  margin: 0 0 1rem 0 !important;
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
-  border: 1px solid #D5E3EC !important;
-  border-radius: 16px !important;
-  box-shadow: 0 6px 18px rgba(8, 60, 93, 0.08) !important;
-}
-
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-recommended_card_"] [data-testid="stVerticalBlockBorderWrapper"],
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-recommended_card_"] [data-testid="stVerticalBlock"],
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-recommended_card_"] [data-testid="stElementContainer"],
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-best_match_card_"] [data-testid="stVerticalBlockBorderWrapper"],
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-best_match_card_"] [data-testid="stVerticalBlock"],
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-best_match_card_"] [data-testid="stElementContainer"] {
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: visible !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  clip-path: none !important;
-}
-
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-best-match-card,
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-deadline-card,
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-header,
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-info-grid {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-heading h3,
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-stat-label,
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-stat-value {
-  color: #111111 !important;
-  -webkit-text-fill-color: #111111 !important;
-  opacity: 1 !important;
-}
-
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-org,
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-desc,
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-stat-note {
-  color: #4A5D6B !important;
-  -webkit-text-fill-color: #4A5D6B !important;
-  opacity: 1 !important;
-}
-
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-heading,
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-stat,
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-stat-value,
-html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-desc {
-  min-width: 0 !important;
-  max-width: 100% !important;
-  overflow-wrap: anywhere !important;
-  word-break: normal !important;
-}
-
-@media (max-width: 720px) {
-  html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-opportunity_search_panel"] [data-testid="stHorizontalBlock"],
-  html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) .sp-rec-info-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-  html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-best_match_card_"],
-  html body .stApp [data-testid="stMain"]:has(.sp-opportunities-page) [class*="st-key-recommended_card_"] {
-    padding: 1rem !important;
-  }
-}
 </style>
     """
 )
@@ -23030,7 +22298,7 @@ extra_opportunities = [
         "stipend_status": "Unpaid",
         "stipend_amount": "",
         "internship_potential": "Yes — student-designed DNA barcoding research with lab support",
-        "format": "Hybrid — school or open-lab work plus a City Tech symposium",
+        "format": "Hybrid — school or open-lab work plus a symposium at City Tech in Brooklyn, NYC",
         "paid_status": "Not paid / Free Program",
         "requirements": "Team of 2–4 high school students in grades 9–12; sponsoring teacher must complete DNALC barcoding training unless the mentor already has barcoding experience; written project proposal.",
         "url": "https://dnabarcoding101.org/programs/ubp/",
@@ -23729,7 +22997,7 @@ extra_opportunities = [
         "stipend_status": "Unpaid",
         "stipend_amount": "",
         "internship_potential": "No — intensive engineering design training",
-        "format": "In person — Columbia Engineering collaboration; confirm current site on the official page",
+        "format": "In person — Columbia Engineering collaboration in Manhattan, NYC; confirm current site on the official page",
         "paid_status": "Not paid / Free Program",
         "requirements": "Rising junior or senior. Confirm current application materials and NYC eligibility on the official HYPOTHEkids page.",
         "url": "https://www.hypothekids.org/hsprograms",
@@ -24634,7 +23902,7 @@ extra_opportunities = [
         "selectivity": "Eligibility Based", "selectivity_stars": 2, "acceptance_rate": "Not publicly reported",
         "eligibility_summary": "Students ages 15–24 from participating partner schools",
         "stipend_display": "Apprentices transition into paid Beam youth-employment programs", "internship_potential": "Yes — pathway into Beam Enterprises youth employment",
-        "format": "In person — school and Beam Center program sites", "paid_status": "Credit-bearing apprenticeship / paid employment pathway",
+        "format": "In person — partner schools and Beam Center sites in Brooklyn, NYC", "paid_status": "Credit-bearing apprenticeship / paid employment pathway",
         "requirements": "Partner-school participation and commitment to the 54-hour apprenticeship",
         "url": "https://www.beamcenter.org/work-readiness", "last_verified": "2026-08-27"
     },
@@ -25657,7 +24925,7 @@ extra_opportunities = [
         "financial_aid": "Not needed — free",
         "financial_aid_status": "Free to enter",
         "application_status": "OPEN NOW",
-        "deadline": "2026–27 contests: January 8–11, 2027 (pre-register by January 2); January 29–February 1, 2027 (pre-register by January 23); February 19–22, 2027 (pre-register by February 13); US Open March 13, 2027. Training camp May 20–29, 2027.",
+        "deadline": "Pre-register by January 2, 2027 for the January 8–11 contest; by January 23, 2027 for January 29–February 1; by February 13, 2027 for February 19–22. US Open March 13, 2027. Training camp May 20–29, 2027.",
         "selectivity": "Accessible / Lottery or Placement Based",
         "selectivity_stars": 2,
         "acceptance_rate": "Not applicable — contest, not an admissions program",
@@ -28733,156 +28001,6 @@ def application_saved_card_html(
     )
 
 
-def opportunity_selectivity_stars_html(
-    opportunity
-):
-
-    raw_stars = pd.to_numeric(
-        opportunity.get(
-            "selectivity_stars",
-            0
-        ),
-        errors="coerce"
-    )
-
-    if (
-        pd.notna(
-            raw_stars
-        )
-        and
-        int(
-            raw_stars
-        )
-        > 0
-    ):
-
-        stars = max(
-            1,
-            min(
-                5,
-                int(
-                    raw_stars
-                )
-            )
-        )
-
-    else:
-
-        label = opportunity_text(
-            opportunity.get(
-                "selectivity",
-                ""
-            )
-        ).lower()
-
-        if "extremely competitive" in label:
-            stars = 5
-
-        elif "highly competitive" in label:
-            stars = 4
-
-        elif (
-            "moderately competitive" in label
-            or
-            "competitive" in label
-        ):
-            stars = 3
-
-        elif "eligibility based" in label:
-            stars = 2
-
-        elif (
-            "accessible" in label
-            or
-            "lottery" in label
-            or
-            "placement based" in label
-        ):
-            stars = 1
-
-        else:
-            stars = 3
-
-    stars_html = (
-        '<span class="sp-rec-star-filled">'
-        + ("★" * stars)
-        + '</span>'
-        + '<span class="sp-rec-star-empty">'
-        + ("★" * (5 - stars))
-        + '</span>'
-    )
-
-    selectivity_label = opportunity_text(
-        opportunity.get(
-            "selectivity",
-            ""
-        )
-    )
-
-    if selectivity_label:
-
-        stars_html += (
-            '<div class="sp-rec-selectivity-note">'
-            + html_module.escape(
-                selectivity_label
-            )
-            + '</div>'
-        )
-
-    return stars_html
-
-
-def opportunity_fields_pills_html(
-    opportunity
-):
-
-    raw = opportunity_text(
-        opportunity.get(
-            "fields",
-            ""
-        )
-    )
-
-    if not raw:
-        return ""
-
-    labels = []
-
-    for chunk in raw.replace(
-        ",",
-        ";"
-    ).split(";"):
-
-        label = chunk.strip()
-
-        if (
-            label
-            and
-            label not in labels
-        ):
-            labels.append(
-                label
-            )
-
-    if not labels:
-        return ""
-
-    return (
-        '<div class="sp-deadline-fields">'
-        + "".join(
-            [
-                '<span class="sp-deadline-pill">'
-                + html_module.escape(
-                    str(label)
-                )
-                + '</span>'
-                for label in labels
-            ]
-        )
-        + '</div>'
-    )
-
-
 def opportunity_dash_pill_html(
     text,
     tone="blue"
@@ -28896,67 +28014,6 @@ def opportunity_dash_pill_html(
             )
         )
         + '</span>'
-    )
-
-
-def opportunity_dash_stat_html(
-    label,
-    value_html,
-    featured=False,
-    muted=False,
-    extra_class="",
-    note=""
-):
-
-    classes = [
-        "sp-rec-stat"
-    ]
-
-    if featured:
-        classes.append(
-            "sp-rec-stat-featured"
-        )
-
-    if muted:
-        classes.append(
-            "sp-rec-stat-muted"
-        )
-
-    if extra_class:
-        classes.append(
-            extra_class
-        )
-
-    note_html = ""
-
-    if note:
-
-        note_html = (
-            '<div class="sp-rec-stat-note">'
-            + html_module.escape(
-                str(
-                    note
-                )
-            )
-            + '</div>'
-        )
-
-    return (
-        f'<div class="{" ".join(classes)}">'
-        '<div class="sp-rec-stat-label">'
-        + html_module.escape(
-            str(
-                label
-            )
-        )
-        + '</div>'
-        '<div class="sp-rec-stat-value">'
-        + str(
-            value_html
-        )
-        + '</div>'
-        + note_html
-        + '</div>'
     )
 
 
@@ -29236,414 +28293,6 @@ def sp_card_more_details_html(summary_label, body_html):
         f"<summary>{label}</summary>"
         f'<div class="sp-card-more-body">{body_html}</div>'
         "</details>"
-    )
-
-
-def opportunity_info_grid_html(
-    opportunity
-):
-
-    eligibility_html = opportunity_eligibility_card_html(
-        opportunity
-    )
-
-    cost = opportunity_cost_display(
-        opportunity
-    )
-
-    if cost == "Unknown / check official site":
-        cost = "Check official site"
-
-    aid = opportunity_field(
-        opportunity,
-        "financial_aid_status",
-        "financial_aid",
-        fallback="Check official site"
-    )
-
-    if aid == "Unknown / check official site":
-        aid = "Check official site"
-
-    if (
-        cost == "Free"
-        and
-        aid.lower() in {
-            "not needed",
-            "not needed — program is free",
-            "not needed — program is completely free"
-        }
-    ):
-        aid = "Not needed — program is fully funded"
-
-    stipend = opportunity_field(
-        opportunity,
-        "stipend_display",
-        "stipend",
-        "paid_status",
-        fallback="Check official site"
-    )
-
-    rate = opportunity_field(
-        opportunity,
-        "acceptance_rate",
-        fallback="Not publicly reported"
-    )
-
-    type_value = opportunity_field(
-        opportunity,
-        "opportunity_type",
-        fallback="Not listed"
-    )
-
-    deadline = opportunity_field(
-        opportunity,
-        "deadline",
-        fallback="Check official site"
-    )
-
-    internship = opportunity_field(
-        opportunity,
-        "internship_potential",
-        fallback="Not specified"
-    )
-
-    rate_lower = rate.lower()
-    rate_unknown = (
-        "not publicly" in rate_lower
-        or
-        rate_lower in {
-            "check official site",
-            "unknown",
-            "not available",
-            "n/a"
-        }
-    )
-
-    rate_note = ""
-
-    if not rate_unknown:
-        rate_note = opportunity_acceptance_note_short(
-            opportunity,
-            rate_unknown
-        )
-
-    stars_html = opportunity_selectivity_stars_html(
-        opportunity
-    )
-    stars_only = re.sub(
-        r'<div class="sp-rec-selectivity-note">.*?</div>',
-        "",
-        stars_html,
-        flags=re.S
-    )
-    selectivity_label = opportunity_text(
-        opportunity.get(
-            "selectivity",
-            ""
-        )
-    )
-    selectivity_value = (
-        '<div class="sp-rec-stat-stars">'
-        + stars_only
-        + '</div>'
-    )
-
-    if selectivity_label:
-        selectivity_value += html_module.escape(
-            selectivity_label
-        )
-
-    # Always-visible essentials: eligibility, cost, deadline (+ opens note).
-    primary_grid = (
-        '<div class="sp-rec-info-grid sp-rec-info-grid-primary">'
-        + opportunity_dash_stat_html(
-            "Eligibility",
-            eligibility_html,
-            featured=True,
-        )
-        + opportunity_dash_stat_html(
-            "Cost",
-            html_module.escape(
-                cost
-            ),
-            featured=True,
-        )
-        + opportunity_dash_stat_html(
-            "Deadline",
-            html_module.escape(
-                deadline
-            ),
-            featured=True,
-            note=opportunity_opens_display(
-                opportunity
-            )
-        )
-        + '</div>'
-    )
-
-    secondary_grid = (
-        '<div class="sp-rec-info-grid sp-rec-info-grid-secondary">'
-        + opportunity_dash_stat_html(
-            "Financial Aid",
-            html_module.escape(
-                aid
-            )
-        )
-        + opportunity_dash_stat_html(
-            "Stipend",
-            html_module.escape(
-                stipend
-            )
-        )
-        + opportunity_dash_stat_html(
-            "Acceptance Rate",
-            html_module.escape(
-                rate
-            ),
-            note=rate_note
-        )
-        + opportunity_dash_stat_html(
-            "Type",
-            html_module.escape(
-                type_value
-            )
-        )
-        + opportunity_dash_stat_html(
-            "Selectivity",
-            selectivity_value
-        )
-        + opportunity_dash_stat_html(
-            "Internship Potential",
-            html_module.escape(
-                internship
-            )
-        )
-        + '</div>'
-    )
-
-    return (
-        primary_grid
-        + sp_card_more_details_html(
-            "More program details",
-            secondary_grid,
-        )
-    )
-
-
-def opportunity_recommendation_card_html(
-    opportunity,
-    match_score=None,
-    match_label=None,
-    match_reasons=None,
-    score_factors=None,
-    unverified=None,
-    match_score_explanation=None,
-):
-
-    window_status = opportunity_window_status(
-        opportunity
-    )
-
-    if window_status == "OPEN NOW":
-        badge_class = "sp-deadline-badge-open"
-        badge_text = "Open"
-    elif window_status == "CLOSED":
-        badge_class = "sp-deadline-badge-closed"
-        badge_text = "Closed"
-    else:
-        badge_class = "sp-deadline-badge-upcoming"
-        badge_text = "Opens soon"
-
-    name_safe = html_module.escape(
-        opportunity_text(
-            opportunity.get(
-                "name",
-                "Opportunity"
-            ),
-            "Opportunity"
-        )
-    )
-
-    org_safe = html_module.escape(
-        opportunity_text(
-            opportunity.get(
-                "organization",
-                ""
-            )
-        )
-    )
-
-    desc_raw = opportunity_text(
-        opportunity.get(
-            "description",
-            ""
-        )
-    )
-    desc_safe = html_module.escape(desc_raw)
-
-    eligibility_text = str(
-        match_label
-        or
-        "Potential match — verify requirements"
-    ).strip()
-    eligibility_safe = html_module.escape(eligibility_text)
-    if eligibility_text.casefold().startswith("confirmed"):
-        label_class = "sp-rec-match-strong"
-    elif eligibility_text.casefold().startswith("ineligible"):
-        label_class = "sp-rec-match-ineligible"
-    else:
-        label_class = "sp-rec-match-confirm"
-
-    explanation = str(
-        match_score_explanation or MATCH_SCORE_EXPLANATION
-    ).strip()
-    explanation_safe = html_module.escape(explanation)
-
-    if match_score is None:
-        score_value_html = "Not enough information"
-        score_class = "sp-rec-match-insufficient"
-    else:
-        try:
-            score_int = max(0, min(100, int(match_score)))
-        except (TypeError, ValueError):
-            score_int = None
-        if score_int is None:
-            score_value_html = "Not enough information"
-            score_class = "sp-rec-match-insufficient"
-        else:
-            score_value_html = f"{score_int}%"
-            score_class = label_class
-
-    score_value_safe = html_module.escape(score_value_html)
-
-    reasons = [
-        str(item).strip()
-        for item in (match_reasons or [])
-        if str(item).strip()
-    ][:4]
-
-    factors = [
-        str(item).strip()
-        for item in (score_factors or [])
-        if str(item).strip()
-    ][:6]
-    unverified_items = [
-        str(item).strip()
-        for item in (unverified or [])
-        if str(item).strip()
-    ][:6]
-
-    transparency_parts = []
-    if factors:
-
-        def factor_item_html(item):
-            # "Grade 11 matches listed eligibility (+20)" -> text + points chip
-            found = re.match(r"^(.*?)\s*\(([+-]\s*\d+)\)\s*$", item)
-            if not found:
-                return f"<li>{html_module.escape(item)}</li>"
-            points = found.group(2).replace(" ", "")
-            tone = "sp-factor-minus" if points.startswith("-") else "sp-factor-plus"
-            return (
-                f'<li class="sp-factor">'
-                f'<span class="sp-factor-text">{html_module.escape(found.group(1))}</span>'
-                f'<span class="sp-factor-pts {tone}">{html_module.escape(points)}</span>'
-                "</li>"
-            )
-
-        factor_items = "".join(
-            factor_item_html(item)
-            for item in factors
-        )
-        transparency_parts.append(
-            '<div class="sp-rec-score-factors">'
-            '<div class="sp-rec-why-label">Score factors</div>'
-            f'<ul class="sp-rec-why-list">{factor_items}</ul>'
-            "</div>"
-        )
-    if unverified_items:
-        unverified_lis = "".join(
-            f"<li>{html_module.escape(item)}</li>"
-            for item in unverified_items
-        )
-        transparency_parts.append(
-            '<div class="sp-rec-score-unverified">'
-            '<div class="sp-rec-why-label">Still unverified</div>'
-            f'<ul class="sp-rec-why-list">{unverified_lis}</ul>'
-            "</div>"
-        )
-    if reasons and not factors:
-        # Fallback for callers that only pass legacy reason strings.
-        reason_items = "".join(
-            f"<li>{html_module.escape(reason)}</li>"
-            for reason in reasons
-        )
-        transparency_parts.append(
-            '<div class="sp-rec-why" role="region" '
-            'aria-label="Why this matches">'
-            '<div class="sp-rec-why-label">Why this matches</div>'
-            f'<ul class="sp-rec-why-list">{reason_items}</ul>'
-            "</div>"
-        )
-
-    transparency_html = ""
-    if transparency_parts:
-        transparency_html = (
-            '<div class="sp-rec-why" role="region" '
-            'aria-label="Match score details">'
-            + "".join(transparency_parts)
-            + "</div>"
-        )
-
-    if len(desc_raw) > 180:
-        preview = desc_raw[:177].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
-        desc_block = (
-            f'<p class="sp-rec-desc">{html_module.escape(preview)}</p>'
-            + sp_card_more_details_html(
-                "Full description",
-                f'<p class="sp-rec-desc sp-rec-desc-full">{desc_safe}</p>',
-            )
-        )
-    else:
-        desc_block = f'<p class="sp-rec-desc">{desc_safe}</p>'
-
-    return (
-        '<div class="sp-deadline-card sp-best-match-card">'
-        f'<span class="sp-deadline-badge {badge_class}" '
-        f'title="{html_module.escape(window_status)}">'
-        f'{badge_text}'
-        '</span>'
-        '<div class="sp-rec-header">'
-        '<div class="sp-rec-heading">'
-        f'<h3>{name_safe}</h3>'
-        f'<p class="sp-rec-org">{org_safe}</p>'
-        + opportunity_money_chip_html(opportunity)
-        + '</div>'
-        f'<div class="sp-rec-match {score_class}" role="status" '
-        f'aria-label="Match score">'
-        '<div class="sp-rec-match-label">Match score</div>'
-        + (
-            f'<div class="sp-rec-ring" style="--p:{score_int}">'
-            f'<div class="sp-rec-match-value">{score_value_safe}</div>'
-            "</div>"
-            if match_score is not None and score_int is not None
-            else f'<div class="sp-rec-match-value">{score_value_safe}</div>'
-        )
-        +         f'<p class="sp-rec-match-note">{explanation_safe}</p>'
-        f'<div class="sp-rec-match-eligibility">'
-        f'<span class="sp-rec-match-eligibility-label">Eligibility</span> '
-        f'{eligibility_safe}'
-        "</div>"
-        "</div>"
-        "</div>"
-        + desc_block
-        + transparency_html
-        + opportunity_info_grid_html(
-            opportunity
-        )
-        + opportunity_fields_pills_html(
-            opportunity
-        )
-        + '</div>'
     )
 
 
@@ -35338,6 +33987,8 @@ def normalize_opportunity_format_buckets(format_value):
     format_text = str(format_value or "").strip().lower()
     if not format_text or format_text in {"nan", "none", "check official site"}:
         return set()
+    # Applying online, or an online exam taken at school, is not a virtual program.
+    format_text = re.sub(r"\bonline (?:applications?|exams?)\b", " ", format_text)
 
     buckets = set()
     if "hybrid" in format_text:
@@ -35529,16 +34180,38 @@ def opportunity_matches_cost_filter(opportunity, selected_cost):
     return True
 
 
+# Read from where a program meets and who runs it. boroughs_served cannot be used
+# here: it lists NYC boroughs for almost every national program too.
+NYC_PLACE_WORDS = re.compile(
+    r"\b(?:NYC|New York City|City University of New York|Manhattan|Brooklyn|"
+    r"Bronx|Queens|Staten Island|Harlem|Rockaway|Governors Island)\b"
+)
+
+
+def opportunity_is_in_nyc(opportunity):
+    """True for programs held in New York City or open only to NYC students."""
+
+    def text_of(key):
+        return str(opportunity.get(key) or "").strip()
+
+    if normalize_opportunity_nyc_eligibility(opportunity) == "no":
+        return False
+    if any(
+        text_of(key).lower().startswith("yes")
+        for key in ("nyc_residency_required", "nyc_school_required")
+    ):
+        return True
+    if text_of("eligibility_summary").startswith("NYC "):
+        return True
+    return any(
+        NYC_PLACE_WORDS.search(text_of(key)) for key in ("location", "format", "organization")
+    )
+
+
 def opportunity_matches_location_filter(opportunity, selected_location):
-    selected = str(selected_location or "All").strip()
-    if selected in {"", "All"}:
+    if str(selected_location or "All").strip() != "NYC only":
         return True
-    if selected != "NYC only":
-        return True
-    nyc = normalize_opportunity_nyc_eligibility(opportunity)
-    # NYC-only filter includes programs confirmed available to NYC students.
-    # Unknown location is excluded from NYC-only (not silently treated as NYC).
-    return nyc == "yes"
+    return opportunity_is_in_nyc(opportunity)
 
 
 def opportunity_matches_grade_filter(opportunity, selected_grades):
@@ -36497,8 +35170,404 @@ def rank_programs_for_major(opportunities_df, major, profile=None, grade=None):
     return [(item[3], item[4], item[5]) for item in ranked]
 
 
-def top_program_row_html(rank, opportunity, relevance, status):
-    """Compact ranked row for the Top programs list."""
+# ------------------------------------------------------------
+# Opportunities page: filters, deadline groups and one compact card
+# ------------------------------------------------------------
+
+# Applied filters live in session_state as "opportunity_search_<name>". The
+# controls in More filters use "opportunity_filter_<name>" and are kept in step.
+OPPORTUNITY_SEARCH_DEFAULTS = {
+    "keyword": "",
+    "types": [],
+    "stem_area": [],
+    "grades": [],
+    "age": "Any age",
+    "cost": "All",
+    "location": "All",
+    "status": "All",
+    "selectivity": [],
+    "formats": [],
+    "open_to_me": True,
+}
+OPPORTUNITY_QUICK_FILTERS = {
+    "open_to_me": "Open to me",
+    "open_now": "Open now",
+    "free": "Free",
+    "stipend": "Pays a stipend",
+    "nyc": "NYC only",
+    "virtual": "Virtual",
+}
+OPPORTUNITY_VIEWS = {
+    "all": "All programs",
+    "top": "Top programs",
+    "best": "Best matches",
+}
+OPPORTUNITY_SORTS = {
+    "deadline": "Soonest first",
+    "match": "Best match",
+    "selectivity": "Most selective",
+}
+OPPORTUNITY_AGE_OPTIONS = ["Any age", "14", "15", "16", "17", "18", "19+"]
+OPPORTUNITY_STATUS_OPTIONS = ["All", "Open", "Opens soon", "Closed"]
+OPPORTUNITY_SELECTIVITY_OPTIONS = [
+    "Accessible / Lottery or Placement Based",
+    "Eligibility Based",
+    "Moderately Competitive",
+    "Highly Competitive",
+    "Extremely Competitive",
+]
+OPPORTUNITY_DUE_SOON_DAYS = 30
+OPPORTUNITY_CARDS_AT_FIRST = 6
+OPPORTUNITY_CARDS_PER_MORE = 12
+
+# (key, heading, note, words after "Show 12 more")
+OPPORTUNITY_GROUPS = [
+    ("due_soon", "Due in the next 30 days", "Start these applications first.", "due in the next 30 days"),
+    ("due_later", "Open now, due later", "You have more time. Save the ones you like.", "due later"),
+    ("open_no_date", "Open now, no set deadline", "Apply soon and ask the program when it closes.", "with no set deadline"),
+    ("open", "Open now", "Applications are open.", "open now"),
+    ("not_open", "Not open yet", "Save these so you are ready when they open.", "not open yet"),
+    ("closed", "Closed for now", "Look again before the next cycle.", "closed for now"),
+]
+
+
+def opportunity_quick_filters_on(search):
+    """One-tap filters that match the applied filters."""
+
+    on = []
+    if search["open_to_me"]:
+        on.append("open_to_me")
+    if search["status"] == "Open":
+        on.append("open_now")
+    if search["cost"] in {"Free", "Free or pays a stipend"}:
+        on.append("free")
+    if search["cost"] in {"Pays a stipend", "Free or pays a stipend"}:
+        on.append("stipend")
+    if search["location"] == "NYC only":
+        on.append("nyc")
+    if "Virtual" in search["formats"]:
+        on.append("virtual")
+    return on
+
+
+def opportunity_search_with_quick_filters(search, selected, offered=None):
+    """Applied filters after a one-tap filter is turned on or off."""
+
+    selected = set(selected or [])
+    offered = set(OPPORTUNITY_QUICK_FILTERS if offered is None else offered)
+    before = set(opportunity_quick_filters_on(search))
+    changed = dict(search)
+
+    if "open_to_me" in offered:
+        changed["open_to_me"] = "open_to_me" in selected
+    if "open_now" in selected:
+        changed["status"] = "Open"
+    elif "open_now" in before:
+        changed["status"] = "All"
+
+    money = selected & {"free", "stipend"}
+    if money == {"free", "stipend"}:
+        changed["cost"] = "Free or pays a stipend"
+    elif money == {"free"}:
+        changed["cost"] = "Free"
+    elif money == {"stipend"}:
+        changed["cost"] = "Pays a stipend"
+    elif before & {"free", "stipend"}:
+        changed["cost"] = "All"
+
+    if "nyc" in selected:
+        changed["location"] = "NYC only"
+    elif "nyc" in before:
+        changed["location"] = "All"
+
+    formats = [item for item in search["formats"] if item != "Virtual"]
+    changed["formats"] = formats + (["Virtual"] if "virtual" in selected else [])
+    return changed
+
+
+def opportunity_extra_filters(search):
+    """Filters from More filters that no one-tap filter shows, as {name: label}."""
+
+    def words(title, values):
+        return f"{title}: " + ", ".join(str(value) for value in values)
+
+    extra = {}
+    if search["types"]:
+        extra["types"] = words("Type", search["types"])
+    if search["stem_area"]:
+        extra["stem_area"] = words("Field", search["stem_area"])
+    if search["grades"]:
+        extra["grades"] = words("Grade", search["grades"])
+    if search["age"] and search["age"] != "Any age":
+        extra["age"] = f"Age: {search['age']}"
+    if search["cost"] == "Costs money":
+        extra["cost"] = "Costs money"
+    if search["status"] in {"Opens soon", "Closed"}:
+        extra["status"] = f"Status: {search['status']}"
+    if search["selectivity"]:
+        extra["selectivity"] = words("Selectivity", search["selectivity"])
+    other_formats = [item for item in search["formats"] if item != "Virtual"]
+    if other_formats:
+        extra["formats"] = words("Format", other_formats)
+    return extra
+
+
+def opportunity_stem_area_fields(stem_areas):
+    """Every field covered by the chosen STEM areas (areas are combined with OR)."""
+
+    fields = []
+    for stem_area in stem_areas or []:
+        fields.extend(stem_fields_for_opportunity_area(stem_area))
+    if "Engineering & Technology" in (stem_areas or []):
+        # The broad Engineering label covers the full engineering group.
+        fields.extend(["Engineering"] + ENGINEERING_MAJORS)
+    return list(dict.fromkeys(fields))
+
+
+def opportunity_passes_search(opportunity, search, area_fields=None):
+    """Whether a program matches every applied filter except "Open to me"."""
+
+    if (
+        search["types"]
+        and str(opportunity.get("opportunity_type", "")) not in search["types"]
+    ):
+        return False
+    if (
+        search["selectivity"]
+        and str(opportunity.get("selectivity", "Not rated yet")) not in search["selectivity"]
+    ):
+        return False
+    # Unknown or unclear age rules are kept, not silently hidden.
+    if (
+        opportunity_age_eligibility(opportunity.get("age_range", ""), search["age"])
+        == "ineligible"
+    ):
+        return False
+    if not opportunity_matches_format(opportunity.get("format", ""), search["formats"]):
+        return False
+    if not opportunity_matches_cost_filter(opportunity, search["cost"]):
+        return False
+    if not opportunity_matches_location_filter(opportunity, search["location"]):
+        return False
+    if not opportunity_matches_grade_filter(opportunity, search["grades"]):
+        return False
+    if not opportunity_matches_status_filter(opportunity, search["status"]):
+        return False
+    if area_fields and not opportunity_matches_stem_area_fields(
+        opportunity.get("fields", ""), area_fields
+    ):
+        return False
+
+    words = str(search["keyword"] or "").casefold().split()
+    if words:
+        haystack = " ".join(
+            str(opportunity.get(column, "") or "")
+            for column in ("name", "organization", "description", "fields", "opportunity_type")
+        ).casefold()
+        if not all(word in haystack for word in words):
+            return False
+    return True
+
+
+_MONTH_NAMES = [name for name in calendar.month_name if name]
+_OPENS_MONTH = re.compile(
+    r"\b(" + "|".join(_MONTH_NAMES) + r")\b(?:\s+(\d{1,2})\b(?!\d))?(?:,?\s+((?:19|20)\d{2})\b)?"
+)
+_OPENS_SEASON = re.compile(r"\b(spring|summer|fall|autumn|winter)\b", re.IGNORECASE)
+_SEASON_MONTHS = {"spring": 3, "summer": 6, "fall": 9, "autumn": 9, "winter": 1}
+
+
+def opportunity_opening(opportunity, today):
+    """When a program that is not open yet opens: (sort date, exact date, short label)."""
+
+    text = opportunity_opens_display(opportunity).split(":", 1)[-1].strip()
+    found = _OPENS_MONTH.search(text)
+    if found:
+        month = _MONTH_NAMES.index(found.group(1)) + 1
+        year = int(found.group(3) or today.year)
+        if not found.group(3) and month < today.month:
+            year += 1
+        try:
+            if found.group(2):
+                exact = datetime(year, month, int(found.group(2))).date()
+                return exact, exact, exact.strftime("%b")
+        except ValueError:
+            pass
+        first = datetime(year, month, 1).date()
+        return max(first, today), None, first.strftime("%b")
+    season = _OPENS_SEASON.search(text)
+    if season:
+        month = _SEASON_MONTHS[season.group(1).lower()]
+        year = today.year + (1 if month < today.month else 0)
+        return datetime(year, month, 1).date(), None, season.group(1).capitalize()
+    return None, None, ""
+
+
+def opportunity_timing(opportunity, today=None):
+    """When a student has to act: group, deadline, days left and opening date."""
+
+    if today is None:
+        today = datetime.now(ZoneInfo("America/New_York")).date()
+    try:
+        status = opportunity_window_status(opportunity)
+    except Exception:
+        status = "UPCOMING"
+    try:
+        deadline = parse_confirmed_deadline(opportunity.get("deadline"))
+        deadline = deadline.date() if deadline is not None else None
+    except Exception:
+        deadline = None
+    days_left = (deadline - today).days if deadline is not None else None
+    opens_sort = opens_on = None
+    opens_label = ""
+
+    if status == "OPEN NOW":
+        if days_left is None or days_left < 0:
+            group = "open_no_date"
+        elif days_left <= OPPORTUNITY_DUE_SOON_DAYS:
+            group = "due_soon"
+        else:
+            group = "due_later"
+    elif status == "UPCOMING":
+        group = "not_open"
+        opens_sort, opens_on, opens_label = opportunity_opening(opportunity, today)
+    else:
+        group = "closed"
+
+    return {
+        "group": group,
+        "deadline": deadline,
+        "days_left": days_left,
+        "opens_sort": opens_sort,
+        "opens_on": opens_on,
+        "opens_label": opens_label,
+    }
+
+
+def opportunity_order_key(sort, opportunity, timing, fit_score, blocked=False):
+    """Sort key inside a group. Programs not open to the student come last."""
+
+    far = datetime(9999, 1, 1).date()
+    name = str(opportunity.get("name") or "")
+    fit = -float(fit_score or 0)
+    act_on = timing["deadline"] or far
+    if timing["group"] == "not_open":
+        act_on = timing["opens_sort"] or far
+    if sort == "match":
+        return (blocked, fit, act_on, name)
+    if sort == "selectivity":
+        return (blocked, -opportunity_star_count(opportunity), act_on, fit, name)
+    return (blocked, act_on, timing["deadline"] or far, fit, name)
+
+
+def opportunity_group_for_sort(sort, timing):
+    """Deadline order splits open programs by due date; other orders keep them together."""
+
+    if sort != "deadline" and timing["group"] in {"due_soon", "due_later", "open_no_date"}:
+        return "open"
+    return timing["group"]
+
+
+def opportunity_countdown_text(days_left):
+    if days_left == 0:
+        return "Due today"
+    if days_left == 1:
+        return "1 day left"
+    return f"{days_left} days left"
+
+
+def opportunity_grades_label(grades_value):
+    """"9;10;11;12" -> "Grades 9–12", "10;12" -> "Grades 10, 12"."""
+
+    grades = sorted(int(value) for value in (parse_opportunity_grades(grades_value) or []))
+    if not grades:
+        return ""
+    if len(grades) == 1:
+        return f"Grade {grades[0]}"
+    if grades == list(range(grades[0], grades[-1] + 1)):
+        return f"Grades {grades[0]}–{grades[-1]}"
+    return "Grades " + ", ".join(str(grade) for grade in grades)
+
+
+def opportunity_blocked_label(opportunity, checks, profile):
+    """Plain reason a program is not open to this student, or ""."""
+
+    checks = checks or {}
+    grade = str((profile or {}).get("grade") or "").strip()
+    if checks.get("grade") == "ineligible":
+        return f"Not open to grade {grade}" if grade.isdigit() else "Not open to your grade"
+    if checks.get("location") == "ineligible":
+        return "Not open to NYC students"
+    if checks.get("age") == "ineligible":
+        youngest, oldest, _partial, _later = opportunity_age_rule(opportunity.get("age_range"))
+        try:
+            age = int((profile or {}).get("age"))
+        except (TypeError, ValueError):
+            age = None
+        if youngest is not None and (age is None or age < youngest):
+            return f"Must be {youngest} or older"
+        if oldest is not None:
+            return f"Must be {oldest} or younger"
+        return "Not open to your age"
+    return ""
+
+
+def opportunity_when_html(timing, rank=None):
+    """Left side of a card: a date tile (or its rank) with the time left under it."""
+
+    group = timing["group"]
+    day = None
+    short = ""  # words shown in the tile when there is no day
+    if group in {"due_soon", "due_later"}:
+        left = timing["days_left"]
+        tone = "soon" if left <= 7 else "month" if left <= OPPORTUNITY_DUE_SOON_DAYS else "later"
+        day = timing["deadline"]
+        when = opportunity_countdown_text(left)
+    elif group == "open_no_date":
+        tone, top = "later", "OPEN"
+        when = "No set date"
+    elif group == "not_open":
+        tone = "opens"
+        if timing["opens_on"]:
+            day = timing["opens_on"]
+            when = "Opens" if rank is None else f"Opens {day.strftime('%b')} {day.day}"
+        elif timing["opens_label"]:
+            top, short = "OPENS", timing["opens_label"]
+            when = "Expected" if rank is None else f"Opens {timing['opens_label']}"
+        else:
+            top = "SOON"
+            when = "Date not set" if rank is None else "Not open yet"
+    else:
+        tone, top = "past", "CLOSED"
+        when = "For now" if rank is None else "Closed for now"
+
+    if rank is not None:
+        tile = f'<div class="sp-top-rank">{int(rank)}</div>'
+    else:
+        if day is not None:
+            top, short = day.strftime("%b").upper(), str(day.day)
+        # With no day or words, the style sheet draws a small calendar.
+        look = "" if day is not None else " sp-opp-tile-text" if short else " sp-opp-tile-icon"
+        tile = (
+            '<div class="sp-opp-tile" aria-hidden="true">'
+            f'<span class="sp-opp-tile-top">{top}</span>'
+            f'<span class="sp-opp-tile-main{look}">{html_module.escape(short)}</span></div>'
+        )
+    return (
+        f'<div class="sp-opp-side sp-opp-{tone}">{tile}'
+        f'<div class="sp-opp-when">{html_module.escape(when)}</div></div>'
+    )
+
+
+def opportunity_compact_card_html(
+    opportunity,
+    timing,
+    fit_score=None,
+    rank=None,
+    core=False,
+    blocked="",
+):
+    """One program in the ranked look: date or rank, name, selectivity, tags, dates."""
 
     def clean(value):
         text = str(value or "").strip()
@@ -36514,15 +35583,17 @@ def top_program_row_html(rank, opportunity, relevance, status):
     )
     stars = opportunity_star_count(opportunity)
     star_html = (
-        '<span class="sp-top-stars" aria-label="'
-        f'{stars} out of 5 selectivity">'
+        f'<span class="sp-top-stars" role="img" aria-label="{stars} out of 5 selectivity">'
         + "★" * stars
         + f'<span class="sp-top-stars-off">{"★" * (5 - stars)}</span></span>'
     )
     rate = clean(opportunity.get("acceptance_rate"))
     if rate.lower().startswith("not applicable"):
         rate = "Contest: anyone eligible can enter"
+
     chips = []
+    if blocked:
+        chips.append(("blocked", blocked))
     kind = clean(opportunity.get("opportunity_type"))
     if kind:
         chips.append(("type", kind))
@@ -36535,32 +35606,150 @@ def top_program_row_html(rank, opportunity, relevance, status):
         money_label = "Costs money · aid available"
     if money_label:
         chips.append((bucket, money_label))
-    status_label = {"OPEN NOW": "Open now", "UPCOMING": "Opening soon", "CLOSED": "Closed for now"}.get(status, "")
-    if status_label:
-        chips.append(("status-" + status.split()[0].lower(), status_label))
-    if relevance >= 4:
-        chips.append(("fit", "Core to this major"))
-    grades = clean(opportunity.get("grades")).replace(";", ", ")
+    grades = opportunity_grades_label(opportunity.get("grades"))
     if grades:
-        chips.append(("grades", "Grades " + grades))
+        chips.append(("grades", grades))
+    if core:
+        chips.append(("fit", "Core to this major"))
+    if fit_score is not None and not blocked:
+        chips.append(("fit", f"{int(fit_score)}% match"))
     chips_html = "".join(
-        f'<span class="sp-top-chip sp-top-chip-{html_module.escape(kind_key)}">{html_module.escape(label)}</span>'
-        for kind_key, label in chips
+        f'<span class="sp-top-chip sp-top-chip-{html_module.escape(key)}">{html_module.escape(label)}</span>'
+        for key, label in chips
     )
-    deadline = html_module.escape(clean(opportunity.get("deadline"))[:180])
+    dates = html_module.escape(clean(opportunity.get("deadline")))
+    # "Due" only when the text opens with the due date itself.
+    starts_with_date = re.match(r"(?:[A-Z][a-z]+ \d{1,2}, \d{4})", dates)
+    dates_label = "Due" if starts_with_date and timing["group"] != "closed" else "Dates"
     return (
-        '<div class="sp-top-row">'
-        f'<div class="sp-top-rank">{rank}</div>'
-        '<div class="sp-top-body">'
-        f'<div class="sp-top-name">{title}</div>'
-        + (f'<div class="sp-top-org">{org}</div>' if org else "")
-        + '<div class="sp-top-meta">'
-        + star_html
+        '<div class="sp-opp-card">'
+        + opportunity_when_html(timing, rank)
+        + '<div class="sp-top-body">'
+        f'<div class="sp-top-name" role="heading" aria-level="3">{title}</div>'
+        + (f'<div class="sp-top-org" title="{org}">{org}</div>' if org else "")
+        + f'<div class="sp-top-meta">{star_html}'
         + (f'<span class="sp-top-rate">{html_module.escape(rate)}</span>' if rate else "")
-        + "</div>"
-        f'<div class="sp-top-chips">{chips_html}</div>'
-        + (f'<div class="sp-top-deadline"><b>Dates:</b> {deadline}</div>' if deadline else "")
+        + f'</div><div class="sp-top-chips">{chips_html}</div>'
+        + (f'<div class="sp-top-deadline"><b>{dates_label}:</b> {dates}</div>' if dates else "")
         + "</div></div>"
+    )
+
+
+def opportunity_details_html(opportunity, fit=None):
+    """Everything else about a program, folded under "Details" on its card."""
+
+    def value_of(*keys):
+        return opportunity_field(opportunity, *keys, fallback="")
+
+    parts = []
+    description = opportunity_text(opportunity.get("description", ""))
+    if description:
+        parts.append(f'<p class="sp-opp-desc">{html_module.escape(description)}</p>')
+
+    if fit:
+        factor_items = []
+        for item in fit.get("score_factors") or []:
+            # "Grade 11 matches listed eligibility (+20)" -> text and points
+            found = re.match(r"^(.*?)\s*\(([+-]\s*\d+)\)\s*$", str(item).strip())
+            text, points = (found.group(1), found.group(2).replace(" ", "")) if found else (str(item).strip(), "")
+            factor_items.append(
+                f'<li><span>{html_module.escape(text)}</span>'
+                + (f"<b>{html_module.escape(points)}</b>" if points else "")
+                + "</li>"
+            )
+        score = fit.get("fit_score")
+        score_text = f"{int(score)}%" if score is not None else "Not enough information"
+        parts.append(
+            '<section class="sp-opp-fit">'
+            f'<div class="sp-opp-h">Match score: {html_module.escape(score_text)}</div>'
+            + (f'<ul class="sp-opp-factors">{"".join(factor_items)}</ul>' if factor_items else "")
+            + f'<p class="sp-opp-note">{html_module.escape(MATCH_SCORE_EXPLANATION)}</p></section>'
+        )
+        unverified = [str(item).strip() for item in (fit.get("unverified") or []) if str(item).strip()]
+        # "Confirm age eligibility on the official program website" already covers
+        # "Age eligibility is unverified on the program listing".
+        told = " ".join(unverified).lower()
+        unverified = [
+            item
+            for item in unverified
+            if not (
+                item.endswith(" is unverified on the program listing")
+                and f"confirm {item.split(' is ')[0].lower()}" in told
+            )
+        ]
+        if unverified:
+            parts.append(
+                '<section class="sp-opp-check"><div class="sp-opp-h">Check before you apply</div><ul>'
+                + "".join(f"<li>{html_module.escape(item)}</li>" for item in dict.fromkeys(unverified))
+                + "</ul></section>"
+            )
+
+    rate = value_of("acceptance_rate")
+    if rate and not rate.lower().startswith("not "):
+        source = opportunity_acceptance_note_short(opportunity, False)
+        if source and source.lower() not in rate.lower():
+            rate = f"{rate}. {source}"
+    cost = opportunity_cost_display(opportunity)
+    eligibility = html_module.unescape(opportunity_eligibility_card_html(opportunity))
+    opens = opportunity_opens_display(opportunity)
+    deadline = value_of("deadline")
+    facts = [
+        ("Deadline", f"{deadline.rstrip('.')}. {opens.rstrip('.')}." if deadline and opens else deadline or opens),
+        ("Your eligibility", (fit or {}).get("eligibility_label") or ""),
+        ("Who can apply", "" if eligibility == "See official eligibility" else eligibility),
+        ("Requirements", value_of("requirements", "application_requirements")),
+        ("Cost", cost),
+        ("Stipend", value_of("stipend_display", "stipend", "paid_status")),
+        ("Financial aid", value_of("financial_aid_status", "financial_aid")),
+        ("Format", value_of("format")),
+        ("Selectivity", value_of("selectivity")),
+        ("Acceptance rate", rate),
+        ("Internship", value_of("internship_potential")),
+    ]
+    rows = "".join(
+        f"<div><dt>{html_module.escape(label)}</dt><dd>{html_module.escape(str(value))}</dd></div>"
+        for label, value in facts
+        if str(value or "").strip()
+    )
+    parts.append(f'<section><div class="sp-opp-h">The facts</div><dl class="sp-opp-facts">{rows}</dl></section>')
+
+    subjects = list(
+        dict.fromkeys(
+            chunk.strip()
+            for chunk in opportunity_text(opportunity.get("fields", "")).replace(",", ";").split(";")
+            if chunk.strip()
+        )
+    )
+    if subjects:
+        parts.append(
+            '<div class="sp-top-chips">'
+            + "".join(f'<span class="sp-top-chip">{html_module.escape(item)}</span>' for item in subjects)
+            + "</div>"
+        )
+
+    return (
+        '<details class="sp-opp-details"><summary>'
+        '<span class="sp-opp-when-closed">Details</span><span class="sp-opp-when-open">Hide details</span>'
+        f'</summary><div class="sp-opp-details-body">{"".join(parts)}</div></details>'
+    )
+
+
+def opportunity_group_head_html(key, title, note, count, stars=""):
+    """Heading over a group of cards, in the same shape as the selectivity tiers."""
+
+    mark = (
+        f'<span class="sp-top-tier-stars" aria-hidden="true">{stars}</span>'
+        if stars
+        else f'<span class="sp-opp-dot sp-opp-dot-{key}" aria-hidden="true"></span>'
+    )
+    words = f"{count} program{'s' if count != 1 else ''}"
+    # Five stars and a title fill a phone's width, so there the count joins the note.
+    short_count = f'<span class="sp-opp-count-in-note">{words}. </span>' if stars else ""
+    return (
+        f'<div class="sp-top-tier sp-opp-group-{key}"><div class="sp-top-tier-head">{mark}'
+        f'<h2 class="sp-opp-group-title">{html_module.escape(title)}</h2>'
+        f'<span class="sp-top-tier-count">{words}</span></div>'
+        f'<p class="sp-top-tier-note">{short_count}{html_module.escape(note)}</p></div>'
     )
 
 
@@ -41853,43 +41042,6 @@ def deadline_round_already_passed(value):
     return False
 
 
-OPPORTUNITY_STATUS_SORT_RANK = {
-    "OPEN NOW": 0,
-    "UPCOMING": 1,
-    "CLOSED": 2,
-}
-
-
-def opportunity_result_sort_key(opportunity, score):
-    """Sort key for opportunity lists: open first, best match, soonest deadline."""
-
-    try:
-        status = opportunity_window_status(opportunity)
-    except Exception:
-        status = "UPCOMING"
-    status_rank = OPPORTUNITY_STATUS_SORT_RANK.get(status, 1)
-
-    try:
-        score_value = float(score or 0)
-    except (TypeError, ValueError):
-        score_value = 0.0
-
-    try:
-        deadline_dt = parse_confirmed_deadline(opportunity.get("deadline"))
-    except Exception:
-        deadline_dt = None
-    if deadline_dt is not None:
-        try:
-            deadline_ordinal = deadline_dt.date().toordinal()
-        except AttributeError:
-            deadline_ordinal = 10**7
-    else:
-        deadline_ordinal = 10**7
-
-    name = str(opportunity.get("name") or "")
-    return (status_rank, -score_value, deadline_ordinal, name)
-
-
 def parse_confirmed_deadline(value):
 
     if value is None or pd.isna(value):
@@ -42041,6 +41193,683 @@ def google_calendar_deadline_url(
         f"&details={quote_plus(details)}"
     )
 
+
+
+# ------------------------------------------------------------
+# Opportunities page: state and drawing
+# ------------------------------------------------------------
+
+def current_opportunity_search():
+    """The applied filters, with a fresh copy of every list."""
+
+    search = {}
+    for name, default in OPPORTUNITY_SEARCH_DEFAULTS.items():
+        value = st.session_state.get(f"opportunity_search_{name}", default)
+        search[name] = list(value or []) if isinstance(default, list) else value
+    return search
+
+
+def set_opportunity_search(name, value):
+    """Apply one filter and keep its control in step."""
+
+    st.session_state[f"opportunity_search_{name}"] = value
+    if name != "open_to_me":
+        st.session_state[f"opportunity_filter_{name}"] = (
+            list(value) if isinstance(value, list) else value
+        )
+    # A new list starts from its first cards.
+    st.session_state.pop("opportunity_search_shown", None)
+    st.session_state.pop("opportunity_search_just_saved", None)
+
+
+def fold_opportunity_filters():
+    """Close More filters: a new key draws the panel again, closed."""
+
+    st.session_state["opportunity_search_fold_round"] = (
+        int(st.session_state.get("opportunity_search_fold_round", 0)) + 1
+    )
+
+
+def apply_opportunity_keyword():
+    set_opportunity_search(
+        "keyword", str(st.session_state.get("opportunity_filter_keyword") or "").strip()
+    )
+
+
+def apply_opportunity_quick_filters(offered):
+    search = current_opportunity_search()
+    changed = opportunity_search_with_quick_filters(
+        search, st.session_state.get("opportunity_filter_quick"), offered
+    )
+    for name, value in changed.items():
+        if value != search[name]:
+            set_opportunity_search(name, value)
+
+
+def apply_opportunity_more_filters():
+    for name in OPPORTUNITY_SEARCH_DEFAULTS:
+        widget_key = f"opportunity_filter_{name}"
+        if name not in {"keyword", "open_to_me"} and widget_key in st.session_state:
+            set_opportunity_search(name, st.session_state[widget_key])
+    fold_opportunity_filters()
+
+
+def remove_opportunity_extra_filters():
+    """Turn off the filters whose tag was just tapped."""
+
+    search = current_opportunity_search()
+    kept = set(st.session_state.get("opportunity_filter_active") or [])
+    for name in opportunity_extra_filters(search):
+        if name in kept:
+            continue
+        if name == "formats":
+            set_opportunity_search(name, [item for item in search[name] if item == "Virtual"])
+        else:
+            default = OPPORTUNITY_SEARCH_DEFAULTS[name]
+            set_opportunity_search(name, list(default) if isinstance(default, list) else default)
+
+
+def clear_opportunity_filters():
+    for name, default in OPPORTUNITY_SEARCH_DEFAULTS.items():
+        set_opportunity_search(name, list(default) if isinstance(default, list) else default)
+    fold_opportunity_filters()
+
+
+def turn_off_open_to_me():
+    set_opportunity_search("open_to_me", False)
+
+
+def forget_just_saved_opportunities():
+    st.session_state.pop("opportunity_search_just_saved", None)
+
+
+def show_more_opportunities(list_key, amount):
+    shown = dict(st.session_state.get("opportunity_search_shown") or {})
+    shown[list_key] = amount
+    st.session_state["opportunity_search_shown"] = shown
+
+
+def save_opportunity_from_card(user_sub, opportunity_name):
+    """Save button. Runs before the page redraws, so the card says Saved at once."""
+
+    if save_opportunity(user_sub, opportunity_name):
+        just_saved = list(st.session_state.get("opportunity_search_just_saved") or [])
+        just_saved.append(opportunity_catalog_id(opportunity_name))
+        st.session_state["opportunity_search_just_saved"] = just_saved
+        st.session_state["opportunity_search_toast"] = (
+            f"Saved to My Applications: {opportunity_name}"
+        )
+    else:
+        # The error box sits at the top of the page, out of sight further down.
+        st.session_state["opportunity_search_toast"] = (
+            f"Could not save {opportunity_name}. Please try again in a moment."
+        )
+
+
+def opportunity_fit_index(profile, potential_majors):
+    """Match score and eligibility of every program, worked out once per visit."""
+
+    signature = json.dumps(
+        [profile, potential_majors, len(opportunities), str(datetime.now(ZoneInfo("America/New_York")).date())],
+        sort_keys=True,
+        default=str,
+    )
+    cached = st.session_state.get("_sp_opportunity_fit_index")
+    if isinstance(cached, tuple) and cached[0] == signature:
+        return cached[1]
+    index = {}
+    for _, opportunity in opportunities.iterrows():
+        try:
+            fit = compute_opportunity_fit_score(
+                opportunity, profile, potential_majors=potential_majors
+            )
+        except Exception:
+            continue
+        index[opportunity_catalog_id(opportunity)] = (
+            fit.get("fit_score"),
+            fit.get("eligibility_status"),
+        )
+    st.session_state["_sp_opportunity_fit_index"] = (signature, index)
+    return index
+
+
+def render_opportunity_card(
+    opportunity,
+    view,
+    user_sub,
+    profile=None,
+    potential_majors=None,
+    saved_ids=(),
+    timing=None,
+    rank=None,
+    core=False,
+    show_match=True,
+):
+    """Draw one program: the compact card, its buttons, and its folded details."""
+
+    name = str(opportunity.get("name") or "this program")
+    try:
+        catalog_id = opportunity_catalog_id(opportunity)
+        slug = re.sub(r"[^a-z0-9]+", "_", catalog_id.lower()).strip("_")
+        timing = timing or opportunity_timing(opportunity)
+        fit = None
+        blocked = ""
+        if profile:
+            fit = compute_opportunity_fit_score(
+                opportunity, profile, potential_majors=potential_majors
+            )
+            if fit.get("eligibility_status") == "ineligible":
+                checks = evaluate_opportunity_profile_eligibility(opportunity, profile)["checks"]
+                blocked = opportunity_blocked_label(opportunity, checks, profile)
+
+        with st.container(key=f"opp_card_{view}_{slug}"):
+            st.html(
+                opportunity_compact_card_html(
+                    opportunity,
+                    timing,
+                    fit_score=fit.get("fit_score") if fit and show_match else None,
+                    rank=rank,
+                    core=core,
+                    blocked=blocked,
+                )
+            )
+            official_url = safe_http_url(opportunity.get("url"))
+            calendar_url = None
+            if timing["group"] not in {"closed", "open_no_date"}:
+                calendar_url = google_calendar_deadline_url(
+                    name,
+                    opportunity.get("deadline"),
+                    str(opportunity.get("url", "")),
+                    str(opportunity.get("organization", "")),
+                )
+            with st.container(
+                key=f"opp_actions_{view}_{slug}",
+                horizontal=True,
+                wrap=True,
+                gap="small",
+                vertical_alignment="center",
+            ):
+                if require_user_sub(user_sub):
+                    if catalog_id in saved_ids:
+                        st.button("Saved", key=f"opp_saved_{view}_{slug}", disabled=True, width="content")
+                    else:
+                        st.button(
+                            "Save",
+                            key=f"opp_save_{view}_{slug}",
+                            width="content",
+                            on_click=save_opportunity_from_card,
+                            args=(user_sub, name),
+                        )
+                if official_url:
+                    st.link_button("Official site", official_url, width="content")
+                if calendar_url:
+                    st.link_button("Add to calendar", calendar_url, width="content")
+            st.html(opportunity_details_html(opportunity, fit))
+    except Exception as card_error:
+        logger.warning("opportunity_card_failed error=%s", type(card_error).__name__)
+        st.error(f"Could not display {name}. The other programs are not affected.")
+
+
+def render_opportunity_cards(cards, list_key, more_words, first=OPPORTUNITY_CARDS_AT_FIRST):
+    """Draw the first cards of a list, then a button for the rest."""
+
+    shown = int((st.session_state.get("opportunity_search_shown") or {}).get(list_key, first))
+    with st.container(key=f"opp_grid_{list_key}"):
+        for draw_card in cards[:shown]:
+            draw_card()
+    left = len(cards) - shown
+    if left > 0:
+        step = left if left <= OPPORTUNITY_CARDS_PER_MORE + 3 else OPPORTUNITY_CARDS_PER_MORE
+        label = f"Show {step} more {more_words}"
+        if step < left:
+            label += f" ({left} left)"
+        st.button(
+            label,
+            key=f"opp_more_{list_key}",
+            width="stretch",
+            on_click=show_more_opportunities,
+            args=(list_key, shown + step),
+        )
+
+
+def render_opportunity_filters(search, offered):
+    """Search box, one-tap filters, and the More filters panel."""
+
+    for name in OPPORTUNITY_SEARCH_DEFAULTS:
+        if name != "open_to_me":
+            st.session_state.setdefault(f"opportunity_filter_{name}", search[name])
+
+    with st.container(key="opportunity_finder"):
+        st.text_input(
+            "Search programs",
+            placeholder="Program, school or subject",
+            key="opportunity_filter_keyword",
+            label_visibility="collapsed",
+            on_change=apply_opportunity_keyword,
+        )
+        st.session_state["opportunity_filter_quick"] = [
+            name for name in opportunity_quick_filters_on(search) if name in offered
+        ]
+        st.pills(
+            "Quick filters",
+            offered,
+            selection_mode="multi",
+            format_func=OPPORTUNITY_QUICK_FILTERS.get,
+            key="opportunity_filter_quick",
+            label_visibility="collapsed",
+            wrap=True,
+            on_change=apply_opportunity_quick_filters,
+            args=(offered,),
+        )
+
+        extra = opportunity_extra_filters(search)
+        panel_round = int(st.session_state.get("opportunity_search_fold_round", 0))
+        with st.container(key="opportunity_more_filters"):
+            with st.expander(
+                f"More filters ({len(extra)} on)" if extra else "More filters",
+                key=f"opportunity_more_panel_{panel_round}",
+            ):
+                with st.form("opportunity_search_form", clear_on_submit=False, border=False):
+                    st.multiselect(
+                        "Opportunity type",
+                        sorted(opportunities["opportunity_type"].dropna().astype(str).unique().tolist()),
+                        key="opportunity_filter_types",
+                        placeholder="Any type",
+                    )
+                    st.multiselect(
+                        "STEM field or major",
+                        [area for area in OPPORTUNITY_STEM_AREA_OPTIONS if area != OPPORTUNITY_STEM_AREA_ALL],
+                        key="opportunity_filter_stem_area",
+                        placeholder="Any field",
+                    )
+                    st.multiselect(
+                        "Grade",
+                        ["9", "10", "11", "12"],
+                        key="opportunity_filter_grades",
+                        placeholder="Any grade",
+                    )
+                    st.selectbox("Age", OPPORTUNITY_AGE_OPTIONS, key="opportunity_filter_age")
+                    st.selectbox(
+                        T("Cost"),
+                        OPPORTUNITY_COST_FILTER_OPTIONS,
+                        format_func=lambda option: "Any cost" if option == "All" else T(option),
+                        key="opportunity_filter_cost",
+                    )
+                    st.selectbox(
+                        "Location",
+                        ["All", "NYC only"],
+                        format_func=lambda option: "Anywhere" if option == "All" else option,
+                        key="opportunity_filter_location",
+                    )
+                    st.selectbox(
+                        "Application status",
+                        OPPORTUNITY_STATUS_OPTIONS,
+                        format_func=lambda option: "Any status" if option == "All" else option,
+                        key="opportunity_filter_status",
+                    )
+                    st.multiselect(
+                        "Selectivity",
+                        OPPORTUNITY_SELECTIVITY_OPTIONS,
+                        key="opportunity_filter_selectivity",
+                        placeholder="Any level",
+                    )
+                    st.multiselect(
+                        "Format",
+                        ["Virtual", "In person", "Hybrid"],
+                        key="opportunity_filter_formats",
+                        placeholder="Any format",
+                    )
+                    st.form_submit_button(
+                        "Show Opportunities",
+                        type="primary",
+                        width="stretch",
+                        on_click=apply_opportunity_more_filters,
+                    )
+                    st.form_submit_button(
+                        "Clear all filters",
+                        width="stretch",
+                        on_click=clear_opportunity_filters,
+                    )
+
+        if extra:
+            st.session_state["opportunity_filter_active"] = list(extra)
+            st.pills(
+                "Filters that are on. Tap one to remove it.",
+                list(extra),
+                selection_mode="multi",
+                format_func=extra.get,
+                key="opportunity_filter_active",
+                label_visibility="collapsed",
+                wrap=True,
+                on_change=remove_opportunity_extra_filters,
+            )
+
+
+def render_all_programs_view(user_sub, profile, potential_majors, saved_ids):
+    """Every program that matches the filters, grouped by when it is due."""
+
+    can_check = bool(str((profile or {}).get("grade") or "").strip())
+    offered = [name for name in OPPORTUNITY_QUICK_FILTERS if can_check or name != "open_to_me"]
+    search = current_opportunity_search()
+    open_to_me = can_check and bool(search["open_to_me"])
+    render_opportunity_filters(search, offered)
+
+    today = datetime.now(ZoneInfo("America/New_York")).date()
+    sort_options = [key for key in OPPORTUNITY_SORTS if can_check or key != "match"]
+    sort = st.session_state.get("opportunity_search_sort", "deadline")
+    if sort not in sort_options:
+        sort = "deadline"
+    fit_index = opportunity_fit_index(profile, potential_majors) if can_check else {}
+    area_fields = opportunity_stem_area_fields(search["stem_area"])
+    just_saved = set(st.session_state.get("opportunity_search_just_saved") or [])
+
+    groups = {}
+    result_count = 0
+    not_open_to_student = 0
+    search_hidden_saved = 0
+    for _, opportunity in opportunities.iterrows():
+        if not opportunity_passes_search(opportunity, search, area_fields):
+            continue
+        catalog_id = opportunity_catalog_id(opportunity)
+        fit_score, eligibility = fit_index.get(catalog_id, (None, ""))
+        is_blocked = eligibility == "ineligible"
+        # Saved programs live in My Applications. One saved a moment ago stays
+        # in place, marked Saved, so the list does not jump.
+        if catalog_id in saved_ids and catalog_id not in just_saved:
+            search_hidden_saved += 1
+            continue
+        if is_blocked:
+            not_open_to_student += 1
+            if open_to_me:
+                continue
+        timing = opportunity_timing(opportunity, today)
+        result_count += 1
+        groups.setdefault(opportunity_group_for_sort(sort, timing), []).append(
+            (opportunity_order_key(sort, opportunity, timing, fit_score, is_blocked), opportunity, timing)
+        )
+
+    program_word = "program" if result_count == 1 else "programs"
+    if open_to_me:
+        headline = f"{result_count} {program_word} open to you"
+        grade = str(profile.get("grade") or "").strip()
+        borough = str(profile.get("borough") or "").strip()
+        notes = [", ".join(item for item in (f"Grade {grade}" if grade.isdigit() else grade, borough) if item)]
+    else:
+        headline = f"{result_count} {program_word}"
+        notes = [f"{not_open_to_student} not open to you"] if not_open_to_student else []
+    with st.container(key="opportunity_summary"):
+        st.html(
+            '<div class="sp-opp-count" role="status" aria-live="polite">'
+            f"<strong>{html_module.escape(headline)}</strong>"
+            + (f"<span>{html_module.escape(' · '.join(notes))}</span>" if notes else "")
+            + "</div>"
+        )
+        with st.container(key="opportunity_summary_tools", horizontal=True, wrap=True, gap="small"):
+            changed = {**search, "open_to_me": True} != OPPORTUNITY_SEARCH_DEFAULTS or (
+                can_check and not search["open_to_me"]
+            )
+            if changed:
+                st.button(
+                    "Clear filters",
+                    key="opportunity_clear_filters",
+                    width="content",
+                    on_click=clear_opportunity_filters,
+                )
+            st.session_state["opportunity_filter_sort"] = sort
+            st.selectbox(
+                "Sort programs",
+                sort_options,
+                format_func=OPPORTUNITY_SORTS.get,
+                key="opportunity_filter_sort",
+                label_visibility="collapsed",
+                on_change=lambda: st.session_state.update(
+                    opportunity_search_sort=st.session_state["opportunity_filter_sort"],
+                    opportunity_search_shown={},
+                ),
+            )
+
+    if not result_count:
+        if search_hidden_saved and not not_open_to_student:
+            message = (
+                "You've already saved every opportunity that matches these filters. "
+                "Open **My Applications** to review them, or change your filters "
+                "to discover more programs."
+            )
+        elif not_open_to_student:
+            message = (
+                f"No programs open to you match these filters. {not_open_to_student} "
+                f"{'matches' if not_open_to_student == 1 else 'match'} if you turn off **Open to me**."
+            )
+        else:
+            message = "No programs match all of these filters. Remove one, or clear them to start over."
+        st.info(message)
+        if not_open_to_student:
+            st.button("Turn off Open to me", key="opportunity_turn_off_open_to_me", on_click=turn_off_open_to_me)
+        return
+
+    if not can_check:
+        with st.container(key="opportunity_profile_hint", horizontal=True, wrap=True, vertical_alignment="center"):
+            st.html(
+                '<p class="sp-opp-hint">Add your grade and interests to see which programs are open to you.</p>'
+            )
+            if st.button("Set up my profile", key="opportunity_setup_profile", width="content"):
+                st.session_state.current_page = "My Profile"
+                st.rerun()
+
+    for group_key, title, note, more_words in OPPORTUNITY_GROUPS:
+        members = groups.get(group_key)
+        if not members:
+            continue
+        members.sort(key=lambda item: item[0])
+        st.html(opportunity_group_head_html(group_key, title, note, len(members)))
+        render_opportunity_cards(
+            [
+                functools.partial(
+                    render_opportunity_card,
+                    opportunity,
+                    "all",
+                    user_sub,
+                    profile if can_check else None,
+                    potential_majors,
+                    saved_ids,
+                    timing,
+                )
+                for _key, opportunity, timing in members
+            ],
+            f"all_{group_key}",
+            more_words,
+        )
+    if search_hidden_saved:
+        st.caption(
+            f"{search_hidden_saved} saved program{'s' if search_hidden_saved != 1 else ''} "
+            "not shown here. Find them in My Applications."
+        )
+
+
+def render_top_programs_view(user_sub, profile, potential_majors, saved_ids):
+    """The strongest programs for one major, hardest to get into first."""
+
+    major_options = list(
+        dict.fromkeys(field for _group, fields in STEM_FIELD_GROUPS for field in fields)
+    )
+    default_major = None
+    for candidate in potential_majors or []:
+        canonical = canonicalize_stem_field(candidate) or candidate
+        if canonical in major_options:
+            default_major = canonical
+            break
+    if st.session_state.get("top_programs_major") not in major_options:
+        remembered = st.session_state.get("opportunity_search_top_major")
+        st.session_state["top_programs_major"] = (
+            remembered if remembered in major_options else default_major or "Computer Science"
+        )
+
+    level_labels = ["All levels"] + [label for _key, label, _stars in SELECTIVITY_TIERS]
+    can_check = bool(str((profile or {}).get("grade") or "").strip())
+    with st.container(key="top_programs_controls"):
+        st.html(
+            '<p class="sp-opp-hint">Ranked for your major, hardest to get into first.</p>'
+        )
+        chosen_major = st.selectbox(
+            "Intended major",
+            major_options,
+            key="top_programs_major",
+            on_change=lambda: st.session_state.update(
+                opportunity_search_top_major=st.session_state["top_programs_major"],
+                opportunity_search_shown={},
+            ),
+        )
+        chosen_level = st.pills(
+            "Selectivity",
+            level_labels,
+            default="All levels",
+            key="top_programs_level",
+            wrap=True,
+        ) or "All levels"
+        open_only = can_check and st.toggle(
+            "Only programs open to me", value=False, key="top_programs_open_only"
+        )
+
+    ranked = rank_programs_for_major(opportunities, chosen_major, profile=profile)
+    if open_only:
+        ranked = [
+            item
+            for item in ranked
+            if evaluate_opportunity_profile_eligibility(item[2], profile)["status"] != "ineligible"
+        ]
+    if not ranked:
+        st.info(
+            "No programs are listed for this major yet. Try a related major, "
+            "or look through All programs."
+        )
+        return
+
+    today = datetime.now(ZoneInfo("America/New_York")).date()
+    rank_number = 0
+    shown_any = False
+    for tier_key, tier_label, tier_stars in SELECTIVITY_TIERS:
+        if chosen_level not in ("All levels", tier_label):
+            continue
+        tier_items = [item for item in ranked if opportunity_tier_key(item[2]) == tier_key]
+        if not tier_items:
+            continue
+        shown_any = True
+        cards = []
+        for relevance, _status, opportunity in tier_items:
+            rank_number += 1
+            cards.append(
+                functools.partial(
+                    render_opportunity_card,
+                    opportunity,
+                    "top",
+                    user_sub,
+                    profile if can_check else None,
+                    potential_majors,
+                    saved_ids,
+                    opportunity_timing(opportunity, today),
+                    rank_number,
+                    relevance >= 4,
+                    False,
+                )
+            )
+        star_text = "★" * max(tier_stars) if tier_key != "open" else "★–★★"
+        st.html(
+            opportunity_group_head_html(
+                tier_key, tier_label, SELECTIVITY_TIER_NOTES[tier_key], len(tier_items), star_text
+            )
+        )
+        render_opportunity_cards(
+            cards,
+            f"top_{tier_key}",
+            f"{tier_label.lower()} programs" if tier_key != "open" else "programs open to most students",
+            first=OPPORTUNITY_CARDS_AT_FIRST if chosen_level == "All levels" else 12,
+        )
+    if not shown_any:
+        st.info(
+            f"No {chosen_level.lower()} programs are listed for {chosen_major} yet. "
+            "Pick another selectivity level to see more."
+        )
+
+
+def pick_best_matches(profile, potential_majors, saved_ids):
+    """Up to 8 programs that fit the student best, and how many saved ones were skipped."""
+
+    status_points = {"OPEN NOW": 6, "UPCOMING": 3, "CLOSED": -40}
+    just_saved = set(st.session_state.get("opportunity_search_just_saved") or [])
+    matches = []
+    hidden_saved = 0
+    for _, candidate in opportunities.iterrows():
+        catalog_id = opportunity_catalog_id(candidate)
+        if catalog_id in saved_ids and catalog_id not in just_saved:
+            hidden_saved += 1
+            continue
+        scored = score_best_match_opportunity(candidate, profile, potential_majors=potential_majors)
+        if scored is None:
+            continue
+        fit = scored.get("fit_score")
+        total = (
+            (int(fit) if fit is not None else int(scored.get("rank_score") or 0) // 2)
+            + opportunity_quality_points(candidate, profile)
+            + opportunity_focus_points(candidate, profile, potential_majors)
+            + status_points.get(opportunity_window_status(candidate), 0)
+            # Confirmed eligibility is a bonus, not a hard first rule, so a
+            # well-matched program with one unlisted detail is not buried
+            # under unrelated ones. Hard conflicts were already removed.
+            + (10 if scored["eligibility_status"] == "eligible" else 0)
+        )
+        matches.append((-total, str(candidate.get("name") or ""), scored, candidate))
+    matches.sort(key=lambda item: item[:2])
+    # Selective, well-known programs that fit rank first, mixed across program
+    # types so students see research, competitions, and more.
+    best = pick_varied_best_matches([(scored, candidate) for _t, _n, scored, candidate in matches], limit=8)
+    return best, hidden_saved
+
+
+def render_best_matches_view(user_sub, profile, potential_majors, saved_ids):
+    """The programs that fit this student's profile best."""
+
+    profile_ready = bool(
+        st.session_state.get("profile_completed")
+        and profile
+        and str(profile.get("grade") or "").strip()
+        and (profile.get("interests") or [])
+    )
+    if not (profile_ready and require_user_sub(user_sub)):
+        st.info("Add your grade, borough and interests to your profile to see your best matches.")
+        if st.button("Set up my profile", key="opportunity_setup_profile_best"):
+            st.session_state.current_page = "My Profile"
+            st.rerun()
+        return
+
+    best, hidden_saved = pick_best_matches(profile, potential_majors, saved_ids)
+    if not best:
+        st.info(
+            "You've already saved your best-match opportunities. Open **My Applications** to manage them."
+            if hidden_saved
+            else "No best matches are available yet. Update your profile grade, borough, age, "
+            "and STEM interests, then return here."
+        )
+        return
+
+    st.html(
+        opportunity_group_head_html(
+            "best",
+            "Best matches for you",
+            "Picked from your grade, borough and interests. Programs you cannot apply to are left out.",
+            len(best),
+        )
+    )
+    render_opportunity_cards(
+        [
+            functools.partial(
+                render_opportunity_card, opportunity, "best", user_sub, profile, potential_majors, saved_ids
+            )
+            for _scored, opportunity in best
+        ],
+        "best",
+        "matches",
+        first=8,
+    )
 
 
 # ============================================================
@@ -43700,6 +43529,21 @@ st.html(
 
   window.__spNavReopenSync = syncNavReopen;
   syncNavReopen();
+  // On phones the menu covers the page, so close it once a page is picked.
+  if (!window.__spPhoneMenuBound) {
+    window.__spPhoneMenuBound = true;
+    document.addEventListener("click", function (event) {
+      if (window.innerWidth > 768) return;
+      var hit = event.target && event.target.closest
+        ? event.target.closest('[data-testid="stSidebar"] [class*="st-key-nav_"] button')
+        : null;
+      if (!hit) return;
+      window.setTimeout(function () {
+        var close = document.querySelector('[data-testid="stSidebarCollapseButton"] button');
+        if (close) close.click();
+      }, 120);
+    }, true);
+  }
 
   if (!window.__spNavReopenObserver) {
     window.__spNavReopenObserver = new MutationObserver(function () {
@@ -43721,6 +43565,9 @@ st.html(
 
 page = st.session_state.current_page
 sync_browser_page_path(page)
+if page != "Opportunities":
+    # Programs saved a moment ago stay in the list only while it is open.
+    st.session_state.pop("opportunity_search_just_saved", None)
 
 
 # ============================================================
@@ -46762,19 +46609,13 @@ elif page == "My STEM Pathway":
 elif page == "Opportunities":
 
     st.html(
-        '<div class="sp-opportunities-page" aria-hidden="true"></div>'
+        '<div class="sp-opp-page" aria-hidden="true"></div>'
     )
 
     render_page_header(
         "Opportunities",
-        (
-            "Discover programs, internships, research, courses, "
-            "competitions, scholarships, and paid work experiences — "
-            "with selectivity and eligibility information to help you choose."
-        )
+        "Find STEM programs you qualify for and see when each one is due."
     )
-
-    st.divider()
 
     if opportunities.empty:
 
@@ -46787,1531 +46628,42 @@ elif page == "Opportunities":
         saved_opportunity_catalog_ids = user_saved_opportunity_catalog_ids(
             user_sub
         )
+        opportunity_majors = profile_potential_majors(profile, limit=3) if profile else []
 
-        # Migrate / clear obsolete per-category multiselect keys from the prior UI.
-        _obsolete_opp_filter_keys = [
-            "opportunity_filter_research_areas",
-            "opportunity_filter_research_Engineering",
-            "opportunity_filter_research_Computing & Data",
-            "opportunity_filter_research_Computing & Technology",
-            "opportunity_filter_research_Math & Physical Sciences",
-            "opportunity_filter_research_Physical Sciences",
-            "opportunity_filter_research_Life & Health Sciences",
-            "opportunity_filter_research_Mathematics",
-            "opportunity_filter_research_Earth & Environmental Sciences",
-            "opportunity_filter_research_Interdisciplinary STEM",
-            "opportunity_filter_research_Interdisciplinary / General STEM",
-            "opportunity_filter_research_Engineering & Technology",
-            "opportunity_filter_research_Computer Science & AI",
-            "opportunity_filter_research_Environmental & Earth Sciences",
-            "opportunity_filter_research_Mathematics & Statistics",
-            "opportunity_filter_research_Finance & Quantitative Business",
-            "opportunity_filter_research_Architecture & Built Environment",
-        ] + [
-            f"opportunity_filter_research_{group_name}"
-            for group_name, _
-            in STEM_FIELD_GROUPS
-        ]
+        opportunity_toast = st.session_state.pop("opportunity_search_toast", None)
+        if opportunity_toast:
+            st.toast(opportunity_toast)
 
-        if not st.session_state.get("opportunity_filters_v2_migrated"):
-            for key in _obsolete_opp_filter_keys:
-                st.session_state.pop(key, None)
-            # Drop legacy research-area lists that may silently restrict results.
-            if isinstance(st.session_state.get("opportunity_search_research_areas"), list):
-                st.session_state.pop("opportunity_search_research_areas", None)
-            st.session_state["opportunity_filters_v2_migrated"] = True
-
-        # The STEM Area control changed from a selectbox to a multiselect.
-        # Migrate saved scalar values so Streamlit receives the list shape the
-        # new widget expects. An empty list means all STEM areas.
-        saved_stem_area = st.session_state.get(
-            "opportunity_filter_stem_area"
+        # One view at a time: each is its own list, so the page stays short
+        # and quick on a phone.
+        opportunity_view = st.segmented_control(
+            "Choose a view",
+            list(OPPORTUNITY_VIEWS),
+            default="all",
+            format_func=OPPORTUNITY_VIEWS.get,
+            key="opportunity_view",
+            label_visibility="collapsed",
+            required=True,
+            wrap=False,
+            width="stretch",
+            on_change=forget_just_saved_opportunities,
+        ) or "all"
+        render_opportunity_view = {
+            "all": render_all_programs_view,
+            "top": render_top_programs_view,
+            "best": render_best_matches_view,
+        }[opportunity_view]
+        render_opportunity_view(
+            user_sub,
+            profile,
+            opportunity_majors,
+            saved_opportunity_catalog_ids,
         )
-        if isinstance(saved_stem_area, str):
-            st.session_state["opportunity_filter_stem_area"] = (
-                []
-                if saved_stem_area == OPPORTUNITY_STEM_AREA_ALL
-                else [saved_stem_area]
-            )
-
-        # Format labels changed from Online → Virtual.
-        saved_formats = st.session_state.get("opportunity_filter_formats")
-        if isinstance(saved_formats, list) and "Online" in saved_formats:
-            st.session_state["opportunity_filter_formats"] = [
-                "Virtual" if item == "Online" else item
-                for item in saved_formats
-            ]
-        saved_search_formats = st.session_state.get("opportunity_search_formats")
-        if isinstance(saved_search_formats, list) and "Online" in saved_search_formats:
-            st.session_state["opportunity_search_formats"] = [
-                "Virtual" if item == "Online" else item
-                for item in saved_search_formats
-            ]
-
-        if not st.session_state.get("opportunity_filters_v3_defaults"):
-            st.session_state.setdefault("opportunity_filter_cost", "All")
-            st.session_state.setdefault("opportunity_filter_location", "All")
-            st.session_state.setdefault("opportunity_filter_status", "All")
-            st.session_state.setdefault("opportunity_filter_grades", [])
-            st.session_state["opportunity_filters_v3_defaults"] = True
-
-        with st.container(key="opportunity_search_panel"):
-            with st.form(
-                "opportunity_search_form",
-                clear_on_submit=False
-            ):
-                search_keyword = st.text_input(
-                    "Search opportunities",
-                    placeholder="Name, organization, description, field, or type",
-                    key="opportunity_filter_keyword",
-                    help="Optional text search across name, organization, description, fields, and type.",
-                )
-
-                filter_col_left, filter_col_right = st.columns(2)
-
-                with filter_col_left:
-                    opportunity_types = st.multiselect(
-                        "Opportunity Type",
-                        sorted(
-                            opportunities[
-                                "opportunity_type"
-                            ]
-                            .dropna()
-                            .astype(str)
-                            .unique()
-                            .tolist()
-                        ),
-                        key="opportunity_filter_types",
-                        help=(
-                            "Leave empty to include every opportunity type. "
-                            "Selecting types uses OR logic between them."
-                        ),
-                    )
-
-                    if (
-                        st.session_state.get("opportunity_filter_cost")
-                        not in OPPORTUNITY_COST_FILTER_OPTIONS
-                    ):
-                        st.session_state["opportunity_filter_cost"] = "All"
-
-                    cost_filter = st.selectbox(
-                        T("Cost"),
-                        OPPORTUNITY_COST_FILTER_OPTIONS,
-                        format_func=T,
-                        key="opportunity_filter_cost",
-                        help=(
-                            "Free: no cost to attend. Pays a stipend: you get paid "
-                            "to take part. Costs money: tuition or fees, though many "
-                            "of these offer financial aid. Programs that do not list "
-                            "a cost only show under All."
-                        ),
-                    )
-
-                    location_filter = st.selectbox(
-                        "Location",
-                        ["All", "NYC only"],
-                        key="opportunity_filter_location",
-                        help=(
-                            "NYC only keeps programs that list NYC boroughs or clearly "
-                            "serve New York City students."
-                        ),
-                    )
-
-                with filter_col_right:
-                    stem_areas = st.multiselect(
-                        "STEM field / major area",
-                        [
-                            area
-                            for area in OPPORTUNITY_STEM_AREA_OPTIONS
-                            if area != OPPORTUNITY_STEM_AREA_ALL
-                        ],
-                        key="opportunity_filter_stem_area",
-                        help=(
-                            "Leave empty to include every STEM area. Selecting multiple "
-                            "areas uses OR logic. Each broad area matches any field in its group."
-                        ),
-                    )
-
-                    grade_filter = st.multiselect(
-                        "Grade eligibility",
-                        ["9", "10", "11", "12"],
-                        key="opportunity_filter_grades",
-                        help=(
-                            "Leave empty to include every grade. Selecting grades uses OR logic. "
-                            "Programs without clear grade data are excluded when a grade is selected."
-                        ),
-                    )
-
-                    status_filter = st.selectbox(
-                        "Application status",
-                        ["All", "Open", "Opens soon", "Closed"],
-                        key="opportunity_filter_status",
-                        help=(
-                            "Open = currently accepting applications. "
-                            "Opens soon = future cycle / upcoming. "
-                            "Closed = current cycle closed."
-                        ),
-                    )
-
-                with st.expander("More Filters", expanded=False):
-                    more_left, more_middle, more_right = st.columns(3)
-                    with more_left:
-                        student_age = st.selectbox(
-                            "Age",
-                            [
-                                "Any age",
-                                "14",
-                                "15",
-                                "16",
-                                "17",
-                                "18",
-                                "19+"
-                            ],
-                            help=(
-                                "Age and grade are checked separately because some programs "
-                                "require students to be a certain age even if they are in the eligible grade."
-                            ),
-                            key="opportunity_filter_age"
-                        )
-                    with more_middle:
-                        selectivity_filter = st.multiselect(
-                            "Selectivity",
-                            [
-                                "Accessible / Lottery or Placement Based",
-                                "Eligibility Based",
-                                "Moderately Competitive",
-                                "Highly Competitive",
-                                "Extremely Competitive"
-                            ],
-                            key="opportunity_filter_selectivity"
-                        )
-                    with more_right:
-                        format_filter = st.multiselect(
-                            "Format",
-                            [
-                                "Virtual",
-                                "In person",
-                                "Hybrid",
-                            ],
-                            key="opportunity_filter_formats",
-                            help=(
-                                "Leave empty to include every format. Virtual includes online "
-                                "and remote programs. Selecting multiple formats uses OR logic."
-                            ),
-                        )
-
-                search_opportunities = st.form_submit_button(
-                    "Show Opportunities",
-                    width="stretch",
-                    type="primary",
-                )
-
-        opportunity_search_started = None
-        if search_opportunities:
-
-            opportunity_search_started = time.perf_counter()
-
-            st.session_state[
-                "opportunity_search_submitted"
-            ] = True
-
-            st.session_state[
-                "opportunity_search_types"
-            ] = opportunity_types
-
-            st.session_state[
-                "opportunity_search_selectivity"
-            ] = selectivity_filter
-
-            st.session_state[
-                "opportunity_search_formats"
-            ] = format_filter
-
-            st.session_state[
-                "opportunity_search_age"
-            ] = student_age
-
-            st.session_state[
-                "opportunity_search_keyword"
-            ] = str(search_keyword or "").strip()
-
-            st.session_state[
-                "opportunity_search_stem_area"
-            ] = stem_areas
-
-            st.session_state[
-                "opportunity_search_cost"
-            ] = cost_filter
-
-            st.session_state[
-                "opportunity_search_location"
-            ] = location_filter
-
-            st.session_state[
-                "opportunity_search_grades"
-            ] = grade_filter
-
-            st.session_state[
-                "opportunity_search_status"
-            ] = status_filter
-
-            st.session_state[
-                "opportunity_search_page"
-            ] = 1
-
-            # Derive concrete STEM fields from every selected broad area.
-            # Areas use OR matching within the STEM category.
-            area_fields = []
-            for stem_area in stem_areas:
-                area_fields.extend(
-                    stem_fields_for_opportunity_area(stem_area)
-                )
-
-            if "Engineering & Technology" in stem_areas:
-                # Ensure broad Engineering label expands across the full group.
-                area_fields.extend(
-                    ["Engineering"] + ENGINEERING_MAJORS
-                )
-            area_fields = list(dict.fromkeys(area_fields))
-            st.session_state[
-                "opportunity_search_research_areas"
-            ] = area_fields
-
-        active_types = st.session_state.get(
-            "opportunity_search_types",
-            []
-        )
-
-        active_selectivity = st.session_state.get(
-            "opportunity_search_selectivity",
-            []
-        )
-
-        active_formats = st.session_state.get(
-            "opportunity_search_formats",
-            []
-        )
-
-        active_age = st.session_state.get(
-            "opportunity_search_age",
-            "Any age"
-        )
-
-        active_keyword = str(
-            st.session_state.get(
-                "opportunity_search_keyword",
-                ""
-            )
-            or ""
-        ).strip()
-
-        active_cost = st.session_state.get(
-            "opportunity_search_cost",
-            "All"
-        )
-
-        active_location = st.session_state.get(
-            "opportunity_search_location",
-            "All"
-        )
-
-        active_grades = st.session_state.get(
-            "opportunity_search_grades",
-            []
-        )
-
-        active_status = st.session_state.get(
-            "opportunity_search_status",
-            "All"
-        )
-
-        active_stem_areas = st.session_state.get(
-            "opportunity_search_stem_area",
-            []
-        )
-        if isinstance(active_stem_areas, str):
-            active_stem_areas = (
-                []
-                if active_stem_areas == OPPORTUNITY_STEM_AREA_ALL
-                else [active_stem_areas]
-            )
-
-        active_research_areas = st.session_state.get(
-            "opportunity_search_research_areas",
-            []
-        )
-
-        search_submitted = st.session_state.get(
-            "opportunity_search_submitted",
-            False
-        )
-
-
-        def selectivity_to_stars(
-            opportunity
-        ):
-
-            raw_stars = pd.to_numeric(
-                opportunity.get(
-                    "selectivity_stars",
-                    0
-                ),
-                errors="coerce"
-            )
-
-            if (
-                pd.notna(
-                    raw_stars
-                )
-                and
-                int(
-                    raw_stars
-                )
-                > 0
-            ):
-
-                stars = max(
-                    1,
-                    min(
-                        5,
-                        int(
-                            raw_stars
-                        )
-                    )
-                )
-
-            else:
-
-                label = str(
-                    opportunity.get(
-                        "selectivity",
-                        ""
-                    )
-                ).strip().lower()
-
-                if (
-                    "extremely competitive"
-                    in label
-                ):
-                    stars = 5
-
-                elif (
-                    "highly competitive"
-                    in label
-                ):
-                    stars = 4
-
-                elif (
-                    "moderately competitive"
-                    in label
-                    or
-                    "competitive"
-                    in label
-                ):
-                    stars = 3
-
-                elif (
-                    "eligibility based"
-                    in label
-                ):
-                    stars = 2
-
-                elif (
-                    "accessible"
-                    in label
-                    or
-                    "lottery"
-                    in label
-                    or
-                    "placement based"
-                    in label
-                ):
-                    stars = 1
-
-                else:
-                    # Legacy opportunities without a rating get a neutral
-                    # middle rating instead of displaying "Not rated".
-                    stars = 3
-
-            return (
-                "★" * stars
-                +
-                "☆" * (
-                    5 - stars
-                )
-            )
-
-
-        def age_matches(
-            age_value,
-            selected_age
-        ):
-
-            # Same reading of the age note as the eligibility check. Unknown
-            # or unclear age rules are kept, not silently hidden.
-            return (
-                opportunity_age_eligibility(age_value, selected_age)
-                != "ineligible"
-            )
-
-        def is_eligible(
-            opportunity
-        ):
-
-            eligible_grades = [
-                item.strip()
-                for item in str(
-                    opportunity["grades"]
-                ).split(";")
-            ]
-
-            boroughs_served = [
-                item.strip()
-                for item in str(
-                    opportunity[
-                        "boroughs_served"
-                    ]
-                ).split(";")
-            ]
-
-            return (
-                profile["grade"]
-                in eligible_grades
-                and
-                profile["borough"]
-                in boroughs_served
-            )
-
-        def calculate_match(
-            opportunity
-        ):
-
-            score = 0
-            max_score = 0
-            reasons = []
-
-            fields = [
-                item.strip()
-                for item in str(
-                    opportunity["fields"]
-                ).split(";")
-            ]
-
-            boroughs_served = [
-                item.strip()
-                for item in str(
-                    opportunity[
-                        "boroughs_served"
-                    ]
-                ).split(";")
-            ]
-
-            max_score += 40
-
-            expanded_interests = expand_stem_fields(
-                profile.get(
-                    "interests",
-                    []
-                )
-            )
-
-            opportunity_fields = set(
-                fields
-            )
-            opportunity_fields.update(
-                canonicalize_stem_field_list(
-                    fields
-                )
-            )
-            opportunity_fields.update(
-                research_areas_from_fields(
-                    opportunity.get(
-                        "fields",
-                        ""
-                    )
-                )
-            )
-
-            # Expand opportunity tags so related business/STEM labels can match.
-            for field in list(opportunity_fields):
-                opportunity_fields.update(
-                    RELATED_STEM_FIELDS.get(field, [])
-                )
-                canonical = canonicalize_stem_field(field)
-                if canonical:
-                    opportunity_fields.add(canonical)
-                    opportunity_fields.update(
-                        RELATED_STEM_FIELDS.get(canonical, [])
-                    )
-
-            field_hit = bool(
-                expanded_interests
-                and
-                expanded_interests.intersection(
-                    opportunity_fields
-                )
-            )
-            scope_hit = opportunity_scope_matches_interests(
-                opportunity,
-                expanded_interests
-            )
-
-            if field_hit or scope_hit:
-
-                score += 40
-
-                if scope_hit and not field_hit:
-                    reasons.append(
-                        "This opportunity is open to your interest area "
-                        "(including business-related or any-major pathways)."
-                    )
-                else:
-                    reasons.append(
-                        "Your STEM interests align with this opportunity."
-                    )
-
-            max_score += 15
-
-            if profile[
-                "financial_support"
-            ]:
-
-                cost = str(
-                    opportunity[
-                        "cost"
-                    ]
-                ).lower()
-
-                aid = str(
-                    opportunity[
-                        "financial_aid"
-                    ]
-                ).lower()
-
-                if (
-                    cost == "free"
-                    or
-                    aid == "available"
-                ):
-
-                    score += 15
-
-                    reasons.append(
-                        "This opportunity is free or offers financial support."
-                    )
-
-            else:
-
-                score += 15
-
-            max_score += 15
-
-            if (
-                profile["borough"]
-                in boroughs_served
-            ):
-
-                score += 15
-
-                reasons.append(
-                    f"This opportunity serves students in the "
-                    f"{profile['borough']}."
-                )
-
-            if (
-                profile["borough"]
-                == "Bronx"
-            ):
-
-                max_score += 10
-
-                if str(
-                    opportunity[
-                        "bronx_priority"
-                    ]
-                ).lower() == "yes":
-
-                    score += 10
-
-                    reasons.append(
-                        "This opportunity has a specific focus on Bronx students."
-                    )
-
-            return (
-                round(
-                    (
-                        score /
-                        max_score
-                    ) * 100
-                ),
-                reasons
-            )
-
-
-        profile_ready = bool(
-            st.session_state.get("profile_completed")
-            and profile
-            and str(profile.get("grade") or "").strip()
-            and (profile.get("interests") or [])
-        )
-
-        def render_top_programs_for_major():
-            st.divider()
-            st.header("Top programs for your major")
-            st.caption(
-                "The strongest programs, contests and internships for one major, "
-                "ranked from hardest to get into down to open to most students. "
-                "Pick a major and a selectivity level."
-            )
-
-            major_options = []
-            for _group, group_fields in STEM_FIELD_GROUPS:
-                for field_name in group_fields:
-                    if field_name not in major_options:
-                        major_options.append(field_name)
-            default_major = None
-            for candidate in profile_potential_majors(profile, limit=3) if profile else []:
-                canonical = canonicalize_stem_field(candidate) or candidate
-                if canonical in major_options:
-                    default_major = canonical
-                    break
-            if st.session_state.get("top_programs_major") not in major_options:
-                st.session_state["top_programs_major"] = default_major or "Computer Science"
-
-            level_labels = ["All levels"] + [label for _key, label, _stars in SELECTIVITY_TIERS]
-            with st.container(key="top_programs_controls"):
-                control_left, control_right = st.columns([1, 1.4])
-                with control_left:
-                    chosen_major = st.selectbox(
-                        "Intended major",
-                        major_options,
-                        key="top_programs_major",
-                    )
-                with control_right:
-                    chosen_level = st.segmented_control(
-                        "Selectivity",
-                        level_labels,
-                        default="All levels",
-                        key="top_programs_level",
-                    ) or "All levels"
-                student_grade_value = str((profile or {}).get("grade") or "").strip()
-                grade_only = False
-                if student_grade_value in {"9", "10", "11", "12"}:
-                    grade_only = st.toggle(
-                        f"Only programs open to grade {student_grade_value}",
-                        value=False,
-                        key="top_programs_grade_only",
-                    )
-
-            ranked = rank_programs_for_major(
-                opportunities,
-                chosen_major,
-                profile=profile,
-                grade=student_grade_value if grade_only else None,
-            )
-            if not ranked:
-                st.info(
-                    "No programs are listed for this major yet. Try a related major, "
-                    "or use the filters above to search every program."
-                )
-                return
-
-            wanted_tiers = [
-                key for key, label, _stars in SELECTIVITY_TIERS
-                if chosen_level in ("All levels", label)
-            ]
-            per_tier_visible = 6 if chosen_level == "All levels" else 12
-            rank_number = 0
-            shown_any = False
-            for tier_key, tier_label, tier_stars in SELECTIVITY_TIERS:
-                if tier_key not in wanted_tiers:
-                    continue
-                tier_items = [
-                    item for item in ranked
-                    if opportunity_tier_key(item[2]) == tier_key
-                ]
-                if not tier_items:
-                    continue
-                shown_any = True
-                rows = []
-                for relevance, status, opportunity in tier_items:
-                    rank_number += 1
-                    rows.append(top_program_row_html(rank_number, opportunity, relevance, status))
-                star_text = "★" * max(tier_stars) if tier_key != "open" else "★–★★"
-                st.html(
-                    f'<div class="sp-top-tier sp-top-tier-{tier_key}">'
-                    f'<div class="sp-top-tier-head"><span class="sp-top-tier-stars">{star_text}</span>'
-                    f'<h3>{html_module.escape(tier_label)}</h3>'
-                    f'<span class="sp-top-tier-count">{len(tier_items)} program{"s" if len(tier_items) != 1 else ""}</span></div>'
-                    f'<p class="sp-top-tier-note">{html_module.escape(SELECTIVITY_TIER_NOTES[tier_key])}</p>'
-                    '<div class="sp-top-list">' + "".join(rows[:per_tier_visible]) + "</div></div>"
-                )
-                if len(rows) > per_tier_visible:
-                    with st.expander(f"Show {len(rows) - per_tier_visible} more {tier_label.lower()} programs"):
-                        st.html('<div class="sp-top-list">' + "".join(rows[per_tier_visible:]) + "</div>")
-            if not shown_any:
-                st.info(
-                    f"No {chosen_level.lower()} programs are listed for {chosen_major} yet. "
-                    "Pick another selectivity level to see more."
-                )
-                return
-
-            if require_user_sub(user_sub):
-                save_names = [str(item[2].get("name") or "") for item in ranked if opportunity_tier_key(item[2]) in wanted_tiers]
-                save_col, button_col = st.columns([3, 1])
-                with save_col:
-                    save_choice = st.selectbox(
-                        "Save a program from this list",
-                        save_names,
-                        key="top_programs_save_choice",
-                    )
-                with button_col:
-                    st.write("")
-                    if st.button("Save", key="top_programs_save_button", width="stretch") and save_choice:
-                        if save_opportunity(user_sub, str(save_choice)):
-                            st.success(f"Saved {save_choice} to My Applications.")
-
-        def render_best_matches_for_you():
-            if not (profile_ready and require_user_sub(user_sub)):
-                return
-
-            st.divider()
-            st.header("Best matches for you")
-            st.caption(
-                "Eligibility is checked before interests. Hard conflicts are excluded. "
-                "Match score is a rule-based fit (0–100) from verified profile evidence—"
-                "not an admission chance, and never forced to 100% for the top result. "
-                "Missing requirements stay unverified and are never treated as satisfied."
-            )
-
-            potential_majors = profile_potential_majors(profile, limit=3)
-            best_matches = []
-            best_hidden_saved = 0
-
-            for _, candidate in opportunities.iterrows():
-                catalog_id = opportunity_catalog_id(candidate)
-                if catalog_id and catalog_id in saved_opportunity_catalog_ids:
-                    best_hidden_saved += 1
-                    continue
-
-                scored = score_best_match_opportunity(
-                    candidate,
-                    profile,
-                    potential_majors=potential_majors,
-                )
-                if scored is None:
-                    continue
-
-                best_matches.append((scored, candidate))
-
-            status_points = {"OPEN NOW": 6, "UPCOMING": 3, "CLOSED": -40}
-
-            def best_match_rank(item):
-                scored, candidate = item
-                fit = scored.get("fit_score")
-                base = int(fit) if fit is not None else int(scored.get("rank_score") or 0) // 2
-                total = (
-                    base
-                    + opportunity_quality_points(candidate, profile)
-                    + opportunity_focus_points(candidate, profile, potential_majors)
-                    + status_points.get(opportunity_window_status(candidate), 0)
-                )
-                # Confirmed eligibility is a bonus, not a hard first rule, so a
-                # well-matched program with one unlisted detail is not buried
-                # under unrelated ones. Hard conflicts were already removed.
-                if scored["eligibility_status"] == "eligible":
-                    total += 10
-                return (-total, str(candidate.get("name") or ""))
-
-            best_matches.sort(key=best_match_rank)
-            # Selective, well-known programs that fit rank first, mixed across
-            # program types so students see research, competitions, and more.
-            best_matches = pick_varied_best_matches(best_matches, limit=8)
-
-            if not best_matches:
-                if best_hidden_saved > 0:
-                    st.info(
-                        "You've already saved your best-match opportunities. "
-                        "Open **My Applications** to manage them, or adjust filters below "
-                        "to discover more programs."
-                    )
-                else:
-                    st.info(
-                        "No best matches are available yet. Update your profile grade, "
-                        "borough, age, and STEM interests, then return here."
-                    )
-                return
-
-            for rec_index, (scored, recommended_opportunity) in enumerate(
-                best_matches
-            ):
-                opportunity_name = str(
-                    recommended_opportunity.get("name") or "this opportunity"
-                )
-                try:
-                    with st.container(key=f"best_match_card_{rec_index}"):
-                        st.html(
-                            opportunity_recommendation_card_html(
-                                recommended_opportunity,
-                                match_score=scored.get("fit_score"),
-                                match_label=scored.get("eligibility_label")
-                                or scored.get("label"),
-                                match_reasons=scored.get("reasons"),
-                                score_factors=scored.get("score_factors"),
-                                unverified=scored.get("unverified"),
-                                match_score_explanation=scored.get(
-                                    "match_score_explanation"
-                                ),
-                            )
-                        )
-
-                        with st.expander("Eligibility details"):
-                            fit_display = scored.get("fit_score")
-                            if fit_display is None:
-                                st.write("**Match score:** Not enough information")
-                            else:
-                                st.write(f"**Match score:** {int(fit_display)}%")
-                            st.caption(MATCH_SCORE_EXPLANATION)
-                            st.write(
-                                "**Eligibility:** "
-                                f"{scored.get('eligibility_label') or scored.get('label')}"
-                            )
-                            for factor in scored.get("score_factors") or []:
-                                st.write(f"• {factor}")
-                            for note in scored.get("unverified") or []:
-                                st.write(f"• Unverified: {note}")
-                            for reason in scored.get("reasons") or []:
-                                st.write(f"• {reason}")
-                            st.write(
-                                "**Requirements:** "
-                                f"{recommended_opportunity.get('requirements', 'Check official site')}"
-                            )
-
-                        recommended_calendar_url = google_calendar_deadline_url(
-                            str(recommended_opportunity["name"]),
-                            recommended_opportunity.get("deadline"),
-                            str(recommended_opportunity.get("url", "")),
-                            str(
-                                recommended_opportunity.get(
-                                    "organization",
-                                    "",
-                                )
-                            ),
-                        )
-                        recommended_official_url = safe_http_url(
-                            recommended_opportunity.get("url")
-                        )
-                        rec_action1, rec_action2 = st.columns(2)
-                        with rec_action1:
-                            if st.button(
-                                "Save Opportunity",
-                                key=(
-                                    "best_match_save_"
-                                    f"{rec_index}_{recommended_opportunity['name']}"
-                                ),
-                                width="stretch",
-                            ):
-                                if save_opportunity(
-                                    user_sub,
-                                    str(recommended_opportunity["name"]),
-                                ):
-                                    st.success("Saved to My Applications.")
-                                    st.rerun()
-                        with rec_action2:
-                            if recommended_official_url:
-                                st.link_button(
-                                    "View Official Opportunity",
-                                    recommended_official_url,
-                                    width="stretch",
-                                )
-                        if recommended_calendar_url:
-                            st.link_button(
-                                "Add to Google Calendar",
-                                recommended_calendar_url,
-                                width="stretch",
-                            )
-                except Exception as card_error:
-                    st.error(
-                        f"Could not display {opportunity_name}: {card_error}"
-                    )
-
-        # ----------------------------------------------------
-        # SEARCH RESULTS
-        # ----------------------------------------------------
-
-        if search_submitted:
-
-            search_results = []
-            search_hidden_saved = 0
-
-            for _, opportunity in opportunities.iterrows():
-
-                # Opportunity types: OR within the selected types.
-                if (
-                    active_types
-                    and
-                    str(
-                        opportunity.get(
-                            "opportunity_type",
-                            ""
-                        )
-                    )
-                    not in active_types
-                ):
-
-                    continue
-
-                # Selectivity: OR within selected selectivity labels.
-                if (
-                    active_selectivity
-                    and
-                    str(
-                        opportunity.get(
-                            "selectivity",
-                            "Not rated yet"
-                        )
-                    )
-                    not in active_selectivity
-                ):
-
-                    continue
-
-                if not age_matches(
-                    opportunity.get(
-                        "age_range",
-                        "Check official eligibility"
-                    ),
-                    active_age
-                ):
-
-                    continue
-
-                # Formats use OR within their category.
-                if not opportunity_matches_format(
-                    opportunity.get(
-                        "format",
-                        ""
-                    ),
-                    active_formats
-                ):
-
-                    continue
-
-                if not opportunity_matches_cost_filter(
-                    opportunity,
-                    active_cost
-                ):
-                    continue
-
-                if not opportunity_matches_location_filter(
-                    opportunity,
-                    active_location
-                ):
-                    continue
-
-                if not opportunity_matches_grade_filter(
-                    opportunity,
-                    active_grades
-                ):
-                    continue
-
-                if not opportunity_matches_status_filter(
-                    opportunity,
-                    active_status
-                ):
-                    continue
-
-                # STEM area fields: OR within the expanded group.
-                if (
-                    active_research_areas
-                    and
-                    not opportunity_matches_stem_area_fields(
-                        opportunity.get(
-                            "fields",
-                            ""
-                        ),
-                        active_research_areas
-                    )
-                ):
-
-                    continue
-
-                if active_keyword:
-                    haystack = " ".join(
-                        [
-                            str(opportunity.get("name", "") or ""),
-                            str(opportunity.get("organization", "") or ""),
-                            str(opportunity.get("description", "") or ""),
-                            str(opportunity.get("fields", "") or ""),
-                            str(opportunity.get("opportunity_type", "") or ""),
-                        ]
-                    ).casefold()
-                    tokens = [
-                        token
-                        for token in active_keyword.casefold().split()
-                        if token
-                    ]
-                    if tokens and not all(token in haystack for token in tokens):
-                        continue
-
-                # Use the student's profile for personalization, but do not
-                # hide a search result solely because the saved profile grade
-                # may reflect the student's current rather than entering grade.
-                try:
-
-                    score, reasons = (
-                        calculate_match(
-                            opportunity
-                        )
-                    )
-
-                except Exception:
-
-                    score = 50
-                    reasons = []
-
-                catalog_id = opportunity_catalog_id(opportunity)
-                if catalog_id and catalog_id in saved_opportunity_catalog_ids:
-                    search_hidden_saved += 1
-                    continue
-
-                search_results.append(
-                    (
-                        score,
-                        reasons,
-                        opportunity
-                    )
-                )
-
-            # Open programs first, then upcoming, then closed. Within each
-            # group: higher match score first, then the nearest deadline.
-            search_results.sort(
-                key=lambda item:
-                    opportunity_result_sort_key(
-                        item[2],
-                        item[0],
-                    )
-            )
-
-            if opportunity_search_started is not None:
-                log_action_duration(
-                    "opportunity_search",
-                    opportunity_search_started,
-                )
-
-            result_count = len(search_results)
-            st.caption(
-                f"Found {result_count} matching opportunities"
-            )
-
-            active_chips = []
-            if active_keyword:
-                active_chips.append(
-                    f"Search: {html_module.escape(active_keyword)}"
-                )
-            if active_types:
-                type_label = (
-                    "Type"
-                    if len(active_types) == 1
-                    else "Types"
-                )
-                active_chips.append(
-                    f"{type_label}: "
-                    + html_module.escape(", ".join(active_types))
-                )
-            if active_stem_areas:
-                stem_label = (
-                    "STEM Area"
-                    if len(active_stem_areas) == 1
-                    else "STEM Areas"
-                )
-                active_chips.append(
-                    f"{stem_label}: "
-                    + html_module.escape(", ".join(active_stem_areas))
-                )
-            if active_age and active_age != "Any age":
-                active_chips.append(
-                    "Age: " + html_module.escape(str(active_age))
-                )
-            if active_selectivity:
-                active_chips.append(
-                    "Selectivity: "
-                    + html_module.escape(", ".join(active_selectivity))
-                )
-            if active_formats:
-                format_label = (
-                    "Format"
-                    if len(active_formats) == 1
-                    else "Formats"
-                )
-                active_chips.append(
-                    f"{format_label}: "
-                    + html_module.escape(", ".join(active_formats))
-                )
-            if active_cost and active_cost != "All":
-                active_chips.append(
-                    "Cost: " + html_module.escape(str(active_cost))
-                )
-            if active_location and active_location != "All":
-                active_chips.append(
-                    "Location: " + html_module.escape(str(active_location))
-                )
-            if active_grades:
-                active_chips.append(
-                    "Grades: "
-                    + html_module.escape(", ".join(active_grades))
-                )
-            if active_status and active_status != "All":
-                active_chips.append(
-                    "Status: " + html_module.escape(str(active_status))
-                )
-
-            if active_chips:
-                chips_html = "".join(
-                    [
-                        f'<span class="sp-opp-filter-chip">{chip}</span>'
-                        for chip in active_chips
-                    ]
-                )
-                st.html(
-                    '<div class="sp-opp-active-filters" role="status">'
-                    '<div class="sp-opp-filter-chip-label">Active filters</div>'
-                    f'<div class="sp-opp-filter-chip-list">{chips_html}</div>'
-                    "</div>"
-                )
-
-            st.header("Search Results")
-
-            clear_col, _ = st.columns([1, 2])
-            with clear_col:
-                if st.button(
-                    "Clear All Filters",
-                    key="opportunity_clear_filters",
-                    width="stretch",
-                ):
-                    for key in [
-                        "opportunity_filter_types",
-                        "opportunity_filter_selectivity",
-                        "opportunity_filter_formats",
-                        "opportunity_filter_age",
-                        "opportunity_filter_keyword",
-                        "opportunity_filter_stem_area",
-                        "opportunity_filter_research_areas",
-                        "opportunity_filter_cost",
-                        "opportunity_filter_location",
-                        "opportunity_filter_grades",
-                        "opportunity_filter_status",
-                        "opportunity_search_types",
-                        "opportunity_search_selectivity",
-                        "opportunity_search_formats",
-                        "opportunity_search_age",
-                        "opportunity_search_keyword",
-                        "opportunity_search_stem_area",
-                        "opportunity_search_research_areas",
-                        "opportunity_search_cost",
-                        "opportunity_search_location",
-                        "opportunity_search_grades",
-                        "opportunity_search_status",
-                        "opportunity_search_page",
-                        "opportunity_search_submitted",
-                    ] + _obsolete_opp_filter_keys:
-                        st.session_state.pop(key, None)
-                    st.rerun()
-
-            active_filter_categories = sum(
-                [
-                    1 if active_keyword else 0,
-                    1 if active_types else 0,
-                    1 if active_research_areas else 0,
-                    1 if active_selectivity else 0,
-                    1 if active_formats else 0,
-                    1 if active_age and active_age != "Any age" else 0,
-                    1 if active_cost and active_cost != "All" else 0,
-                    1 if active_location and active_location != "All" else 0,
-                    1 if active_grades else 0,
-                    1 if active_status and active_status != "All" else 0,
-                ]
-            )
-
-            if result_count and active_filter_categories >= 2 and result_count < 12:
-                st.markdown(
-                    '<div class="sp-opp-guide-notice" role="note">'
-                    '<span class="sp-opp-guide-notice-icon" aria-hidden="true">i</span>'
-                    '<p class="sp-opp-guide-notice-text">'
-                    "Multiple filters are active, so results are limited. "
-                    "Opportunity types and STEM areas each use OR matching inside "
-                    "their own category, but different categories are combined with AND. "
-                    "Try clearing Opportunity Type or Selectivity if this list looks too small."
-                    "</p>"
-                    "</div>",
-                    unsafe_allow_html=True,
-                )
-
-            if not search_results:
-
-                if search_hidden_saved > 0:
-                    st.info(
-                        "You've already saved every opportunity that matches these filters. "
-                        "Open **My Applications** to review them, or change your filters "
-                        "to discover more programs."
-                    )
-                else:
-                    st.warning(
-                        "No opportunities matched every selected filter. "
-                        "Filters across categories are combined with AND. "
-                        "Try clearing Cost, Location, Grade eligibility, Application status, "
-                        "Opportunity Type, or STEM field / major area, then search again."
-                    )
-
-            page_size = 10
-            total_results = len(search_results)
-            total_pages = max(1, (total_results + page_size - 1) // page_size)
-            current_page = int(st.session_state.get("opportunity_search_page", 1) or 1)
-            current_page = min(max(1, current_page), total_pages)
-            st.session_state["opportunity_search_page"] = current_page
-            page_start = (current_page - 1) * page_size
-            page_results = search_results[page_start:page_start + page_size]
-
-            if total_results:
-                st.caption(
-                    f"Showing {page_start + 1}–{page_start + len(page_results)} of {total_results}. "
-                    f"Page {current_page} of {total_pages}."
-                )
-                if total_pages > 1:
-                    prev_col, page_col, next_col = st.columns([1, 2, 1])
-                    with prev_col:
-                        if st.button(
-                            "Previous page",
-                            key="opportunity_search_prev_page",
-                            disabled=current_page <= 1,
-                            width="stretch",
-                        ):
-                            st.session_state["opportunity_search_page"] = current_page - 1
-                            st.rerun()
-                    with page_col:
-                        st.markdown(
-                            f'<p class="sp-opp-page-indicator" role="status" aria-live="polite">'
-                            f'Page {current_page} of {total_pages}</p>',
-                            unsafe_allow_html=True,
-                        )
-                    with next_col:
-                        if st.button(
-                            "Next page",
-                            key="opportunity_search_next_page",
-                            disabled=current_page >= total_pages,
-                            width="stretch",
-                        ):
-                            st.session_state["opportunity_search_page"] = current_page + 1
-                            st.rerun()
-
-            for (
-                result_index,
-                (
-                    score,
-                    reasons,
-                    opportunity
-                )
-            ) in enumerate(page_results):
-
-                opportunity_name = "this opportunity"
-                try:
-                    opportunity_name = str(
-                        opportunity.get("name") or "this opportunity"
-                    )
-
-                    absolute_index = page_start + result_index
-                    status_bucket = normalize_application_status_bucket(opportunity)
-                    search_label = {
-                        "open": "Applications open",
-                        "opens_soon": "Opens soon",
-                        "closed": "Closed",
-                    }.get(status_bucket, "Browse result")
-
-                    personal = None
-                    if profile_ready:
-                        personal = compute_opportunity_fit_score(
-                            opportunity,
-                            profile,
-                            potential_majors=profile_potential_majors(profile, limit=3),
-                        )
-
-                    with st.container(
-                        key=f"recommended_card_search_{absolute_index}"
-                    ):
-
-                        if personal is not None:
-                            st.html(
-                                opportunity_recommendation_card_html(
-                                    opportunity,
-                                    match_score=personal.get("fit_score"),
-                                    match_label=personal.get("eligibility_label")
-                                    or search_label,
-                                    match_reasons=(
-                                        personal.get("reasons")
-                                        or (reasons[:4] if reasons else None)
-                                    ),
-                                    score_factors=personal.get("score_factors"),
-                                    unverified=personal.get("unverified"),
-                                    match_score_explanation=personal.get(
-                                        "match_score_explanation"
-                                    ),
-                                )
-                            )
-                        else:
-                            st.html(
-                                opportunity_recommendation_card_html(
-                                    opportunity,
-                                    match_score=None,
-                                    match_label=(
-                                        "Complete your profile to verify eligibility"
-                                    ),
-                                    match_reasons=(reasons[:4] if reasons else None),
-                                )
-                            )
-
-                        with st.expander(
-                            "Why this matched your filters"
-                        ):
-
-                            if reasons:
-
-                                for reason in reasons:
-
-                                    st.write(
-                                        f"• {reason}"
-                                    )
-
-                            else:
-
-                                st.write(
-                                    "This result matches the filters you selected."
-                                )
-
-                            st.write(
-                                f"**Requirements:** "
-                                f"{opportunity.get('requirements', 'Check official site')}"
-                            )
-
-                            st.write(
-                                f"**Format:** "
-                                f"{opportunity.get('format', 'Check official site')}"
-                            )
-
-                        calendar_url = google_calendar_deadline_url(
-                            str(
-                                opportunity[
-                                    "name"
-                                ]
-                            ),
-                            opportunity.get(
-                                "deadline"
-                            ),
-                            str(
-                                opportunity.get(
-                                    "url",
-                                    ""
-                                )
-                            ),
-                            str(
-                                opportunity.get(
-                                    "organization",
-                                    ""
-                                )
-                            )
-                        )
-
-                        official_url = safe_http_url(
-                            opportunity.get(
-                                "url"
-                            )
-                        )
-
-                        action1, action2 = st.columns(2)
-
-                        with action1:
-
-                            if st.button(
-                                "Save Opportunity",
-                                key=f"search_save_{absolute_index}_{opportunity['name']}",
-                                width="stretch"
-                            ):
-
-                                if save_opportunity(
-                                    user_sub,
-                                    str(
-                                        opportunity[
-                                            "name"
-                                        ]
-                                    )
-                                ):
-
-                                    st.success(
-                                        "Saved to My Applications."
-                                    )
-                                    st.rerun()
-
-                        with action2:
-
-                            if official_url:
-
-                                st.link_button(
-                                    "View Official Opportunity",
-                                    official_url,
-                                    width="stretch"
-                                )
-
-                        if calendar_url:
-
-                            st.link_button(
-                                "Add to Google Calendar",
-                                calendar_url,
-                                width="stretch"
-                            )
-
-                except Exception as card_error:
-                    st.error(
-                        f"Could not display {opportunity_name}: {card_error}"
-                    )
-
-            st.divider()
-
-            st.divider()
-
-            st.caption(
-                "Filter ranking uses your profile preferences when available; "
-                "it is not an admission probability. Always confirm age, grade, "
-                "deadline, and eligibility requirements on the official website."
-            )
-
-            if st.button(
-                "Search Again",
-                key="opportunity_search_again_bottom",
-                width="stretch"
-            ):
-
-                st.session_state[
-                    "opportunity_search_submitted"
-                ] = False
-
-                st.rerun()
-
-        render_top_programs_for_major()
-        render_best_matches_for_you()
-
-        if not search_submitted:
-            st.markdown(
-                '<div class="sp-opp-guide-notice" role="note">'
-                '<span class="sp-opp-guide-notice-icon" aria-hidden="true">i</span>'
-                '<p class="sp-opp-guide-notice-text">'
-                "Set your filters above, then press "
-                '<strong class="sp-opp-guide-emphasis">Show Opportunities</strong>.'
-                "</p>"
-                "</div>",
-                unsafe_allow_html=True,
-            )
 
         st.caption(
-            "Best-match labels reflect eligibility fit with your profile; they are not admission probabilities. Always confirm age, grade, deadline, and eligibility on the official website."
+            "Match scores show how well a program fits your profile, not your chance of "
+            "getting in. Dates and rules can change, so confirm age, grade, deadline and "
+            "eligibility on the official website."
         )
 
 

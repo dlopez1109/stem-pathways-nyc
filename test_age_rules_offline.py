@@ -113,7 +113,7 @@ def test_no_listing_turns_away_a_student_because_of_its_grades():
 
 
 def test_the_age_filter_uses_the_same_rule():
-    start = SOURCE.index("        def age_matches(")
-    body = SOURCE[start:SOURCE.index("        def is_eligible(", start)]
-    assert "opportunity_age_eligibility(age_value, selected_age)" in body
+    start = SOURCE.index("def opportunity_passes_search(")
+    body = SOURCE[start:SOURCE.index("\n\n\n", start)]
+    assert 'opportunity_age_eligibility(opportunity.get("age_range", ""), search["age"])' in body
     assert "re.search" not in body

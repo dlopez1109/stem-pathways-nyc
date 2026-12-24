@@ -7,6 +7,7 @@ Does not touch secrets, network, Auth, SQL, or live Streamlit.
 from __future__ import annotations
 
 import ast
+import calendar
 import re
 import sys
 from pathlib import Path
@@ -43,14 +44,14 @@ def test_source_contracts() -> None:
         "Confirmed match",
         "Potential match — verify requirements",
         "Not enough information",
-        "Score factors",
-        "Still unverified",
+        "sp-opp-factors",
+        "Check before you apply",
         'opportunity_filter_cost',
         'opportunity_filter_location',
         'opportunity_filter_grades',
         'opportunity_filter_status',
-        "opportunity_search_page",
-        "page_results",
+        "def opportunity_passes_search(",
+        "def show_more_opportunities(",
         "Confirm this requirement on the official program website.",
         "OPPORTUNITY_FIT_GRADE_POINTS",
     ]
@@ -61,13 +62,13 @@ def test_source_contracts() -> None:
     if "Recommended for You" in SOURCE:
         fail("legacy Recommended for You section should be removed")
 
-    card_start = SOURCE.index("def opportunity_recommendation_card_html(")
-    card_end = SOURCE.index("\ndef _join_english(", card_start)
+    card_start = SOURCE.index("def opportunity_compact_card_html(")
+    card_end = SOURCE.index("\ndef opportunity_group_head_html(", card_start)
     card = SOURCE[card_start:card_end]
     if "Match type" in card:
-        fail("recommendation card still shows Match type badge")
-    if "Match score" not in card:
-        fail("recommendation card missing Match score label")
+        fail("program card still shows Match type badge")
+    if "% match" not in card or "Match score" not in card:
+        fail("program card missing its match score")
     if "Your Match" in card:
         fail("legacy Your Match admission-style label returned")
 
@@ -86,29 +87,24 @@ def test_source_contracts() -> None:
     opp_page = SOURCE[opp_start:opp_end]
     if "st.status(" in opp_page:
         fail("opportunity search still uses st.status")
-    if "Found {result_count} matching opportunities" not in opp_page:
-        fail("compact result count missing")
-    if "enumerate(page_results)" not in opp_page:
-        fail("page_results card loop missing")
-    if "Could not display" not in opp_page:
-        fail("per-card visible error handling missing")
+    # Three views, one at a time; programs show without pressing a button.
+    for view in ("render_all_programs_view", "render_top_programs_view", "render_best_matches_view"):
+        if view not in opp_page or f"def {view}(" not in SOURCE:
+            fail(f"missing view: {view}")
 
-    count_pos = opp_page.index("Found {result_count} matching opportunities")
-    chips_pos = opp_page.index("sp-opp-active-filters")
-    header_pos = opp_page.index('st.header("Search Results")')
-    loop_pos = opp_page.index("enumerate(page_results)")
-    after_search_best = opp_page.rfind("render_best_matches_for_you()")
-    if not (count_pos < chips_pos < header_pos < loop_pos < after_search_best):
-        fail(
-            "after search, results must render as count, chips, heading, "
-            "cards, then Best matches"
-        )
-    # The filter form comes first; Top programs and Best matches follow it
-    # (order restored in commit f283a2f).
-    form_pos = opp_page.index('key="opportunity_search_panel"')
-    top_pos = opp_page.rfind("render_top_programs_for_major()")
-    if not (form_pos < top_pos < after_search_best):
-        fail("filter form must come before Top programs and Best matches")
+    all_view = _slice("render_all_programs_view", "render_top_programs_view")
+    filters_pos = all_view.index("render_opportunity_filters(search, offered)")
+    count_pos = all_view.index('class="sp-opp-count"')
+    groups_pos = all_view.index("in OPPORTUNITY_GROUPS:")
+    cards_pos = all_view.index("render_opportunity_cards(")
+    if not (filters_pos < count_pos < groups_pos < cards_pos):
+        fail("programs must render as filters, count, deadline groups, cards")
+
+    one_card = _slice("render_opportunity_card", "render_opportunity_cards")
+    if "Could not display" not in one_card:
+        fail("per-card visible error handling missing")
+    if "save_opportunity_from_card" not in one_card:
+        fail("every program card needs a Save button")
 
 
 def _slice(start_name: str, end_name: str) -> str:
@@ -170,6 +166,7 @@ def _load_helpers():
 
     ns = {
         "re": re,
+        "calendar": calendar,
         "st": fake_st,
         "canonicalize_stem_field": canonicalize_stem_field,
         "expand_stem_fields": expand_stem_fields,
@@ -253,9 +250,19 @@ def test_normalizers_and_filters() -> None:
         )
         == "no"
     )
+    # "NYC only" is about programs in the city or for NYC students. Listing the
+    # boroughs is not enough: national programs do that too.
     assert ns["opportunity_matches_location_filter"](
-        {"boroughs_served": "Bronx;Manhattan"},
+        {"boroughs_served": "Bronx;Manhattan", "location": "Hunter College — Manhattan"},
         "NYC only",
+    )
+    assert not ns["opportunity_matches_location_filter"](
+        {"boroughs_served": "Bronx;Manhattan", "format": "Residential — Boston"},
+        "NYC only",
+    )
+    assert ns["opportunity_matches_location_filter"](
+        {"boroughs_served": "Bronx;Manhattan", "format": "Residential — Boston"},
+        "All",
     )
     assert not ns["opportunity_matches_location_filter"](
         {"boroughs_served": "Outside NYC — Baltimore only"},
@@ -295,7 +302,7 @@ def test_combined_filters() -> None:
     ns, _ = _load_helpers()
     row = {
         "cost": "Free",
-        "format": "Online virtual",
+        "format": "Online virtual, run from Brooklyn",
         "grades": "10;11",
         "boroughs_served": "Bronx;Brooklyn;Manhattan;Queens;Staten Island",
         "application_status": "OPEN NOW",
@@ -629,25 +636,14 @@ def test_ambiguous_data_report_hook() -> None:
     assert ns["normalize_opportunity_nyc_eligibility"](ambiguous) == "unknown"
 
 
-def test_catalog_blank_stem_or_and_pagination() -> None:
-    """Blank filters, one STEM area, multi-area OR, and distinct pages."""
+def test_catalog_blank_stem_or() -> None:
+    """Blank filters, one STEM area and multi-area OR."""
 
     import csv
 
     catalog_path = ROOT / "data" / "opportunities.csv"
     with catalog_path.open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    if len(rows) < 21:
-        fail(f"catalog too small for pagination: {len(rows)}")
-
-    page_size = 10
-    page1_names = [row.get("name") for row in rows[:page_size]]
-    page2_names = [row.get("name") for row in rows[page_size:page_size * 2]]
-    if len(page1_names) != 10:
-        fail("blank filters should expose the first 10 cards")
-    if page1_names == page2_names:
-        fail("next page should display different cards")
-
     ns, _ = _load_helpers()
     stem_fn = SOURCE[
         SOURCE.index("def opportunity_matches_stem_selection("):
@@ -696,7 +692,7 @@ def main() -> None:
     test_source_contracts()
     test_normalizers_and_filters()
     test_combined_filters()
-    test_catalog_blank_stem_or_and_pagination()
+    test_catalog_blank_stem_or()
     test_best_match_eligibility_and_explanations()
     test_fit_score_missing_info_and_conflicts()
     test_fit_score_multiple_majors_and_any_major()

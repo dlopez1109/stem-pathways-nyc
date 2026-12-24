@@ -13,12 +13,19 @@ def main():
         'html body .stApp [data-testid="stSidebar"] button * {'
     )
     assert broken not in accessibility, "nested sidebar nodes still receive 44px height"
-    assert "OPPORTUNITY VISUAL REGRESSION GUARD" in SOURCE
-    assert '[class*="st-key-best_match_card_"]' in SOURCE
-    assert "grid-template-columns: repeat(auto-fit" in SOURCE
     assert "background-color: #FFFFFF !important" in accessibility
-    assert ".sp-rec-heading h3" in accessibility
-    assert ".sp-rec-desc" in accessibility
+
+    # Opportunities page: old site-wide rules used to push cards out of the
+    # column and turn their text pale blue, so these must stay in place.
+    page = SOURCE[SOURCE.index("/* OPPORTUNITIES_V2"):]
+    page = page[: page.index("render_global_css(SP_GLOBAL_CSS)")]
+    assert page.count("{") == page.count("}"), "unbalanced braces in the page styles"
+    assert "overflow-x: clip" in page
+    assert '[class*="st-key-opp_card_"]' in page
+    assert "grid-template-columns: repeat(2, minmax(0, 1fr))" in page
+    for name in ("sp-opp-count strong", "sp-opp-details-body .sp-opp-desc", "sp-opp-facts dd"):
+        rule = page[page.index(f".{name} {{"):].split("}", 1)[0]
+        assert "color: #" in rule and "-webkit-text-fill-color: #" in rule, name
     print("PASS: opportunity layout, card contrast, and sidebar sizing guards")
 
 

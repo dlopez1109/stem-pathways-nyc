@@ -21,7 +21,10 @@ assert admin_auth_call > admin_branch
 assert "Loading private administrator data…" in SOURCE
 assert 'st.session_state.pop("admin_accounts_snapshot", None)' in SOURCE
 
-assert "Searching opportunities…" in SOURCE
+# Opportunities: match scores are worked out once per visit, and only the first
+# cards of each group are drawn until "Show more" is pressed.
+assert 'st.session_state["_sp_opportunity_fit_index"] = (signature, index)' in SOURCE
+assert "first=OPPORTUNITY_CARDS_AT_FIRST" in SOURCE
 assert "Finding your best-fit colleges…" in SOURCE
 assert "if elapsed_ms >= 1000" in SOURCE
 assert 'logger.info("slow_action action=%s ms=%s"' in SOURCE
