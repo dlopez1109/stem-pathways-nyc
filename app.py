@@ -35575,6 +35575,93 @@ def opportunity_matches_status_filter(opportunity, selected_status):
     return bucket == wanted
 
 
+# Numbers in an age note that are not ages: grades ("grades 9–12", "11th
+# graders", "K–12"), calendar dates ("July 1", "August 2, 2007") and years.
+_LIST_JOIN = r"\s*(?:[–—-]|to\b|through\b|and\b|or\b|,\s*(?:and\b|or\b)?)\s*"
+AGE_NOTE_NOT_AGES = (
+    re.compile(r"\bk\s*[–—-]\s*12\b"),
+    re.compile(r"\bgrades?\s*\d{1,2}\b(?:" + _LIST_JOIN + r"\d{1,2}\b(?!\s*\+))*"),
+    re.compile(
+        r"\b\d{1,2}(?:st|nd|rd|th)\b(?:" + _LIST_JOIN + r"\d{1,2}(?:st|nd|rd|th)\b)*"
+        r"(?:[\s-]*grad(?:es?|ers?)\b)?"
+    ),
+    re.compile(
+        r"\b(?:january|february|march|april|may|june|july|august|september|"
+        r"october|november|december)\s+\d{1,2}\b(?:\s*,\s*\d{4}\b)?"
+    ),
+    re.compile(r"\b(?:19|20)\d{2}\b(?:\s*[–—-]\s*\d{2,4}\b)?"),
+)
+AGE_NOTE_VAGUE = (
+    "check official",
+    "varies",
+    "not publicly",
+    "no simple age",
+    "confirm",
+    # A rule for some students only (housing) must not turn the rest away.
+    "residential students",
+)
+AGE_UPPER_LIMIT = re.compile(
+    r"\b(?P<kind>not yet|under|younger than|up to|not exceed(?:ing)?|no older than|not older than|maximum(?: age)?(?: of)?)"
+    r"\s+(?:age\s+)?(?P<age>\d{1,2})\b(?P<part>\.\d+)?"
+    r"(?!\s*(?:needs?|requires?|must|with|may)\b)"
+)
+AGE_RANGE_TEXT = re.compile(r"\b(\d{1,2})\s*(?:[–—-]|to|through)\s*(\d{1,2})\b")
+AGE_MINIMUM = re.compile(
+    r"\b(?:minimum age|at least|age|ages|aged)\s+(?:of\s+)?(\d{1,2})\b"
+    r"|\b(\d{1,2})\s*\+"
+    r"|\b(\d{1,2})(?:\s+(?:or|and)\s+(?:older|over|up|above)\b|[\s-]+years?[\s-]+(?:old|of age)\b)"
+)
+# The age counts on a later day ("16+ by program start"), so a student one year
+# younger may still qualify and should check instead of being turned away.
+AGE_COUNTED_LATER = re.compile(r"\bby\b|\bfirst day\b|\bstart(?:s|ing)?\b")
+
+
+def opportunity_age_rule(age_range_value):
+    """Read an age note as (youngest, oldest, oldest_is_partial, counted_later).
+
+    Youngest and oldest are None when the note sets no such limit. Grade
+    numbers are never read as ages: "Grades 9–12" is a grade rule, and reading
+    it as ages 9 to 12 marked open programs "Ineligible" for most students.
+    """
+
+    text = str(age_range_value or "").strip().lower()
+    if not text or text == "nan" or any(word in text for word in AGE_NOTE_VAGUE):
+        return None, None, False, False
+
+    for pattern in AGE_NOTE_NOT_AGES:
+        text = pattern.sub(" ", text)
+
+    youngest = oldest = None
+    oldest_is_partial = False
+    limit = AGE_UPPER_LIMIT.search(text)
+    if limit:
+        oldest = int(limit.group("age"))
+        oldest_is_partial = bool(limit.group("part"))
+        if limit.group("kind") in {"not yet", "under", "younger than"} and not oldest_is_partial:
+            oldest -= 1
+        text = text[:limit.start()] + " " + text[limit.end():]
+
+    ranges = [
+        (int(low), int(high))
+        for low, high in AGE_RANGE_TEXT.findall(text)
+        if 5 <= int(low) <= int(high) <= 30
+    ]
+    if ranges:
+        youngest = min(low for low, _high in ranges)
+        oldest = max(high for _low, high in ranges)
+        oldest_is_partial = False
+    else:
+        minimums = [
+            int(next(value for value in found if value))
+            for found in AGE_MINIMUM.findall(text)
+        ]
+        minimums = [value for value in minimums if 5 <= value <= 30]
+        if minimums:
+            youngest = min(minimums)
+
+    return youngest, oldest, oldest_is_partial, bool(AGE_COUNTED_LATER.search(text))
+
+
 def opportunity_age_eligibility(age_range_value, student_age):
     """
     Return 'eligible', 'ineligible', or 'confirm'.
@@ -35584,48 +35671,30 @@ def opportunity_age_eligibility(age_range_value, student_age):
     if student_age is None or str(student_age).strip() in {"", "Any age", "nan"}:
         return "confirm"
 
-    age_text = str(age_range_value or "").strip().lower()
-    if (
-        not age_text
-        or age_text == "nan"
-        or any(
-            phrase in age_text
-            for phrase in [
-                "check official",
-                "varies",
-                "not publicly",
-                "no simple age",
-                "confirm",
-            ]
-        )
-    ):
-        return "confirm"
-
     try:
         age_num = 19 if str(student_age) == "19+" else int(student_age)
     except Exception:
         return "confirm"
 
-    range_match = re.search(r"(\d{1,2})\s*[–-]\s*(\d{1,2})", age_text)
-    if range_match:
-        minimum = int(range_match.group(1))
-        maximum = int(range_match.group(2))
-        return "eligible" if minimum <= age_num <= maximum else "ineligible"
+    youngest, oldest, oldest_is_partial, counted_later = opportunity_age_rule(
+        age_range_value
+    )
+    if youngest is None and oldest is None:
+        # No age rule, or one without a clear number.
+        return "confirm"
 
-    plus_match = re.search(r"(\d{1,2})\s*\+", age_text)
-    if plus_match:
-        return (
-            "eligible"
-            if age_num >= int(plus_match.group(1))
-            else "ineligible"
-        )
+    if youngest is not None and age_num < youngest:
+        if counted_later and age_num == youngest - 1:
+            return "confirm"
+        return "ineligible"
 
-    numbers = [int(value) for value in re.findall(r"\b\d{1,2}\b", age_text)]
-    if len(numbers) == 1:
-        return "eligible" if age_num == numbers[0] else "ineligible"
+    if oldest is not None:
+        if age_num > oldest:
+            return "ineligible"
+        if oldest_is_partial and age_num == oldest:
+            return "confirm"
 
-    # Phrases without a clear numeric rule.
-    return "confirm"
+    return "eligible"
 
 
 def evaluate_opportunity_profile_eligibility(opportunity, profile):
@@ -47178,100 +47247,12 @@ elif page == "Opportunities":
             selected_age
         ):
 
-            if selected_age == "Any age":
-                return True
-
-            age_text = str(
-                age_value
-            ).strip().lower()
-
-            # Unknown/variable age requirements should not be silently excluded.
-            if (
-                not age_text
-                or
-                age_text == "nan"
-                or
-                any(
-                    phrase in age_text
-                    for phrase in [
-                        "check official",
-                        "varies",
-                        "not publicly",
-                        "no simple age"
-                    ]
-                )
-            ):
-                return True
-
-            try:
-
-                age_num = (
-                    19
-                    if selected_age == "19+"
-                    else int(
-                        selected_age
-                    )
-                )
-
-            except Exception:
-                return True
-
-            # Handle ranges such as 14–18 or 16-21.
-            range_match = re.search(
-                r"(\d{1,2})\s*[–-]\s*(\d{1,2})",
-                age_text
+            # Same reading of the age note as the eligibility check. Unknown
+            # or unclear age rules are kept, not silently hidden.
+            return (
+                opportunity_age_eligibility(age_value, selected_age)
+                != "ineligible"
             )
-
-            if range_match:
-
-                minimum = int(
-                    range_match.group(1)
-                )
-
-                maximum = int(
-                    range_match.group(2)
-                )
-
-                return (
-                    minimum
-                    <= age_num
-                    <= maximum
-                )
-
-            # Handle requirements such as 16+.
-            plus_match = re.search(
-                r"(\d{1,2})\s*\+",
-                age_text
-            )
-
-            if plus_match:
-
-                return (
-                    age_num
-                    >= int(
-                        plus_match.group(1)
-                    )
-                )
-
-            # Handle a single explicit age.
-            numbers = [
-                int(value)
-                for value in re.findall(
-                    r"\b\d{1,2}\b",
-                    age_text
-                )
-            ]
-
-            if len(
-                numbers
-            ) == 1:
-
-                return (
-                    age_num
-                    == numbers[0]
-                )
-
-            return True
 
         def is_eligible(
             opportunity
