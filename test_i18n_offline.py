@@ -20,7 +20,7 @@ def test_fallback_and_formatting():
     assert i18n.translate("Dashboard", "en") == "Dashboard"
     assert i18n.translate("Dashboard", "es") == "Panel principal"
     assert i18n.translate("Not in the dictionary", "ht") == "Not in the dictionary"
-    assert i18n.translate("Welcome back, {name}", "zh-CN", name="Ana") == "欢迎回来，Ana"
+    assert i18n.translate("Good morning, {name}", "zh-CN", name="Ana") == "早上好，Ana"
     assert i18n.normalize_language("ZH-cn") == "zh-CN"
     assert i18n.normalize_language("xx") == "en"
 

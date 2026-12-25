@@ -18,7 +18,7 @@ def main():
     # Opportunities page: old site-wide rules used to push cards out of the
     # column and turn their text pale blue, so these must stay in place.
     page = SOURCE[SOURCE.index("/* OPPORTUNITIES_V2"):]
-    page = page[: page.index("render_global_css(SP_GLOBAL_CSS)")]
+    page = page[: page.index("render_global_css(SP_GLOBAL_CSS")]
     assert page.count("{") == page.count("}"), "unbalanced braces in the page styles"
     assert "overflow-x: clip" in page
     assert '[class*="st-key-opp_card_"]' in page

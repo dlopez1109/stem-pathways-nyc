@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+import homepage
 import opportunity_transparency
 
 ROOT = Path(__file__).resolve().parent
@@ -61,6 +62,7 @@ def load_from_app(*names):
         "re": re,
         "pd": pd,
         "json": json,
+        "homepage": homepage,
         "calendar": calendar,
         "functools": functools,
         "html_module": html_module,
@@ -285,7 +287,12 @@ def test_usaco_shows_the_next_sign_up_date():
 # --- cards -----------------------------------------------------------------
 
 def card(row, **options):
-    return APP["opportunity_compact_card_html"](row, APP["opportunity_timing"](row, TODAY), **options)
+    """A whole row as the student sees it: the facts, then the dates line."""
+
+    timing = APP["opportunity_timing"](row, TODAY)
+    return APP["opportunity_compact_card_html"](row, timing, **options) + APP["opportunity_details_html"](
+        row, closed=timing["group"] == "closed"
+    )
 
 
 def test_grades_label():
@@ -325,7 +332,7 @@ def test_a_program_closed_to_the_student_says_why():
 
 def test_catalog_text_cannot_break_the_page():
     html = card(program(name='<script>alert("x")</script>', url="javascript:alert(1)"))
-    html += APP["opportunity_details_html"](program(description="<img src=x onerror=alert(1)>"))
+    html += card(program(description="<img src=x onerror=alert(1)>", grades="<img>", stipend_amount="<img>"))
     assert "<script" not in html and "<img" not in html and "javascript:" not in html
 
 
@@ -347,7 +354,8 @@ def test_details_are_plain_and_not_repeated():
 
 
 def test_every_card_class_has_a_style():
-    styles = SOURCE[SOURCE.index("OPPORTUNITIES_V2") - 60000 : SOURCE.index("render_global_css(SP_GLOBAL_CSS)")]
+    styles = SOURCE[SOURCE.index("OPPORTUNITIES_V2") - 60000 : SOURCE.index("render_global_css(SP_GLOBAL_CSS")]
+    styles += (ROOT / "styles" / "redesign.css").read_text(encoding="utf-8")
     html = (
         card(program(), fit_score=85)
         + card(program(), rank=1, core=True)
@@ -355,8 +363,8 @@ def test_every_card_class_has_a_style():
         + APP["opportunity_group_head_html"]("due_soon", "Due", "Note", 2)
         + APP["opportunity_group_head_html"]("extreme", "Extremely competitive", "Note", 2, "★★★★★")
     )
-    unstyled = {"sp-opp-group-due_soon", "sp-opp-group-extreme", "sp-top-body", "sp-top-chip-type",
-                "sp-top-chip-grades", "sp-opp-later"}
+    unstyled = {"sp-opp-group-due_soon", "sp-opp-group-extreme", "sp-opp-later", "sp-opp-factors",
+                "sp-fact-who", "sp-fact-cost", "sp-fact-stipend", "sp-fact-is-plain", "sp-fact-is-costs"}
     names = {name for value in re.findall(r'class="([^"]+)"', html) for name in value.split()}
     missing = {name for name in names - unstyled if f".{name}" not in styles}
     assert not missing, missing

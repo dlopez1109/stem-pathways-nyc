@@ -30,7 +30,7 @@ def test_brand_files_exist_at_the_right_sizes():
 
 def test_logo_is_used_on_the_landing_page_and_in_the_sidebar():
     assert "def sp_logo_html(" in APP
-    assert "{sp_logo_html()}" in APP
+    assert "homepage.top_html(" in APP and "homepage.footer_html(sp_logo_html()" in APP
     assert "sp_logo_html(on_dark=True)" in APP
     assert "family=Space+Grotesk" in APP
     assert "LOGO_V1" in APP
